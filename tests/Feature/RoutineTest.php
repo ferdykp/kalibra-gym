@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Domain\Program\Queries\ProgramOverview;
 use App\Models\Adjustment;
 use App\Models\Exercise;
 use App\Models\Routine;
@@ -102,4 +103,24 @@ test('CUS-04: exercise berbeban tanpa riwayat minta beban pertama', function () 
     $this->post('/routines/'.$this->user->routines()->value('id').'/start');
     $snap = $this->getJson('/api/sessions/'.WorkoutSession::where('kind', 'free')->value('uuid'))->json();
     expect($snap['exercises'][0]['needs_calibration'])->toBeTrue()->and($snap['exercises'][0]['target_weight_kg'])->toBeNull();
+});
+
+test('CUS-01: salin sesi program jadi rutinitas; jenis sesi tak dikenal ditolak', function () {
+    $this->actingAs($this->user)->post('/routines/from-program/A')->assertRedirect();
+    $r = $this->user->routines()->with('exercises')->firstOrFail();
+    $program = $this->user->activeProgram;
+    $expected = app(ProgramOverview::class)->exercises($program, 'A')->pluck('exercise_id')->all();
+    expect($r->name)->toBe('Full Body 1 (custom)')->and($r->exercises->pluck('exercise_id')->all())->toBe($expected);
+
+    $this->post('/routines/from-program/C')->assertNotFound(); // full body hanya A/B
+    $this->post('/routines/from-program/Z')->assertNotFound();
+    $this->get('/program')->assertOk()->assertSee('Copy as custom workout');
+});
+
+test('Beranda menampilkan custom workouts dengan tombol mulai; ringkasan program menyapa dengan nama', function () {
+    $this->actingAs($this->user)->get('/home')->assertOk()->assertDontSee('Custom workouts');
+    $this->post('/routines', routinePayload([$this->legPress->id]));
+    $this->get('/home')->assertOk()->assertSee('Leg day')->assertSee(route('routines.start', $this->user->routines()->first()));
+    $first = Str::of($this->user->name)->before(' ');
+    $this->get('/program/summary')->assertOk()->assertSee("{$first}, your program is ready", false);
 });

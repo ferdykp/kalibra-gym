@@ -15,6 +15,7 @@ final class OnboardingRequest extends FormRequest
     {
         return [
             'experience' => ['required', Rule::in(ExperiencePlan::LEVELS)],
+            'split' => ['nullable', Rule::in(['full_body', 'upper_lower', 'ppl'])],
             'goal' => ['required', Rule::in(['fat_loss', 'muscle', 'strength', 'recomposition', 'general', 'endurance'])],
             'days' => ['required', 'integer', 'between:2,7'],
             'minutes' => ['required', Rule::in([30, 45, 60, 75, 90])],

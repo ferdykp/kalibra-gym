@@ -44,7 +44,10 @@
                             <h2 class="hidden items-center gap-2 text-xl font-bold lg:flex">{{ workout_name($t) }}@if ($t === $nextType)<span class="badge">{{ __('program.plan.badge') }}</span>@endif</h2>
                             <p class="text-sm text-gray-400">{{ workout_focus($t) }}</p>
                         </div>
-                        <p class="shrink-0 text-sm text-gray-500">{{ __('program.plan.meta', ['n' => $minutes[$t], 'count' => count($sessions[$t])]) }}</p>
+                        <div class="shrink-0 text-right">
+                            <p class="text-sm text-gray-500">{{ __('program.plan.meta', ['n' => $minutes[$t], 'count' => count($sessions[$t])]) }}</p>
+                            <form method="POST" action="{{ route('routines.from-program', $t) }}">@csrf<button class="text-xs font-medium text-brand-300 hover:text-brand-200">{{ __('routines.copy') }}</button></form>
+                        </div>
                     </div>
                     <ul class="stagger">
                         {{-- STR-08: pemanasan selalu di awal sesi --}}

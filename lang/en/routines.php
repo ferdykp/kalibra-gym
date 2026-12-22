@@ -35,4 +35,9 @@ return [
     'add_to_routine' => 'Add to a new workout',
     'program_link' => 'Custom workouts',
     'program_link_hint' => 'Build your own sessions outside the program',
+    'copy' => 'Copy as custom workout',
+    'copy_name' => ':name (custom)',
+    'copied' => 'Copied. Change anything you like; your program stays as it is.',
+    'see_all' => 'All',
+    'start_short' => 'Start',
 ];

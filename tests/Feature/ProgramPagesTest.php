@@ -36,7 +36,7 @@ test('onboarding lewat HTTP membuat program dan mengarah ke ringkasan', function
         'goal' => 'general', 'days' => 5, 'minutes' => 60,
         'equipment' => Equipment::where('default_common', true)->pluck('id')->all(),
     ])->assertRedirect('/program/summary');
-    $this->get('/program/summary')->assertOk()->assertSee('Your 12-week program is ready')->assertSee('Leg press');
+    $this->get('/program/summary')->assertOk()->assertSee('your program is ready')->assertSee('Leg press');
 });
 
 test('equipment kurang menampilkan pesan dan kembali', function () {

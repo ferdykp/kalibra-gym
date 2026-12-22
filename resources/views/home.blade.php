@@ -89,6 +89,7 @@
                                     <li class="w-[4.5rem] shrink-0 lg:w-24">
                                         <span class="block h-[4.5rem] overflow-hidden rounded-2xl bg-gray-800 lg:h-24"><x-exercise-thumb :src="$e->exercise->images->get(0)?->url()" :src2="$e->exercise->images->get(1)?->url()" :delay="$i * 0.3" /></span>
                                         <span class="mt-1.5 block truncate text-[11px] text-gray-400 lg:text-xs">{{ $e->exercise->displayName() }}</span>
+                                        <span class="num block text-[11px] text-gray-300 lg:text-xs">{{ $e->sets }} × {{ $e->measure_type === 'time' ? $e->rep_max.'s' : ($e->rep_min === $e->rep_max ? $e->rep_max : $e->rep_min.'–'.$e->rep_max) }}</span>
                                     </li>
                                 @endforeach
                             </ol>
@@ -96,6 +97,20 @@
                         </a>
                     </div>
                 </section>
+
+                @if (! empty($routines) && $routines->isNotEmpty() && empty($openSession))
+                    <section class="card card-pad">
+                        <div class="flex items-center justify-between gap-3"><p class="eyebrow">{{ __('routines.title') }}</p><a href="{{ route('routines') }}" class="text-sm text-gray-300 hover:text-gray-50">{{ __('routines.see_all') }} →</a></div>
+                        <ul class="mt-3 divide-y divide-white/[.06]">
+                            @foreach ($routines as $r)
+                                <li class="flex items-center justify-between gap-3 py-2.5">
+                                    <span class="min-w-0"><span class="block truncate font-semibold">{{ $r->name }}</span><span class="text-xs text-gray-400">{{ trans_choice('routines.exercises_n', $r->exercises_count, ['n' => $r->exercises_count]) }}</span></span>
+                                    <form method="POST" action="{{ route('routines.start', $r) }}">@csrf<button class="chip shrink-0">{{ __('routines.start_short') }}</button></form>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endif
 
                 @if (! empty($offers))
                     @php $offer = $offers[0]; @endphp

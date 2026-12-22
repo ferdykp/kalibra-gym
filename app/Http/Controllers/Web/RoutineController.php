@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Web;
 
 use App\Domain\Program\Actions\SaveRoutine;
+use App\Domain\Program\Queries\ProgramOverview;
 use App\Domain\Training\Actions\StartFreeSession;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RoutineRequest;
@@ -63,6 +64,22 @@ final class RoutineController extends Controller
         $routine->delete();
 
         return redirect()->route('routines')->with('status', __('routines.deleted'));
+    }
+
+    /** CUS-01: salin satu jenis sesi program menjadi rutinitas yang bisa diubah bebas. */
+    public function fromProgram(Request $request, string $type, ProgramOverview $overview, SaveRoutine $save): RedirectResponse
+    {
+        $user = $request->user();
+        $program = $user->activeProgram;
+        abort_unless($program !== null && in_array($type, $program->sessionTypes(), true), 404);
+        if ($user->routines()->count() >= (int) config('training.routines.max_per_user')) {
+            return redirect()->route('routines')->with('status', __('routines.limit'));
+        }
+        $rows = $overview->exercises($program, $type)->take((int) config('training.routines.max_exercises'))
+            ->map(fn ($pe) => ['exercise_id' => $pe->exercise_id, 'sets' => $pe->sets, 'reps' => $pe->rep_max, 'rest_seconds' => $pe->rest_seconds])->values()->all();
+        $routine = $save->handle($user, ['name' => __('routines.copy_name', ['name' => workout_name($type, $program->split)]), 'exercises' => $rows]);
+
+        return redirect()->route('routines.edit', $routine)->with('status', __('routines.copied'));
     }
 
     public function start(Request $request, Routine $routine, StartFreeSession $start): RedirectResponse

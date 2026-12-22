@@ -304,7 +304,7 @@ Cek kondisi sebelum sesi (capek/kurang tidur → sesi ringan), progresi cardio, 
 
 ### 3.12 Latihan custom / sesi bebas (catatan implementasi 2026-12-22, keputusan pemilik)
 
-- **CUS-01** Pengguna boleh membuat rutinitas sendiri: nama + 1–15 exercise aktif dari Library, masing-masing set 1–10, repetisi (atau detik/menit) 1–100, istirahat 0–600 detik; maksimal 20 rutinitas (`routines.*`).
+- **CUS-01** Pengguna boleh membuat rutinitas sendiri: nama + 1–15 exercise aktif dari Library, masing-masing set 1–10, repetisi (atau detik/menit) 1–100, istirahat 0–600 detik; maksimal 20 rutinitas (`routines.*`). Satu jenis sesi program bisa disalin jadi rutinitas (set, `rep_max`, istirahat program saat itu); salinan berdiri sendiri dan tidak ikut berubah bersama program.
 - **CUS-02** Jenis ukuran exercise di sesi bebas: dari kandidat slot bila exercise itu ada di katalog program (prioritas terkecil); selain itu `cardio` (kategori cardio), `time` (stretching), `bodyweight_reps` (alat Bodyweight), atau `weight_reps`. Tipe beban/step/minimum mengikuti tabel 4.3.
 - **CUS-03** Sesi bebas hanya mencatat performa (`performed_*`) dan PR dibanding semua sesi sebelumnya untuk exercise itu. Tidak ada progresi, penyesuaian, penawaran, deload, atau pergantian fase.
 - **CUS-04** Target beban = beban kerja terakhir exercise itu dari sesi mana pun. Exercise berbeban tanpa riwayat: isi beban manual atau kalibrasi (alur CAL), tanpa menulis ke program.
@@ -315,4 +315,4 @@ Cek kondisi sebelum sesi (capek/kurang tidur → sesi ringan), progresi cardio, 
 - **CYC-01** STR-07 diperluas: fase 4 berjalan tanpa batas dengan parameter fase 3. Saat lulus, program tanpa deload (`none`/`novice`) mendapat deload setiap `deload.graduated_every_weeks` (6) minggu menurut DEL-01..03.
 - **CYC-02** Layar kelulusan menawarkan "naik level" untuk `none`/`novice`: pengalaman jadi `intermediate`, hari dibatasi EXP-04, lalu program baru dibuat seperti "Ulang program" (riwayat tetap).
 - **CYC-03** Setiap program baru (naik level atau ulang program) memakai beban kerja terakhir dari riwayat untuk exercise berbeban yang sama: tanpa kalibrasi, target repetisi = `rep_min` (seperti CAL-08). Ditulis sebagai `adjustments` dengan `rule_id = CYC-03`, `reason_code = carried_over`.
-- **SPL-01** Pengguna boleh memilih split saat "Ulang program": `full_body` selalu; `upper_lower` bila level menengah/mahir dan ≥ 4 hari; `ppl` bila level menengah/mahir dan ≥ 3 hari. Pilihan yang tidak sah untuk level/hari diabaikan dan split default EXP-03/05 dipakai. Disimpan di `user_profiles.split_preference`.
+- **SPL-01** Pengguna boleh memilih split di onboarding (langkah jadwal) dan saat "Ulang program": `full_body` selalu; `upper_lower` bila level menengah/mahir dan ≥ 4 hari; `ppl` bila level menengah/mahir dan ≥ 3 hari. Pilihan yang tidak sah untuk level/hari diabaikan dan split default EXP-03/05 dipakai. Disimpan di `user_profiles.split_preference`.

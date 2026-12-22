@@ -33,6 +33,7 @@ Route::middleware(['auth', 'onboarded'])->group(function () {
     Route::get('routines', [RoutineController::class, 'index'])->name('routines');
     Route::get('routines/create', [RoutineController::class, 'create'])->name('routines.create');
     Route::post('routines', [RoutineController::class, 'store'])->name('routines.store');
+    Route::post('routines/from-program/{type}', [RoutineController::class, 'fromProgram'])->where('type', '[A-C]')->name('routines.from-program');
     Route::get('routines/{routine}/edit', [RoutineController::class, 'edit'])->name('routines.edit');
     Route::put('routines/{routine}', [RoutineController::class, 'update'])->name('routines.update');
     Route::delete('routines/{routine}', [RoutineController::class, 'destroy'])->name('routines.destroy');

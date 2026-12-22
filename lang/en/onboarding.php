@@ -76,4 +76,6 @@ return [
     'summary_session' => 'Session :type',
     'summary_home' => 'Go to Home',
     'frequency_capped' => 'You chose :requested sessions a week. We\'ll start with 3 so your body has time to recover.',
+    'split_title' => 'Training split',
+    'summary_title_named' => ':name, your program is ready',
 ];

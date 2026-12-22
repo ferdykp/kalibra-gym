@@ -14,7 +14,8 @@
               equipment: @js(array_map('intval', old('equipment', []))), avoid: @js(array_map('intval', old('avoid', []))),
               common: @js($commonIds),
               toggle(list, id) { const i = this[list].indexOf(id); i === -1 ? this[list].push(id) : this[list].splice(i, 1) },
-              experience: @js(old('experience')),
+              experience: @js(old('experience')), split: @js(old('split', '')),
+              splitOptions() { const n = this.trainingDays.length; if (!['intermediate', 'advanced'].includes(this.experience)) return []; return [...(n >= 4 ? ['upper_lower'] : []), ...(n >= 3 ? ['ppl'] : []), 'full_body'] },
               maxDays() { return ({ intermediate: 4, advanced: 6 })[this.experience] ?? 3 },
               can() { return [null, !!this.experience, true, !!this.goal, this.trainingDays.length >= 2 && this.minutes > 0, this.equipment.length > 0][this.step] },
               place: @js(old('equipment') ? 'custom' : null),
@@ -135,6 +136,17 @@
                     </div>
                     <p class="num text-sm text-gray-300" x-show="trainingDays.length" x-text="@js(__('onboarding.days_count')).replace(':n', trainingDays.length)"></p>
                     <p x-show="capped" x-cloak class="card card-pad text-sm leading-relaxed text-gray-300">{{ __('onboarding.days_capped') }}</p>
+                    {{-- SPL-01: menengah/mahir boleh memilih split bila jumlah hari mengizinkan --}}
+                    <input type="hidden" name="split" :value="splitOptions().includes(split) ? split : ''">
+                    <div x-show="splitOptions().length > 1" x-cloak>
+                        <p class="mb-2 text-sm text-gray-400">{{ __('onboarding.split_title') }}</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" @click="split = ''" class="chip" :class="!splitOptions().includes(split) && 'chip-active'">{{ __('profile.split_auto') }}</button>
+                            @foreach (__('profile.splits') as $key => $label)
+                                <button type="button" x-show="splitOptions().includes('{{ $key }}')" @click="split = '{{ $key }}'" class="chip" :class="split === '{{ $key }}' && 'chip-active'">{{ $label }}</button>
+                            @endforeach
+                        </div>
+                    </div>
                     <div>
                         <p class="mb-2 text-sm text-gray-400">{{ __('onboarding.minutes_title') }}</p>
                         <input type="hidden" name="minutes" :value="minutes">

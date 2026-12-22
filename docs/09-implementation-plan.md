@@ -158,6 +158,9 @@ Semua di `app/Domain/Training/Rules/`, murni, dengan test di `tests/Unit/Rules/`
 | T10.3 | Rutinitas custom + sesi bebas (CUS-01..05) **[UI]** | T5.9, T6.2 | `RoutineTest`, `routineForm.test.js` (US-33) |
 | T10.4 | Lanjut setelah lulus: deload lulusan, naik level, beban dibawa (CYC-01..03) **[UI]** | T6.4 | `Package1Test`, `ExperienceRulesTest` (US-35) |
 | T10.5 | Pilihan split saat ulang program (SPL-01) **[UI]** | T10.4 | `ExperienceRulesTest` |
+| T10.6 | Pilihan split di onboarding (langkah jadwal, hanya menengah/mahir) **[UI]** | T10.5 | `ExperienceTest` |
+| T10.7 | Salin sesi program jadi custom workout **[UI]** | T10.3 | `RoutineTest` |
+| T10.8 | Beranda: set × rep di pratinjau, kartu custom workouts; ringkasan program menyapa dengan nama **[UI]** | T10.3 | `RoutineTest`, `ProgramPagesTest` |
 
 ## 4. Risiko per milestone
 
