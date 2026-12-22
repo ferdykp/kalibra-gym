@@ -1,0 +1,858 @@
+[
+  {
+    "slot": "A1",
+    "source_id": "Leg_Press",
+    "name_id": "Leg press",
+    "name_en": "Leg Press",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "leg_press_machine"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 10,
+    "start_kg": 20,
+    "min_kg": 20,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "A1",
+    "source_id": "Goblet_Squat",
+    "name_id": "Goblet squat",
+    "name_en": "Goblet Squat",
+    "difficulty": 2,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells",
+        "kettlebells"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 2,
+    "start_kg": 4,
+    "min_kg": 2,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A1",
+    "source_id": "Bodyweight_Squat",
+    "name_id": "Squat tanpa beban",
+    "name_en": "Bodyweight Squat",
+    "difficulty": 1,
+    "priority": 3,
+    "measure_type": "bodyweight_reps",
+    "equipment_required": [],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A1",
+    "source_id": "Barbell_Squat",
+    "name_id": "Barbell back squat",
+    "name_en": "Barbell Squat",
+    "difficulty": 3,
+    "priority": 4,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "barbell"
+      ],
+      [
+        "squat_rack"
+      ]
+    ],
+    "load_type": "barbell",
+    "step_kg": 2.5,
+    "start_kg": 20,
+    "min_kg": 20,
+    "needs_supervision": true,
+    "has_guide": false
+  },
+  {
+    "slot": "A2",
+    "source_id": "Leverage_Chest_Press",
+    "name_id": "Chest press mesin",
+    "name_en": "Leverage Chest Press",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "chest_press_machine"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 10,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "A2",
+    "source_id": "Dumbbell_Bench_Press",
+    "name_id": "Dumbbell bench press",
+    "name_en": "Dumbbell Bench Press",
+    "difficulty": 2,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 2,
+    "start_kg": 4,
+    "min_kg": 2,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A2",
+    "source_id": "Incline_Push-Up",
+    "name_id": "Push-up miring (tangan di bangku)",
+    "name_en": "Incline Push-Up",
+    "difficulty": 1,
+    "priority": 3,
+    "measure_type": "bodyweight_reps",
+    "equipment_required": [],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A2",
+    "source_id": "Pushups",
+    "name_id": "Push-up",
+    "name_en": "Pushups",
+    "difficulty": 2,
+    "priority": 4,
+    "measure_type": "bodyweight_reps",
+    "equipment_required": [],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A2",
+    "source_id": "Barbell_Bench_Press_-_Medium_Grip",
+    "name_id": "Barbell bench press",
+    "name_en": "Barbell Bench Press - Medium Grip",
+    "difficulty": 3,
+    "priority": 5,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "barbell"
+      ],
+      [
+        "bench_press_station"
+      ]
+    ],
+    "load_type": "barbell",
+    "step_kg": 2.5,
+    "start_kg": 20,
+    "min_kg": 20,
+    "needs_supervision": true,
+    "has_guide": false
+  },
+  {
+    "slot": "A3",
+    "source_id": "Wide-Grip_Lat_Pulldown",
+    "name_id": "Lat pulldown",
+    "name_en": "Wide-Grip Lat Pulldown",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "lat_pulldown"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 10,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "A3",
+    "source_id": "Close-Grip_Front_Lat_Pulldown",
+    "name_id": "Lat pulldown pegangan sempit",
+    "name_en": "Close-Grip Front Lat Pulldown",
+    "difficulty": 1,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "lat_pulldown"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 10,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A3",
+    "source_id": "Band_Assisted_Pull-Up",
+    "name_id": "Pull-up dibantu band",
+    "name_en": "Band Assisted Pull-Up",
+    "difficulty": 3,
+    "priority": 3,
+    "measure_type": "bodyweight_reps",
+    "equipment_required": [
+      [
+        "pullup_bar"
+      ],
+      [
+        "resistance_band"
+      ]
+    ],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": true,
+    "has_guide": false
+  },
+  {
+    "slot": "A4",
+    "source_id": "Butt_Lift_Bridge",
+    "name_id": "Glute bridge",
+    "name_en": "Butt Lift (Bridge)",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "bodyweight_reps",
+    "equipment_required": [],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "A4",
+    "source_id": "Single_Leg_Glute_Bridge",
+    "name_id": "Glute bridge satu kaki",
+    "name_en": "Single Leg Glute Bridge",
+    "difficulty": 2,
+    "priority": 2,
+    "measure_type": "bodyweight_reps",
+    "equipment_required": [],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A4",
+    "source_id": "Barbell_Hip_Thrust",
+    "name_id": "Barbell hip thrust",
+    "name_en": "Barbell Hip Thrust",
+    "difficulty": 3,
+    "priority": 3,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "barbell"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "load_type": "barbell",
+    "step_kg": 2.5,
+    "start_kg": 20,
+    "min_kg": 20,
+    "needs_supervision": true,
+    "has_guide": false
+  },
+  {
+    "slot": "A5",
+    "source_id": "Plank",
+    "name_id": "Plank",
+    "name_en": "Plank",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "time",
+    "equipment_required": [],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "A5",
+    "source_id": "Dead_Bug",
+    "name_id": "Dead bug",
+    "name_en": "Dead Bug",
+    "difficulty": 2,
+    "priority": 2,
+    "measure_type": "bodyweight_reps",
+    "equipment_required": [],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A6",
+    "source_id": "Side_Lateral_Raise",
+    "name_id": "Lateral raise dumbbell",
+    "name_en": "Side Lateral Raise",
+    "difficulty": 2,
+    "priority": 1,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 1,
+    "start_kg": 2,
+    "min_kg": 1,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A6",
+    "source_id": "Cable_Seated_Lateral_Raise",
+    "name_id": "Lateral raise kabel",
+    "name_en": "Cable Seated Lateral Raise",
+    "difficulty": 2,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "cable_station"
+      ]
+    ],
+    "load_type": "cable",
+    "step_kg": 2.5,
+    "start_kg": 2.5,
+    "min_kg": 2.5,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "A6",
+    "source_id": "Dumbbell_Bicep_Curl",
+    "name_id": "Biceps curl dumbbell",
+    "name_en": "Dumbbell Bicep Curl",
+    "difficulty": 2,
+    "priority": 3,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 1,
+    "start_kg": 4,
+    "min_kg": 1,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B1",
+    "source_id": "Hyperextensions_Back_Extensions",
+    "name_id": "Back extension",
+    "name_en": "Hyperextensions (Back Extensions)",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "bodyweight_reps",
+    "equipment_required": [
+      [
+        "back_extension_bench"
+      ]
+    ],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "B1",
+    "source_id": "Stiff-Legged_Dumbbell_Deadlift",
+    "name_id": "Romanian deadlift dumbbell",
+    "name_en": "Stiff-Legged Dumbbell Deadlift",
+    "difficulty": 2,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 2,
+    "start_kg": 4,
+    "min_kg": 2,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B1",
+    "source_id": "Romanian_Deadlift",
+    "name_id": "Romanian deadlift barbell",
+    "name_en": "Romanian Deadlift",
+    "difficulty": 3,
+    "priority": 3,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "barbell"
+      ]
+    ],
+    "load_type": "barbell",
+    "step_kg": 2.5,
+    "start_kg": 20,
+    "min_kg": 20,
+    "needs_supervision": true,
+    "has_guide": false
+  },
+  {
+    "slot": "B2",
+    "source_id": "Machine_Shoulder_Military_Press",
+    "name_id": "Shoulder press mesin",
+    "name_en": "Machine Shoulder (Military) Press",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "shoulder_press_machine"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 5,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "B2",
+    "source_id": "Seated_Cable_Shoulder_Press",
+    "name_id": "Shoulder press kabel duduk",
+    "name_en": "Seated Cable Shoulder Press",
+    "difficulty": 1,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "cable_station"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "load_type": "cable",
+    "step_kg": 2.5,
+    "start_kg": 5,
+    "min_kg": 2.5,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B2",
+    "source_id": "Dumbbell_Shoulder_Press",
+    "name_id": "Dumbbell shoulder press",
+    "name_en": "Dumbbell Shoulder Press",
+    "difficulty": 2,
+    "priority": 3,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 1,
+    "start_kg": 4,
+    "min_kg": 1,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B3",
+    "source_id": "Seated_Cable_Rows",
+    "name_id": "Seated cable row",
+    "name_en": "Seated Cable Rows",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "seated_row"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 10,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "B3",
+    "source_id": "Leverage_Iso_Row",
+    "name_id": "Row mesin dada bersandar",
+    "name_en": "Leverage Iso Row",
+    "difficulty": 1,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "row_machine"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 10,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B3",
+    "source_id": "Dumbbell_Incline_Row",
+    "name_id": "Dumbbell row dada di bangku miring",
+    "name_en": "Dumbbell Incline Row",
+    "difficulty": 2,
+    "priority": 3,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 2,
+    "start_kg": 4,
+    "min_kg": 2,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B3",
+    "source_id": "One-Arm_Dumbbell_Row",
+    "name_id": "Dumbbell row satu tangan",
+    "name_en": "One-Arm Dumbbell Row",
+    "difficulty": 2,
+    "priority": 4,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ],
+      [
+        "adjustable_bench"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 2,
+    "start_kg": 6,
+    "min_kg": 2,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B4",
+    "source_id": "Seated_Leg_Curl",
+    "name_id": "Leg curl duduk",
+    "name_en": "Seated Leg Curl",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "leg_curl_machine"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 10,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "B4",
+    "source_id": "Lying_Leg_Curls",
+    "name_id": "Leg curl telungkup",
+    "name_en": "Lying Leg Curls",
+    "difficulty": 1,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "leg_curl_machine"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 10,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B4",
+    "source_id": "Split_Squat_with_Dumbbells",
+    "name_id": "Split squat dumbbell",
+    "name_en": "Split Squat with Dumbbells",
+    "difficulty": 2,
+    "priority": 3,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 1,
+    "start_kg": 2,
+    "min_kg": 1,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B4",
+    "source_id": "Dumbbell_Lunges",
+    "name_id": "Lunge dumbbell",
+    "name_en": "Dumbbell Lunges",
+    "difficulty": 3,
+    "priority": 4,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 1,
+    "start_kg": 2,
+    "min_kg": 1,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B5",
+    "source_id": "Side_Bridge",
+    "name_id": "Side plank",
+    "name_en": "Side Bridge",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "time",
+    "equipment_required": [],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "B5",
+    "source_id": "Pallof_Press",
+    "name_id": "Pallof press",
+    "name_en": "Pallof Press",
+    "difficulty": 2,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "cable_station"
+      ]
+    ],
+    "load_type": "cable",
+    "step_kg": 2.5,
+    "start_kg": 2.5,
+    "min_kg": 2.5,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B6",
+    "source_id": "Triceps_Pushdown_-_Rope_Attachment",
+    "name_id": "Triceps pushdown tali",
+    "name_en": "Triceps Pushdown - Rope Attachment",
+    "difficulty": 2,
+    "priority": 1,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "cable_station"
+      ]
+    ],
+    "load_type": "cable",
+    "step_kg": 2.5,
+    "start_kg": 5,
+    "min_kg": 2.5,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B6",
+    "source_id": "Leg_Extensions",
+    "name_id": "Leg extension",
+    "name_en": "Leg Extensions",
+    "difficulty": 2,
+    "priority": 2,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "leg_extension_machine"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 5,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "B6",
+    "source_id": "Hammer_Curls",
+    "name_id": "Hammer curl",
+    "name_en": "Hammer Curls",
+    "difficulty": 2,
+    "priority": 3,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "dumbbells"
+      ]
+    ],
+    "load_type": "dumbbell",
+    "step_kg": 1,
+    "start_kg": 4,
+    "min_kg": 1,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "CARDIO",
+    "source_id": "Walking_Treadmill",
+    "name_id": "Jalan di treadmill",
+    "name_en": "Walking, Treadmill",
+    "difficulty": 1,
+    "priority": 1,
+    "measure_type": "cardio",
+    "equipment_required": [
+      [
+        "treadmill"
+      ]
+    ],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "CARDIO",
+    "source_id": "Bicycling_Stationary",
+    "name_id": "Sepeda statis",
+    "name_en": "Bicycling, Stationary",
+    "difficulty": 1,
+    "priority": 2,
+    "measure_type": "cardio",
+    "equipment_required": [
+      [
+        "stationary_bike"
+      ]
+    ],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "CARDIO",
+    "source_id": "Recumbent_Bike",
+    "name_id": "Sepeda statis bersandar",
+    "name_en": "Recumbent Bike",
+    "difficulty": 1,
+    "priority": 3,
+    "measure_type": "cardio",
+    "equipment_required": [
+      [
+        "recumbent_bike"
+      ]
+    ],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": false
+  },
+  {
+    "slot": "CARDIO",
+    "source_id": "Elliptical_Trainer",
+    "name_id": "Elliptical",
+    "name_en": "Elliptical Trainer",
+    "difficulty": 1,
+    "priority": 4,
+    "measure_type": "cardio",
+    "equipment_required": [
+      [
+        "elliptical"
+      ]
+    ],
+    "load_type": null,
+    "step_kg": null,
+    "start_kg": null,
+    "min_kg": null,
+    "needs_supervision": false,
+    "has_guide": false
+  }
+]

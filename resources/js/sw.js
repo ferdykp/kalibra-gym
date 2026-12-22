@@ -1,0 +1,33 @@
+/// <reference lib="webworker" />
+// Service worker (06 §5.4). API POST tidak di-cache; antrean op ditangani modul JS sendiri.
+import { ExpirationPlugin } from 'workbox-expiration';
+import { cleanupOutdatedCaches, matchPrecache, precacheAndRoute } from 'workbox-precaching';
+import { registerRoute, setCatchHandler } from 'workbox-routing';
+import { CacheFirst, NetworkFirst } from 'workbox-strategies';
+
+cleanupOutdatedCaches();
+precacheAndRoute(self.__WB_MANIFEST);
+
+// Halaman Blade: jaringan dulu, timeout 3 detik, lalu cache.
+registerRoute(
+    ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/api/'),
+    new NetworkFirst({ cacheName: 'pages', networkTimeoutSeconds: 3, plugins: [new ExpirationPlugin({ maxEntries: 40 })] }),
+);
+
+// Gambar exercise: cache dulu, maks 300 entri, 60 hari.
+registerRoute(
+    ({ url }) => url.pathname.startsWith('/storage/exercises/'),
+    new CacheFirst({ cacheName: 'exercise-images', plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 60 * 24 * 3600 })] }),
+);
+
+// Snapshot sesi (GET): jaringan dulu.
+registerRoute(
+    ({ url, request }) => request.method === 'GET' && /^\/api\/sessions\/[^/]+$/.test(url.pathname),
+    new NetworkFirst({ cacheName: 'api-sessions', networkTimeoutSeconds: 4, plugins: [new ExpirationPlugin({ maxEntries: 10 })] }),
+);
+
+// Navigasi gagal dan tidak ada di cache → halaman offline.
+setCatchHandler(async ({ request }) => (request.mode === 'navigate' ? (await matchPrecache('/offline')) ?? Response.error() : Response.error()));
+
+self.addEventListener('message', (e) => e.data === 'SKIP_WAITING' && self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

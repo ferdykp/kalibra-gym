@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Web;
+
+use App\Domain\Program\Actions\SwapExercise;
+use App\Domain\Program\Queries\ProgramOverview;
+use App\Http\Controllers\Controller;
+use App\Models\Adjustment;
+use App\Models\Exercise;
+use App\Models\Program;
+use App\Models\ProgramExercise;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+final class ProgramController extends Controller
+{
+    public function summary(Request $request, ProgramOverview $overview): View|RedirectResponse
+    {
+        $program = $request->user()->activeProgram;
+        if ($program === null) {
+            return redirect()->route('dashboard');
+        }
+        $profile = $request->user()->profile;
+
+        return view('program.summary', [
+            'program' => $program, 'a' => $overview->exercises($program, 'A'), 'b' => $overview->exercises($program, 'B'),
+            'capped' => $profile->requested_days_per_week > $profile->days_per_week ? $profile->requested_days_per_week : null,
+        ]);
+    }
+
+    public function index(Request $request, ProgramOverview $overview, SwapExercise $swap): View|RedirectResponse
+    {
+        $program = $request->user()->activeProgram;
+        if ($program === null) {
+            return redirect()->route('dashboard');
+        }
+        $sessions = [];
+        foreach (['A', 'B'] as $type) {
+            $sessions[$type] = $overview->exercises($program, $type)->map(fn (ProgramExercise $e) => [
+                'model' => $e,
+                'alternatives' => $swap->alternatives($e->setRelation('program', $program))->map(fn ($c) => [
+                    'id' => $c->exercise_id, 'name' => $c->exercise->displayName(), 'equipment' => $c->exercise->equipment_category,
+                    'level' => __('library.levels')[$c->difficulty] ?? '', 'image' => $c->exercise->images->first()?->url(),
+                ])->values()->all(),
+            ]);
+        }
+
+        return view('program.index', ['program' => $program, 'sessions' => $sessions, 'cardio' => $overview->cardio($program), 'journey' => $overview->journey($program), 'histories' => $this->histories($program)]);
+    }
+
+    public function swap(Request $request, ProgramExercise $programExercise, SwapExercise $action): RedirectResponse
+    {
+        Gate::authorize('update', $programExercise);
+        $data = $request->validate(['exercise_id' => 'required|integer']);
+        $programExercise->setRelation('program', $programExercise->program()->with('user')->first());
+        $action->handle($programExercise, (int) $data['exercise_id']);
+
+        return redirect()->route('program')->with('status', __('program.swap_done'));
+    }
+
+    public function step(Request $request, ProgramExercise $programExercise): RedirectResponse
+    {
+        Gate::authorize('update', $programExercise);
+        abort_unless($programExercise->measure_type === 'weight_reps', 422);
+        $data = $request->validate(['step_kg' => 'required|numeric|min:0.5|max:25']);
+        $programExercise->update(['step_kg' => $data['step_kg']]);
+
+        return redirect()->route('program')->with('status', __('program.step_saved'));
+    }
+
+    /** @return array<int, list<array{at: string, text: string}>> program_exercise_id → perubahan, terbaru di atas (US-12) */
+    private function histories(Program $program): array
+    {
+        $names = Exercise::pluck('name_id', 'id');
+        $out = [];
+        foreach (Adjustment::where('program_id', $program->id)->whereNotNull('program_exercise_id')->latest('id')->limit(200)->get() as $a) {
+            if ($a->before === $a->after) {
+                continue;
+            }
+            $p = $a->message_params;
+            $kg = fn ($w) => $w === null ? '' : rtrim(rtrim(number_format((float) $w, 2, ',', ''), '0'), ',');
+            $text = __("reasons.{$a->reason_code}", ['exercise' => $names[$p['exercise_id'] ?? 0] ?? '', 'weight' => $kg($p['weight'] ?? $a->after['weight'] ?? null), 'rep_min' => $p['rep_min'] ?? '', 'rep_max' => $p['rep_max'] ?? '']);
+            if ($text === "reasons.{$a->reason_code}" || $text === '') {
+                $text = __('program.history_reps', ['from' => implode(',', $a->before['target_reps'] ?? []), 'to' => implode(',', $a->after['target_reps'] ?? [])]);
+            }
+            $out[$a->program_exercise_id][] = ['at' => $a->created_at?->format('d M Y') ?? '', 'text' => $text.' ('.__('program.history_weight', ['from' => $kg($a->before['weight'] ?? null), 'to' => $kg($a->after['weight'] ?? null)]).')'];
+        }
+
+        return $out;
+    }
+}

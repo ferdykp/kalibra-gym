@@ -1,0 +1,1150 @@
+{
+  "description": "Progression + adjustment vectors generated from docs/02-workout-logic.md (PRG-*, ADJ-01/03/13). Range 8-12 unless state says otherwise. Keys follow docs/07-database-schema.md column names. expected.rule_ids lists every rule that fired, in order.",
+  "cases": [
+    {
+      "name": "PRG-01 nyeri",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 10,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 5,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "pain"
+        }
+      ],
+      "expected": {
+        "reason_code": "not_evaluated",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            10,
+            10,
+            10
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-01"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-01 tanpa set",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [],
+      "expected": {
+        "reason_code": "not_evaluated",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            10,
+            10,
+            10
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-01"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-02 teknik",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": true,
+          "discomfort": "none"
+        },
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "technique_hold",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            10,
+            10,
+            10
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-02"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-03 di bawah rentang",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 8,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 7,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "below_range",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            10,
+            10,
+            10
+          ],
+          "fail_streak": 1,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-03"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-03 kedua -> ADJ-01 reset",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 1,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 8,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 7,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "reset",
+        "state": {
+          "weight_kg": 20.0,
+          "target_reps": [
+            8,
+            8,
+            8
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-03",
+          "ADJ-01"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-03 setelah jeda tidak menambah fail",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 1,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 8,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 7,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "below_range",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            10,
+            10,
+            10
+          ],
+          "fail_streak": 1,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-03"
+        ]
+      },
+      "first_after_gap": true
+    },
+    {
+      "name": "PRG-04 naik beban fase 2",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          12,
+          12,
+          12
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "weight_up",
+        "state": {
+          "weight_kg": 30.0,
+          "target_reps": [
+            8,
+            8,
+            8
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-04"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-04 repetisi lebih dari rep_max dihitung rep_max",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          12,
+          12,
+          12
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 14,
+          "reserve": "4_plus",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 13,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "weight_up",
+        "state": {
+          "weight_kg": 30.0,
+          "target_reps": [
+            8,
+            8,
+            8
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-04"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-04 fase 1 semua 4_plus",
+      "phase": 1,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 10,
+        "rep_max": 12,
+        "target_reps": [
+          12,
+          12
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 12,
+          "reserve": "4_plus",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 12,
+          "reserve": "4_plus",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "weight_up",
+        "state": {
+          "weight_kg": 30.0,
+          "target_reps": [
+            10,
+            10
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-04"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-05 fase 1 tidak semua 4_plus",
+      "phase": 1,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 10,
+        "rep_max": 12,
+        "target_reps": [
+          12,
+          12
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 12,
+          "reserve": "4_plus",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "phase1_hold",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            12,
+            12
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-05"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-06 set terakhir 0_1 di batas atas",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          12,
+          12,
+          12
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 12,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 12,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "effort_hold",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            12,
+            12,
+            12
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 1,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-06"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-06 sudah hold 1x -> PRG-07",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          11,
+          11,
+          11
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 1,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 11,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 11,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 11,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "reps_up",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            12,
+            12,
+            12
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-07"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-07 contoh dokumen",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          8,
+          8,
+          8
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 10,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 8,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "reps_up",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            11,
+            10,
+            9
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-07"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-07 target tidak tercapai tetap",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 10,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "reps_up",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            11,
+            10,
+            10
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-07"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "PRG-15 tidak ada set capai target (stall 1)",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 8,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "reps_up",
+        "state": {
+          "weight_kg": 25,
+          "target_reps": [
+            10,
+            10,
+            10
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 1
+        },
+        "rule_ids": [
+          "PRG-07"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "ADJ-13 stall ketiga -> reset",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 2
+      },
+      "sets": [
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 9,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 8,
+          "reserve": "2_3",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "stall_reset",
+        "state": {
+          "weight_kg": 20.0,
+          "target_reps": [
+            8,
+            8,
+            8
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-07",
+          "ADJ-13"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "ADJ-03 set pertama 0_1 kedua kali",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 0,
+        "heavy_first_set_streak": 1,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 10,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 10,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 10,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "too_heavy",
+        "state": {
+          "weight_kg": 20.0,
+          "target_reps": [
+            10,
+            10,
+            10
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 1,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-06",
+          "ADJ-03"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "ADJ-01 didahulukan atas ADJ-03",
+      "phase": 2,
+      "state": {
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 1,
+        "heavy_first_set_streak": 1,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 7,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 7,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 6,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "reset",
+        "state": {
+          "weight_kg": 20.0,
+          "target_reps": [
+            8,
+            8,
+            8
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-03",
+          "ADJ-01"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "Reset 10% minimal 1 step (beban kecil)",
+      "phase": 2,
+      "state": {
+        "weight_kg": 10,
+        "step_kg": 5,
+        "min_kg": 5,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 1,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 7,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 7,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 6,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "reset",
+        "state": {
+          "weight_kg": 5.0,
+          "target_reps": [
+            8,
+            8,
+            8
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-03",
+          "ADJ-01"
+        ]
+      },
+      "first_after_gap": false
+    },
+    {
+      "name": "Reset barbell 10% dibulatkan",
+      "phase": 3,
+      "state": {
+        "weight_kg": 42.5,
+        "step_kg": 2.5,
+        "min_kg": 20,
+        "rep_min": 8,
+        "rep_max": 12,
+        "target_reps": [
+          10,
+          10,
+          10
+        ],
+        "fail_streak": 1,
+        "heavy_first_set_streak": 0,
+        "hold_streak": 0,
+        "stall_streak": 0
+      },
+      "sets": [
+        {
+          "reps": 7,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 7,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        },
+        {
+          "reps": 6,
+          "reserve": "0_1",
+          "technique_flag": false,
+          "discomfort": "none"
+        }
+      ],
+      "expected": {
+        "reason_code": "reset",
+        "state": {
+          "weight_kg": 37.5,
+          "target_reps": [
+            8,
+            8,
+            8
+          ],
+          "fail_streak": 0,
+          "heavy_first_set_streak": 0,
+          "hold_streak": 0,
+          "stall_streak": 0
+        },
+        "rule_ids": [
+          "PRG-03",
+          "ADJ-01"
+        ]
+      },
+      "first_after_gap": false
+    }
+  ]
+}

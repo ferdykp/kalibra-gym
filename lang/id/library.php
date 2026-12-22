@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'title' => 'Library',
+    'search' => 'Cari exercise…',
+    'guide_badge' => 'Panduan Pemula',
+    'guide_only' => 'Panduan Pemula saja',
+    'muscle' => 'Otot',
+    'equipment' => 'Equipment',
+    'level' => 'Tingkat',
+    'levels' => [1 => 'Pemula', 2 => 'Menengah', 3 => 'Mahir'],
+    'all' => 'Semua',
+    'reset' => 'Hapus filter',
+    'empty' => 'Tidak ada yang cocok. Coba kata lain atau hapus filter.',
+    'load_more' => 'Muat lagi',
+    'glossary' => 'Kamus istilah',
+    'glossary_intro' => 'Arti istilah yang sering muncul di gym.',
+    'primary' => 'Otot utama',
+    'secondary' => 'Otot pendukung',
+    'start' => 'Posisi awal',
+    'end' => 'Posisi akhir',
+    'no_image' => 'Gambar belum tersedia',
+    'supervision' => 'Gerakan ini sebaiknya dipelajari pertama kali dengan pendampingan pelatih atau teman yang berpengalaman.',
+    'no_guide' => 'Panduan berbahasa Indonesia belum tersedia. Berikut instruksi aslinya (Bahasa Inggris).',
+    'guide' => [
+        'purpose' => 'Tujuan',
+        'setup' => 'Persiapan',
+        'steps' => 'Langkah',
+        'feel' => 'Rasanya harus di mana',
+        'mistakes' => 'Kesalahan umum',
+        'stop' => 'Berhenti kalau…',
+        'breathing' => 'Pernapasan',
+    ],
+    'original_instructions' => 'Instruksi asli',
+    'attribution' => 'Data dan gambar exercise: free-exercise-db (Unlicense / public domain).',
+    'term_tap' => 'Ketuk istilah bergaris untuk melihat artinya.',
+    'close' => 'Tutup',
+    'back' => 'Kembali',
+];

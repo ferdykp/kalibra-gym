@@ -1,0 +1,119 @@
+[
+  {
+    "code": "A1",
+    "session_type": "A",
+    "position": 1,
+    "name_id": "Lutut dominan",
+    "pattern": "knee_dominant",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "A2",
+    "session_type": "A",
+    "position": 2,
+    "name_id": "Dorong horizontal",
+    "pattern": "horizontal_push",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "A3",
+    "session_type": "A",
+    "position": 3,
+    "name_id": "Tarik vertikal",
+    "pattern": "vertical_pull",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "A4",
+    "session_type": "A",
+    "position": 4,
+    "name_id": "Pinggul ringan",
+    "pattern": "hip_light",
+    "min_phase": 1,
+    "trim_order": 2
+  },
+  {
+    "code": "A5",
+    "session_type": "A",
+    "position": 5,
+    "name_id": "Core",
+    "pattern": "core",
+    "min_phase": 1,
+    "trim_order": 3
+  },
+  {
+    "code": "A6",
+    "session_type": "A",
+    "position": 6,
+    "name_id": "Aksesori",
+    "pattern": "accessory",
+    "min_phase": 2,
+    "trim_order": 1
+  },
+  {
+    "code": "B1",
+    "session_type": "B",
+    "position": 1,
+    "name_id": "Pinggul / hinge",
+    "pattern": "hinge",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "B2",
+    "session_type": "B",
+    "position": 2,
+    "name_id": "Dorong vertikal",
+    "pattern": "vertical_push",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "B3",
+    "session_type": "B",
+    "position": 3,
+    "name_id": "Tarik horizontal",
+    "pattern": "horizontal_pull",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "B4",
+    "session_type": "B",
+    "position": 4,
+    "name_id": "Kaki kedua",
+    "pattern": "leg_secondary",
+    "min_phase": 1,
+    "trim_order": 2
+  },
+  {
+    "code": "B5",
+    "session_type": "B",
+    "position": 5,
+    "name_id": "Core",
+    "pattern": "core",
+    "min_phase": 1,
+    "trim_order": 3
+  },
+  {
+    "code": "B6",
+    "session_type": "B",
+    "position": 6,
+    "name_id": "Aksesori",
+    "pattern": "accessory",
+    "min_phase": 2,
+    "trim_order": 1
+  },
+  {
+    "code": "CARDIO",
+    "session_type": "*",
+    "position": 9,
+    "name_id": "Cardio penutup",
+    "pattern": "cardio",
+    "min_phase": 1,
+    "trim_order": 4
+  }
+]

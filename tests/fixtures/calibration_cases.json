@@ -1,0 +1,287 @@
+{
+  "description": "Shared test vectors for CalibrationEngine (PHP) and calibration.js (JS). Generated from docs/02-workout-logic.md CAL-03..10. input.answer is a Reserve value or 'pain'/'uncomfortable' (discomfort flags).",
+  "calibration": [
+    {
+      "name": "4_plus naik 1 step",
+      "input": {
+        "attempt_no": 1,
+        "weight_kg": 10,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "4_plus",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": false,
+        "next_weight": 15.0,
+        "reason": "increase"
+      }
+    },
+    {
+      "name": "6_plus naik 2 step",
+      "input": {
+        "attempt_no": 1,
+        "weight_kg": 10,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "6_plus",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": false,
+        "next_weight": 20.0,
+        "reason": "increase"
+      }
+    },
+    {
+      "name": "2_3 selesai minus 1 step",
+      "input": {
+        "attempt_no": 2,
+        "weight_kg": 20,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "2_3",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": true,
+        "working_weight": 15.0,
+        "reason": "found"
+      }
+    },
+    {
+      "name": "0_1 selesai minus 2 step",
+      "input": {
+        "attempt_no": 2,
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "0_1",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": true,
+        "working_weight": 15.0,
+        "reason": "found_heavy"
+      }
+    },
+    {
+      "name": "tidak sampai 10 repetisi",
+      "input": {
+        "attempt_no": 2,
+        "weight_kg": 25,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "2_3",
+        "completed_reps": 7
+      },
+      "expected": {
+        "done": true,
+        "working_weight": 15.0,
+        "reason": "incomplete"
+      }
+    },
+    {
+      "name": "percobaan ke-4 masih ringan",
+      "input": {
+        "attempt_no": 4,
+        "weight_kg": 30,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "4_plus",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": true,
+        "working_weight": 30.0,
+        "reason": "max_attempts"
+      }
+    },
+    {
+      "name": "percobaan ke-4 sangat ringan",
+      "input": {
+        "attempt_no": 4,
+        "weight_kg": 30,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "6_plus",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": true,
+        "working_weight": 30.0,
+        "reason": "max_attempts"
+      }
+    },
+    {
+      "name": "hasil di bawah minimum dipotong ke minimum",
+      "input": {
+        "attempt_no": 1,
+        "weight_kg": 5,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "0_1",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": true,
+        "working_weight": 5.0,
+        "reason": "found_heavy"
+      }
+    },
+    {
+      "name": "dumbbell step 2 kg",
+      "input": {
+        "attempt_no": 1,
+        "weight_kg": 4,
+        "step_kg": 2,
+        "min_kg": 2,
+        "answer": "4_plus",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": false,
+        "next_weight": 6.0,
+        "reason": "increase"
+      }
+    },
+    {
+      "name": "leg press step 10",
+      "input": {
+        "attempt_no": 1,
+        "weight_kg": 20,
+        "step_kg": 10,
+        "min_kg": 20,
+        "answer": "2_3",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": true,
+        "working_weight": 20.0,
+        "reason": "found"
+      }
+    },
+    {
+      "name": "barbell step 2.5 pembulatan",
+      "input": {
+        "attempt_no": 2,
+        "weight_kg": 22.5,
+        "step_kg": 2.5,
+        "min_kg": 20,
+        "answer": "0_1",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": true,
+        "working_weight": 20.0,
+        "reason": "found_heavy"
+      }
+    },
+    {
+      "name": "nyeri menghentikan",
+      "input": {
+        "attempt_no": 1,
+        "weight_kg": 10,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "pain",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": true,
+        "stopped": true,
+        "reason": "pain"
+      }
+    },
+    {
+      "name": "tidak nyaman menghentikan",
+      "input": {
+        "attempt_no": 1,
+        "weight_kg": 10,
+        "step_kg": 5,
+        "min_kg": 5,
+        "answer": "uncomfortable",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": true,
+        "stopped": true,
+        "reason": "uncomfortable"
+      }
+    },
+    {
+      "name": "cable step 2.5 naik",
+      "input": {
+        "attempt_no": 3,
+        "weight_kg": 7.5,
+        "step_kg": 2.5,
+        "min_kg": 2.5,
+        "answer": "4_plus",
+        "completed_reps": 10
+      },
+      "expected": {
+        "done": false,
+        "next_weight": 10.0,
+        "reason": "increase"
+      }
+    }
+  ],
+  "rounding": [
+    {
+      "input": {
+        "weight_kg": 27,
+        "step_kg": 5,
+        "min_kg": 5
+      },
+      "expected": 25.0
+    },
+    {
+      "input": {
+        "weight_kg": 31.5,
+        "step_kg": 2.5,
+        "min_kg": 20
+      },
+      "expected": 30.0
+    },
+    {
+      "input": {
+        "weight_kg": 19,
+        "step_kg": 2.5,
+        "min_kg": 20
+      },
+      "expected": 20.0
+    },
+    {
+      "input": {
+        "weight_kg": 45,
+        "step_kg": 10,
+        "min_kg": 20
+      },
+      "expected": 40.0
+    },
+    {
+      "input": {
+        "weight_kg": 8.9,
+        "step_kg": 2,
+        "min_kg": 2
+      },
+      "expected": 8.0
+    },
+    {
+      "input": {
+        "weight_kg": 5,
+        "step_kg": 5,
+        "min_kg": 5
+      },
+      "expected": 5.0
+    },
+    {
+      "input": {
+        "weight_kg": 22.5,
+        "step_kg": 5,
+        "min_kg": 5
+      },
+      "expected": 20.0
+    }
+  ]
+}

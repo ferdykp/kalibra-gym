@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'vitest';
+import { memoryStore } from './persist.js';
+import { createSessionApp } from './sessionApp.js';
+
+const t = { cal_try: 'Percobaan :n', rest_next: 'Berikutnya: set :n — :weight kg × :reps', load_failed: 'x', swap_offline: 'offline', summary_interim_title: 'Sesi selesai' };
+
+const snapshot = () => ({
+    session: { uuid: 'u1', status: 'in_progress', type: 'A', phase: 1, started_at: new Date(0).toISOString() },
+    summary: null,
+    exercises: [
+        { id: 1, position: 1, status: 'pending', exercise: { id: 10, name: 'Leg press' }, measure_type: 'weight_reps', step_kg: 10, min_kg: 20, start_kg: 20, sets_planned: 2, rep_min: 10, rep_max: 12, target_weight_kg: null, target_reps: [10, 10], rest_seconds: 90, warmup_sets: 0, needs_calibration: true, calibrated_weight_kg: null, sets: [], alternatives: [{ id: 99, name: 'Squat' }] },
+        { id: 2, position: 2, status: 'pending', exercise: { id: 11, name: 'Plank' }, measure_type: 'time', step_kg: null, min_kg: null, sets_planned: 2, rep_min: 20, rep_max: 45, target_weight_kg: null, target_reps: [20, 20], rest_seconds: 60, warmup_sets: 0, needs_calibration: false, calibrated_weight_kg: null, sets: [], alternatives: [] },
+    ],
+});
+
+async function make(over = {}) {
+    let clock = 1_000_000;
+    const sent = [];
+    const api = { getSession: async () => snapshot(), sync: async (_u, ops) => { sent.push(...ops); return { results: ops.map((o) => ({ op_id: o.op_id, result: 'applied' })), session: { status: 'in_progress', evaluated: false }, summary: null }; }, ...over.api };
+    const app = createSessionApp({ uuid: 'u1', t, noTimers: true }, { api, store: over.store ?? memoryStore(), now: () => clock, online: over.online ?? true, vibrate: () => {} });
+    await app.init();
+    return { app, sent, advance: (ms) => (clock += ms) };
+}
+
+describe('sessionApp', () => {
+    it('mulai dari pemanasan, lalu kalibrasi untuk exercise tanpa beban', async () => {
+        const { app } = await make();
+        expect(app.screen).toBe('warmup');
+        app.finishWarmup();
+        expect(app.screen).toBe('calibration');
+    });
+
+    it('alur kalibrasi: 4_plus naik, 2_3 selesai; op tersusun berurutan', async () => {
+        const { app, sent } = await make();
+        app.finishWarmup();
+        app.startCalibration();
+        expect(app.calib.weight).toBe(20);
+        app.calibTried();
+        app.calibAnswer('4_plus');
+        expect(app.calib.weight).toBe(30);
+        expect(app.rest.total).toBe(60);
+        app.calibTried();
+        app.calibAnswer('2_3'); // 30 - 10 = 20
+        expect(app.screen).toBe('calibration'); // hasil tetap tampil sebelum lanjut
+        expect(app.calib.phase).toBe('result');
+        expect(app.calib.result).toBe(20);
+        app.calibContinue();
+        expect(app.screen).toBe('exercise');
+        expect(app.draft).toEqual({ set_no: 1, weight: 20, reps: 10 });
+        await app.flushNow();
+        expect(sent.map((o) => o.type)).toEqual(['set_upserted', 'set_upserted', 'calibration_completed']);
+        expect(sent.at(-1).payload).toMatchObject({ working_weight_kg: 20, skipped: false });
+    });
+
+    it('catat set → wajib jawab → timer istirahat dari timestamp', async () => {
+        const { app, advance } = await make();
+        app.finishWarmup();
+        app.calibManual();
+        app.calib.weight = 30;
+        app.calibManualSave();
+        app.calibContinue();
+        app.completeSet();
+        expect(app.sheet).toBe('reserve');
+        app.answerReserve('2_3');
+        expect(app.sets).toHaveLength(1);
+        expect(app.rest.total).toBe(90);
+        app.tick = advance(30_000);
+        expect(app.restLeft).toBe(60);
+        app.tick = advance(100_000); // layar terkunci lama
+        expect(app.restLeft).toBe(0);
+        app.addRest(15);
+        app.tick = advance(0);
+        expect(app.restLeft).toBeGreaterThan(0);
+    });
+
+    it('nyeri: set tercatat, exercise dilewati, pesan keselamatan, lalu pilih hindari', async () => {
+        const { app, sent } = await make();
+        app.finishWarmup();
+        app.calibManual();
+        app.calibManualSave();
+        app.calibContinue();
+        app.completeSet();
+        app.chooseDiscomfort('pain');
+        expect(app.sheet).toBe('safety');
+        expect(app.ex.status).toBe('skipped');
+        app.avoidExercise(true);
+        expect(app.ex.exercise.name).toBe('Plank');
+        await app.flushNow();
+        expect(sent.map((o) => o.type)).toEqual(expect.arrayContaining(['exercise_skipped', 'preference_set']));
+    });
+
+    it('selesai: konfirmasi kalau ada set belum dicatat, antrean terkirim, ringkasan sementara saat offline', async () => {
+        const { app } = await make();
+        app.online = false;
+        app.finishWarmup();
+        app.requestFinish();
+        expect(app.sheet).toBe('confirm_finish');
+        await app.doFinish();
+        expect(app.screen).toBe('summary');
+        expect(app.summary.interim).toBe(true);
+        expect(app.pendingOps).toBe(1); // belum terkirim karena offline
+    });
+
+    it('pulih setelah reload: antrean dan posisi tersimpan', async () => {
+        const store = memoryStore();
+        const a = await make({ store });
+        a.app.finishWarmup();
+        a.app.calibManual();
+        a.app.calibManualSave();
+        a.app.calibContinue();
+        a.app.completeSet();
+        a.app.answerReserve('4_plus');
+        await a.app.save();
+
+        const b = await make({ store, online: false, api: { getSession: async () => { throw new Error('x'); } } });
+        expect(b.app.sets).toHaveLength(1);
+        expect(b.app.pendingOps).toBeGreaterThan(0);
+        expect(b.app.warmupDone).toBe(true);
+    });
+});

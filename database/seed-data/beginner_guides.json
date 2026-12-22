@@ -1,0 +1,270 @@
+[
+  {
+    "source_id": "Leg_Press",
+    "purpose": "Melatih otot paha depan, bokong, dan paha belakang dengan posisi punggung tersandar, jadi lebih aman dipelajari daripada squat dengan beban bebas.",
+    "setup": [
+      "Atur sandaran supaya lutut menekuk sekitar 90 derajat saat kaki di pijakan.",
+      "Letakkan kaki selebar bahu di tengah pijakan, ujung kaki sedikit menghadap keluar.",
+      "Punggung dan pinggul menempel penuh di sandaran. Pegang pegangan di samping kursi.",
+      "Pilih beban di pin atau pasang piringan sesuai angka di aplikasi."
+    ],
+    "steps": [
+      "Dorong pijakan sedikit untuk melepas pengaman, lalu buka pengamannya.",
+      "Tekuk lutut pelan-pelan sampai paha mendekati dada, selama sekitar 2 detik.",
+      "Dorong kembali lewat tumit dan tengah telapak kaki sampai kaki hampir lurus.",
+      "Jangan mengunci lutut di atas. Ulangi sesuai target, lalu kembalikan pengaman sebelum turun dari mesin."
+    ],
+    "feel": "Paha depan dan bokong terasa bekerja. Punggung bawah tidak boleh terasa tertekan.",
+    "mistakes": [
+      "Pinggul terangkat dari sandaran di posisi bawah.",
+      "Lutut masuk ke dalam saat mendorong.",
+      "Mengunci lutut lurus di posisi atas.",
+      "Tumit terangkat dari pijakan."
+    ],
+    "stop": [
+      "Nyeri tajam di lutut atau punggung bawah.",
+      "Punggung bawah terasa tertekuk atau tertekan di posisi bawah."
+    ],
+    "breathing": "Tarik napas saat menurunkan, hembuskan saat mendorong."
+  },
+  {
+    "source_id": "Leverage_Chest_Press",
+    "purpose": "Melatih otot dada, bahu depan, dan lengan belakang dengan jalur gerak yang sudah dipandu mesin.",
+    "setup": [
+      "Atur tinggi kursi supaya pegangan sejajar dengan bagian tengah dada.",
+      "Duduk dengan punggung menempel sandaran dan kaki menapak di lantai.",
+      "Turunkan bahu dan dorong dada sedikit ke depan, seperti berdiri tegak.",
+      "Pilih beban dengan pin sesuai angka di aplikasi."
+    ],
+    "steps": [
+      "Pegang pegangan dengan telapak menghadap ke bawah atau ke dalam (sesuai mesin).",
+      "Dorong ke depan sampai lengan hampir lurus, selama sekitar 1 detik.",
+      "Tahan sebentar, lalu kembalikan pelan-pelan selama sekitar 2 detik sampai pegangan sejajar dada.",
+      "Jangan biarkan beban menghantam tumpukan pelat di antara repetisi."
+    ],
+    "feel": "Dada dan lengan belakang terasa bekerja. Bahu tidak boleh terasa terjepit.",
+    "mistakes": [
+      "Bahu naik ke arah telinga.",
+      "Punggung terangkat dari sandaran.",
+      "Siku terlalu terbuka lurus ke samping.",
+      "Gerakan terlalu cepat dan memantul."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu atau siku.",
+      "Bahu terasa seperti 'tergelincir' atau tidak stabil."
+    ],
+    "breathing": "Hembuskan saat mendorong, tarik napas saat kembali."
+  },
+  {
+    "source_id": "Wide-Grip_Lat_Pulldown",
+    "purpose": "Melatih otot punggung samping (lats) dan lengan depan. Ini persiapan yang baik sebelum belajar pull-up.",
+    "setup": [
+      "Atur bantalan paha supaya paha terkunci rapat saat duduk.",
+      "Pegang batang sedikit lebih lebar dari bahu, telapak menghadap ke depan.",
+      "Duduk tegak dengan dada sedikit terangkat dan badan sedikit condong ke belakang.",
+      "Pilih beban dengan pin sesuai angka di aplikasi."
+    ],
+    "steps": [
+      "Turunkan bahu dulu, seperti memasukkan bahu ke saku belakang.",
+      "Tarik batang ke arah dada atas dengan menurunkan siku ke samping badan.",
+      "Berhenti saat batang sekitar sejajar dagu sampai dada atas.",
+      "Kembalikan pelan-pelan sampai lengan hampir lurus, selama sekitar 2 detik."
+    ],
+    "feel": "Punggung samping di bawah ketiak terasa bekerja, bukan hanya lengan.",
+    "mistakes": [
+      "Menarik batang ke belakang leher.",
+      "Badan mengayun ke belakang untuk membantu tarikan.",
+      "Bahu naik ke arah telinga.",
+      "Melepas beban terlalu cepat ke atas."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu atau siku.",
+      "Kesemutan menjalar ke lengan."
+    ],
+    "breathing": "Hembuskan saat menarik, tarik napas saat mengembalikan."
+  },
+  {
+    "source_id": "Butt_Lift_Bridge",
+    "purpose": "Melatih otot bokong dan paha belakang tanpa alat, sekaligus belajar menggerakkan pinggul dengan benar.",
+    "setup": [
+      "Berbaring telentang di matras, lutut ditekuk, telapak kaki menapak selebar pinggul.",
+      "Tumit sekitar satu jengkal dari bokong.",
+      "Tangan di samping badan, telapak menghadap ke lantai."
+    ],
+    "steps": [
+      "Kencangkan perut sedikit, seperti bersiap batuk.",
+      "Tekan tumit ke lantai dan angkat pinggul sampai badan lurus dari bahu ke lutut.",
+      "Kencangkan bokong di atas selama 1 detik.",
+      "Turunkan pinggul pelan-pelan sampai hampir menyentuh lantai, lalu ulangi."
+    ],
+    "feel": "Bokong terasa bekerja. Kalau yang terasa paha belakang kram, geser tumit sedikit lebih dekat ke bokong.",
+    "mistakes": [
+      "Melengkungkan punggung bawah di posisi atas.",
+      "Mendorong lewat jari kaki, bukan tumit.",
+      "Lutut terbuka atau menutup."
+    ],
+    "stop": [
+      "Nyeri di punggung bawah.",
+      "Kram yang tidak hilang setelah istirahat."
+    ],
+    "breathing": "Hembuskan saat mengangkat pinggul, tarik napas saat turun."
+  },
+  {
+    "source_id": "Plank",
+    "purpose": "Melatih otot perut dan otot penstabil badan supaya punggung lebih terlindungi saat mengangkat beban.",
+    "setup": [
+      "Bertumpu pada lengan bawah dengan siku tepat di bawah bahu.",
+      "Kaki lurus ke belakang, bertumpu pada jari kaki selebar pinggul.",
+      "Kalau terlalu berat, mulai dengan lutut menyentuh matras."
+    ],
+    "steps": [
+      "Angkat badan sampai lurus dari kepala ke tumit.",
+      "Kencangkan perut dan bokong, tatap lantai sedikit di depan tangan.",
+      "Tahan sesuai target detik sambil tetap bernapas.",
+      "Turunkan lutut ke matras saat waktu habis atau posisi mulai rusak."
+    ],
+    "feel": "Perut terasa tegang dan bekerja. Punggung bawah tidak boleh terasa pegal.",
+    "mistakes": [
+      "Pinggul turun dan punggung melengkung.",
+      "Pinggul terlalu tinggi seperti segitiga.",
+      "Menahan napas."
+    ],
+    "stop": [
+      "Punggung bawah terasa nyeri.",
+      "Bahu terasa nyeri tajam."
+    ],
+    "breathing": "Bernapas pendek dan teratur. Jangan menahan napas."
+  },
+  {
+    "source_id": "Hyperextensions_Back_Extensions",
+    "purpose": "Melatih otot punggung bawah, bokong, dan paha belakang. Ini dasar untuk gerakan hinge seperti deadlift nanti.",
+    "setup": [
+      "Atur bantalan supaya tepi atasnya tepat di bawah tulang pinggul, sehingga badan bebas menekuk.",
+      "Kaitkan tumit di bawah bantalan kaki.",
+      "Silangkan tangan di dada."
+    ],
+    "steps": [
+      "Mulai dengan badan lurus sejajar kaki.",
+      "Tekuk di pinggul (bukan di punggung) dan turunkan badan pelan-pelan sampai terasa tarikan di paha belakang.",
+      "Naikkan badan dengan mengencangkan bokong sampai lurus kembali sejajar kaki.",
+      "Jangan mengangkat badan melewati garis lurus."
+    ],
+    "feel": "Bokong dan paha belakang bekerja, punggung bawah ikut bekerja ringan.",
+    "mistakes": [
+      "Melengkung terlalu tinggi ke belakang di posisi atas.",
+      "Gerakan cepat dan mengayun.",
+      "Bantalan terlalu tinggi sehingga perut terjepit."
+    ],
+    "stop": [
+      "Nyeri tajam di punggung bawah.",
+      "Kesemutan menjalar ke kaki."
+    ],
+    "breathing": "Tarik napas saat turun, hembuskan saat naik."
+  },
+  {
+    "source_id": "Machine_Shoulder_Military_Press",
+    "purpose": "Melatih otot bahu dan lengan belakang dengan posisi duduk bersandar yang stabil.",
+    "setup": [
+      "Atur tinggi kursi supaya pegangan sejajar atau sedikit di atas bahu.",
+      "Duduk dengan punggung menempel sandaran, kaki menapak di lantai.",
+      "Pilih beban dengan pin sesuai angka di aplikasi."
+    ],
+    "steps": [
+      "Pegang pegangan, siku sedikit di depan badan (tidak lurus ke samping).",
+      "Dorong ke atas sampai lengan hampir lurus, selama sekitar 1 detik.",
+      "Turunkan pelan-pelan selama sekitar 2 detik sampai pegangan kembali sejajar bahu.",
+      "Jaga punggung tetap menempel sandaran sepanjang gerakan."
+    ],
+    "feel": "Bahu dan lengan belakang terasa bekerja.",
+    "mistakes": [
+      "Punggung melengkung dan terangkat dari sandaran.",
+      "Mengunci siku di atas.",
+      "Bahu naik ke arah telinga di awal dorongan."
+    ],
+    "stop": [
+      "Nyeri tajam atau rasa terjepit di bahu.",
+      "Nyeri di leher."
+    ],
+    "breathing": "Hembuskan saat mendorong, tarik napas saat turun."
+  },
+  {
+    "source_id": "Seated_Cable_Rows",
+    "purpose": "Melatih otot punggung tengah, punggung samping, dan lengan depan. Membantu postur badan lebih tegak.",
+    "setup": [
+      "Duduk di bangku, kaki di pijakan dengan lutut sedikit ditekuk.",
+      "Pegang pegangan V dengan kedua tangan, lengan lurus.",
+      "Duduk tegak, dada terangkat, badan tidak membungkuk.",
+      "Pilih beban dengan pin sesuai angka di aplikasi."
+    ],
+    "steps": [
+      "Tarik pegangan ke arah perut dengan menarik siku ke belakang menyusuri badan.",
+      "Rapatkan tulang belikat di akhir tarikan selama 1 detik.",
+      "Luruskan lengan pelan-pelan selama sekitar 2 detik tanpa membungkukkan punggung.",
+      "Badan tetap tegak; boleh sedikit condong, tapi jangan mengayun."
+    ],
+    "feel": "Punggung tengah, di antara tulang belikat, terasa bekerja.",
+    "mistakes": [
+      "Mengayun badan maju-mundur untuk menarik.",
+      "Punggung membungkuk saat mengembalikan beban.",
+      "Bahu naik ke arah telinga."
+    ],
+    "stop": [
+      "Nyeri di punggung bawah.",
+      "Nyeri tajam di bahu atau siku."
+    ],
+    "breathing": "Hembuskan saat menarik, tarik napas saat mengembalikan."
+  },
+  {
+    "source_id": "Seated_Leg_Curl",
+    "purpose": "Melatih otot paha belakang (hamstring), yang sering tertinggal dibanding paha depan.",
+    "setup": [
+      "Atur sandaran supaya lutut sejajar dengan poros putar mesin (biasanya ada tanda titik).",
+      "Bantalan kaki berada tepat di atas tumit, di belakang pergelangan kaki.",
+      "Turunkan bantalan paha sampai paha terkunci rapat.",
+      "Pilih beban dengan pin sesuai angka di aplikasi."
+    ],
+    "steps": [
+      "Pegang pegangan di samping kursi.",
+      "Tekuk lutut dan tarik bantalan ke bawah sejauh nyaman, selama sekitar 1 detik.",
+      "Tahan sebentar, lalu kembalikan pelan-pelan selama sekitar 2 detik.",
+      "Jangan biarkan beban menghantam tumpukan pelat."
+    ],
+    "feel": "Paha belakang terasa bekerja. Lutut tidak boleh terasa tertekan.",
+    "mistakes": [
+      "Lutut tidak sejajar poros mesin.",
+      "Pinggul terangkat dari kursi.",
+      "Gerakan kembali terlalu cepat."
+    ],
+    "stop": [
+      "Nyeri di belakang lutut.",
+      "Kram paha belakang yang tidak hilang setelah istirahat."
+    ],
+    "breathing": "Hembuskan saat menekuk, tarik napas saat kembali."
+  },
+  {
+    "source_id": "Side_Bridge",
+    "purpose": "Melatih otot perut samping dan penstabil pinggul, membantu badan tetap tegak saat membawa beban.",
+    "setup": [
+      "Berbaring miring di matras, siku tepat di bawah bahu.",
+      "Kaki lurus bertumpuk, atau tekuk lutut untuk versi lebih mudah.",
+      "Tangan yang lain di pinggang."
+    ],
+    "steps": [
+      "Angkat pinggul sampai badan lurus dari kepala ke kaki (atau ke lutut).",
+      "Tahan sesuai target detik sambil tetap bernapas.",
+      "Turunkan pinggul pelan-pelan.",
+      "Ulangi di sisi lainnya. Satu set = kedua sisi."
+    ],
+    "feel": "Perut samping yang menghadap ke bawah terasa bekerja.",
+    "mistakes": [
+      "Pinggul turun ke lantai.",
+      "Badan condong ke depan atau ke belakang.",
+      "Bahu terangkat ke arah telinga."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu.",
+      "Nyeri di punggung bawah."
+    ],
+    "breathing": "Bernapas pendek dan teratur. Jangan menahan napas."
+  }
+]

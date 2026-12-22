@@ -1,0 +1,60 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Web\HomeController;
+use App\Http\Controllers\Web\LibraryController;
+use App\Http\Controllers\Web\OfferController;
+use App\Http\Controllers\Web\OnboardingController;
+use App\Http\Controllers\Web\ProfileSettingsController;
+use App\Http\Controllers\Web\ProgramController;
+use App\Http\Controllers\Web\ProgressController;
+use App\Http\Controllers\Web\SessionController;
+use Illuminate\Support\Facades\Route;
+
+Route::redirect('/', '/beranda');
+Route::view('offline', 'offline')->name('offline');
+// Service worker dilayani dari root supaya scope-nya seluruh aplikasi.
+Route::get('sw.js', fn () => response()->file(public_path('build/sw.js'), [
+    'Content-Type' => 'application/javascript', 'Service-Worker-Allowed' => '/', 'Cache-Control' => 'no-cache',
+]))->name('sw');
+
+Route::middleware(['auth', 'onboarded'])->group(function () {
+    Route::get('beranda', HomeController::class)->name('dashboard');
+    Route::get('program', [ProgramController::class, 'index'])->name('program');
+    Route::get('program/ringkasan', [ProgramController::class, 'summary'])->name('program.summary');
+    Route::post('program/exercises/{programExercise}/swap', [ProgramController::class, 'swap'])->name('program.swap');
+    Route::post('program/exercises/{programExercise}/step', [ProgramController::class, 'step'])->name('program.step');
+    Route::post('offers/{offer}/respond', [OfferController::class, 'respond'])->name('offers.respond');
+    Route::post('sesi/mulai', [SessionController::class, 'start'])->middleware('throttle:session-start')->name('session.start');
+    Route::get('sesi/{session}', [SessionController::class, 'show'])->name('session.show');
+    Route::get('progres', [ProgressController::class, 'index'])->name('progress');
+    Route::get('progres/riwayat', [ProgressController::class, 'history'])->name('progress.history');
+    Route::get('progres/sesi/{session}', [ProgressController::class, 'session'])->name('progress.session');
+    Route::get('progres/exercise/{exercise}', [ProgressController::class, 'exercise'])->name('progress.exercise');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('disclaimer', [OnboardingController::class, 'disclaimer'])->name('disclaimer.show');
+    Route::post('disclaimer', [OnboardingController::class, 'accept'])->name('disclaimer.accept');
+    Route::get('onboarding', [OnboardingController::class, 'show'])->name('onboarding.show');
+    Route::post('onboarding', [OnboardingController::class, 'store'])->name('onboarding.store');
+});
+
+Route::middleware(['auth', 'onboarded'])->prefix('library')->name('library')->group(function () {
+    Route::get('/', [LibraryController::class, 'index']);
+    Route::get('kamus', [LibraryController::class, 'glossary'])->name('.glossary');
+    Route::get('{exercise}', [LibraryController::class, 'show'])->name('.show');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileSettingsController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile/goal', [ProfileSettingsController::class, 'goal'])->name('profile.goal');
+    Route::patch('/profile/schedule', [ProfileSettingsController::class, 'schedule'])->name('profile.schedule');
+    Route::patch('/profile/equipment', [ProfileSettingsController::class, 'equipment'])->name('profile.equipment');
+    Route::patch('/profile/avoid', [ProfileSettingsController::class, 'avoid'])->name('profile.avoid');
+    Route::patch('/profile/body', [ProfileSettingsController::class, 'body'])->name('profile.body');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
