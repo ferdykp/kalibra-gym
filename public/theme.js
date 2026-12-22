@@ -6,7 +6,7 @@
         root.classList.toggle('light', light);
         root.classList.toggle('dark', !light);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', light ? '#F8F6F1' : '#0E0D0B');
+        if (meta) meta.setAttribute('content', light ? '#F4F4F5' : '#0B0B0C');
     }
     var pref = 'dark';
     try { pref = localStorage.getItem('kalibra:theme') || 'dark'; } catch (e) {}

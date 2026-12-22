@@ -66,7 +66,8 @@ return [
         'week' => 'Minggu ini',
         'no_program' => 'Kamu belum punya program.',
         'create' => 'Buat program',
-        'see_plan' => 'Lihat isi latihan',
+        'see_plan' => 'Lihat semua gerakan',
+        'sessions_short' => 'sesi',
     ],
     'summary_empty' => 'Belum ada program.',
     'offers' => [

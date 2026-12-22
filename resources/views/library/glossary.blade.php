@@ -4,7 +4,7 @@
     <dl class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
         @foreach ($terms as $t)
             <div id="{{ $t->slug }}" class="card scroll-mt-28 p-4 lg:p-6">
-                <dt class="display text-2xl text-brand-200 lg:text-3xl">{{ $t->term }}</dt>
+                <dt class="display text-2xl lg:text-3xl">{{ $t->term }}</dt>
                 <dd class="mt-1.5 text-[15px] leading-relaxed text-gray-300">{{ $t->definition }}</dd>
             </div>
         @endforeach

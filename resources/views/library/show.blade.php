@@ -18,7 +18,7 @@
                 @foreach ([0 => 'start', 1 => 'end'] as $pos => $key)
                     @php $img = $exercise->images->firstWhere('position', $pos)?->url(); @endphp
                     <figure class="card overflow-hidden">
-                        @if ($img)<img src="{{ $img }}" alt="{{ $exercise->displayName() }} — {{ __('library.'.$key) }}" class="aspect-[4/3] w-full object-cover">
+                        @if ($img)<img src="{{ $img }}" alt="{{ $exercise->displayName() }} — {{ __('library.'.$key) }}" class="photo aspect-[4/3] w-full object-cover">
                         @else<div class="flex aspect-[4/3] items-center justify-center text-xs text-gray-500">{{ __('library.no_image') }}</div>@endif
                         <figcaption class="px-3 py-2 text-xs text-gray-400">{{ __('library.'.$key) }}</figcaption>
                     </figure>

@@ -57,7 +57,7 @@
             <div class="flex items-center gap-3 px-5 pb-1 pt-[calc(.75rem+env(safe-area-inset-top))] lg:hidden">
                 <button type="button" x-show="step > 1" @click="step--" class="chip h-10 w-10 justify-center px-0" aria-label="{{ __('onboarding.back') }}">←</button>
                 <x-application-logo x-show="step === 1" class="h-9 w-9 rounded-xl" />
-                <div class="h-1 flex-1 overflow-hidden rounded-full bg-white/10" role="progressbar" :aria-valuenow="step" aria-valuemin="1" :aria-valuemax="total"><div class="h-full rounded-full bg-gradient-to-r from-brand-200 to-brand-400 transition-all duration-300" :style="`width:${step / total * 100}%`"></div></div>
+                <div class="h-1 flex-1 overflow-hidden rounded-full bg-white/10" role="progressbar" :aria-valuenow="step" aria-valuemin="1" :aria-valuemax="total"><div class="h-full rounded-full bg-brand-400 transition-all duration-300" :style="`width:${step / total * 100}%`"></div></div>
                 <span class="num text-xs text-gray-400" x-text="step + '/' + total"></span>
             </div>
 
@@ -109,7 +109,7 @@
                     <template x-for="d in trainingDays" :key="d"><input type="hidden" name="training_days[]" :value="d"></template>
                     <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
                         @foreach (__('program.weekdays_short') as $iso => $short)
-                            <button type="button" @click="toggleDay({{ $iso }})" :aria-pressed="trainingDays.includes({{ $iso }})" class="card card-hover flex min-h-[72px] flex-col items-center justify-center gap-1 !rounded-xl px-0 sm:min-h-[88px]" :class="trainingDays.includes({{ $iso }}) && '!border-brand-300/70 !from-brand-300/[.16] text-brand-100'">
+                            <button type="button" @click="toggleDay({{ $iso }})" :aria-pressed="trainingDays.includes({{ $iso }})" class="card card-hover flex min-h-[72px] flex-col items-center justify-center gap-1 !rounded-xl px-0 sm:min-h-[88px]" :class="trainingDays.includes({{ $iso }}) && '!ring-2 !ring-brand-400 !bg-brand-400/[.08] text-brand-100'">
                                 <span class="display text-xl sm:text-2xl">{{ $short }}</span>
                                 <span class="h-1.5 w-1.5 rounded-full" :class="trainingDays.includes({{ $iso }}) ? 'bg-brand-300' : 'bg-white/10'"></span>
                             </button>
@@ -122,7 +122,7 @@
                         <input type="hidden" name="minutes" :value="minutes">
                         <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
                             @foreach ([30, 45, 60, 75, 90] as $m)
-                                <button type="button" @click="minutes = {{ $m }}" :aria-pressed="minutes === {{ $m }}" class="card card-hover flex min-h-[64px] flex-col items-center justify-center !rounded-xl px-0 [@media(max-height:700px)]:!min-h-[52px]" :class="minutes === {{ $m }} && '!border-brand-300/70 !from-brand-300/[.16] text-brand-100'"><span class="display num text-2xl">{{ $m }}</span><span class="text-[11px] text-gray-400">menit</span></button>
+                                <button type="button" @click="minutes = {{ $m }}" :aria-pressed="minutes === {{ $m }}" class="card card-hover flex min-h-[64px] flex-col items-center justify-center !rounded-xl px-0 [@media(max-height:700px)]:!min-h-[52px]" :class="minutes === {{ $m }} && '!ring-2 !ring-brand-400 !bg-brand-400/[.08] text-brand-100'"><span class="display num text-2xl">{{ $m }}</span><span class="text-[11px] text-gray-400">menit</span></button>
                             @endforeach
                         </div>
                     </div>
@@ -132,8 +132,8 @@
                 <section x-show="step === 4" x-cloak class="space-y-3 [@media(max-height:700px)]:space-y-2">
                     <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.equipment_title') }}</h1>
                     <div class="grid grid-cols-2 gap-2.5">
-                        <button type="button" @click="place = 'gym'; equipment = [...common]" :aria-pressed="place === 'gym'" class="card card-hover flex min-h-[72px] flex-col justify-center gap-0.5 p-4 text-left [@media(max-height:700px)]:!min-h-[56px] [@media(max-height:700px)]:!py-2" :class="place === 'gym' && '!border-brand-300/70 !from-brand-300/[.14]'"><span class="font-semibold">{{ __('onboarding.place_gym') }}</span><span class="text-xs text-gray-400">{{ __('onboarding.place_gym_hint') }}</span></button>
-                        <button type="button" @click="place = 'custom'" :aria-pressed="place === 'custom'" class="card card-hover flex min-h-[72px] flex-col justify-center gap-0.5 p-4 text-left [@media(max-height:700px)]:!min-h-[56px] [@media(max-height:700px)]:!py-2" :class="place === 'custom' && '!border-brand-300/70 !from-brand-300/[.14]'"><span class="font-semibold">{{ __('onboarding.place_custom') }}</span><span class="text-xs text-gray-400">{{ __('onboarding.place_custom_hint') }}</span></button>
+                        <button type="button" @click="place = 'gym'; equipment = [...common]" :aria-pressed="place === 'gym'" class="card card-hover flex min-h-[72px] flex-col justify-center gap-0.5 p-4 text-left [@media(max-height:700px)]:!min-h-[56px] [@media(max-height:700px)]:!py-2" :class="place === 'gym' && '!ring-2 !ring-brand-400 !bg-brand-400/[.08]'"><span class="font-semibold">{{ __('onboarding.place_gym') }}</span><span class="text-xs text-gray-400">{{ __('onboarding.place_gym_hint') }}</span></button>
+                        <button type="button" @click="place = 'custom'" :aria-pressed="place === 'custom'" class="card card-hover flex min-h-[72px] flex-col justify-center gap-0.5 p-4 text-left [@media(max-height:700px)]:!min-h-[56px] [@media(max-height:700px)]:!py-2" :class="place === 'custom' && '!ring-2 !ring-brand-400 !bg-brand-400/[.08]'"><span class="font-semibold">{{ __('onboarding.place_custom') }}</span><span class="text-xs text-gray-400">{{ __('onboarding.place_custom_hint') }}</span></button>
                     </div>
                     <p x-show="place === 'gym'" x-cloak class="text-sm text-gray-400" x-text="@js(__('onboarding.place_gym_selected')).replace(':n', equipment.length)"></p>
                     <div x-show="place === 'custom'" x-cloak class="flex flex-wrap gap-1.5" role="tablist">

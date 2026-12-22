@@ -58,7 +58,7 @@
                     </button>
                     <div x-show="open" x-cloak x-transition.opacity class="mt-5 space-y-4">
                         @foreach ($equipment as $group => $items)
-                            <div><p class="mb-2 text-xs uppercase tracking-wider text-gray-500">{{ __('onboarding.equipment_groups')[$group] ?? $group }}</p>
+                            <div><p class="mb-2 text-xs text-gray-500">{{ __('onboarding.equipment_groups')[$group] ?? $group }}</p>
                                 <div class="flex flex-wrap gap-2">@foreach ($items as $item)<button type="button" class="chip min-h-[40px]" :class="sel.includes({{ $item->id }}) && 'chip-active'" @click="toggle({{ $item->id }})">{{ $item->name_id }}</button>@endforeach</div></div>
                         @endforeach
                         <template x-for="id in sel" :key="id"><input type="hidden" name="equipment[]" :value="id"></template>

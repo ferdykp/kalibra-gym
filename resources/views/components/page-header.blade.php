@@ -7,8 +7,8 @@
             </a>
         @endif
         <div class="min-w-0">
-            @if ($eyebrow)<p class="eyebrow">{{ $eyebrow }}</p>@endif
-            <h1 class="display line-clamp-2 break-words text-[2rem] leading-[.95] sm:text-4xl lg:text-6xl">{{ $title }}</h1>
+            @if ($eyebrow)<p class="eyebrow !font-medium">{{ $eyebrow }}</p>@endif
+            <h1 class="display line-clamp-2 break-words text-[1.75rem] sm:text-3xl lg:text-4xl">{{ $title }}</h1>
         </div>
     </div>
     @isset($actions)<div class="flex shrink-0 items-center gap-2">{{ $actions }}</div>@endisset

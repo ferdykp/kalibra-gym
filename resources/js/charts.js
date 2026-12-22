@@ -2,16 +2,16 @@
 
 const isLight = () => document.documentElement.classList.contains('light');
 const colors = {
-    get brand() { return isLight() ? '#A57A2E' : '#D2A95A'; },
+    get brand() { return isLight() ? '#E54A10' : '#FF5A1F'; },
     get grid() { return isLight() ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.06)'; },
-    get text() { return isLight() ? '#5E584E' : '#8F897D'; },
+    get text() { return isLight() ? '#5C5C62' : '#8E8E93'; },
     get muted() { return isLight() ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.14)'; },
 };
 
 async function loadChart() {
     const { Chart } = await import('chart.js/auto');
     Chart.defaults.color = colors.text;
-    Chart.defaults.font.family = 'Barlow, system-ui, sans-serif';
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
     return Chart;
 }
 
@@ -54,7 +54,7 @@ export function registerCharts(Alpine) {
             const Chart = await loadChart();
             new Chart(this.$refs.canvas, {
                 type: 'line',
-                data: { labels, datasets: [{ label: title, data: values, borderColor: colors.brand, backgroundColor: 'rgba(210,169,90,.14)', fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: colors.brand }] },
+                data: { labels, datasets: [{ label: title, data: values, borderColor: colors.brand, backgroundColor: 'rgba(255,90,31,.12)', fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: colors.brand }] },
                 options: {
                     responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: scales({ beginAtZero: false }),
                     onClick: (_e, els) => { const i = els[0]?.index; if (i !== undefined && links[i]) window.location.assign(links[i]); },

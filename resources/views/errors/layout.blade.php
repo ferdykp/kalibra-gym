@@ -3,10 +3,10 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <meta name="theme-color" content="#0E0D0B">
+        <meta name="theme-color" content="#0B0B0C">
         <script src="/theme.js"></script>
         <title>@yield('title') · Kalibra</title>
-        <link href="https://fonts.bunny.net/css?family=barlow:400,500,600,700|barlow-condensed:600,700,800,800i&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700|inter-tight:600,700,800&display=swap" rel="stylesheet" />
         @vite(['resources/css/app.css'])
     </head>
     <body class="font-sans">

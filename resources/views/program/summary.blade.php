@@ -14,7 +14,7 @@
             {{-- Tab A/B di HP; berdampingan di layar lebar --}}
             <div class="mt-4 grid grid-cols-2 gap-1 rounded-2xl border hairline bg-white/[.03] p-1 md:hidden" role="tablist">
                 @foreach (['A', 'B'] as $t)
-                    <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="min-h-[40px] rounded-xl text-sm font-semibold uppercase tracking-wider transition" :class="tab === '{{ $t }}' ? 'bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950' : 'text-gray-300'">{{ workout_name($t) }}</button>
+                    <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="min-h-[40px] rounded-xl text-sm font-semibold transition" :class="tab === '{{ $t }}' ? 'bg-brand-400 text-gray-950' : 'text-gray-300'">{{ workout_name($t) }}</button>
                 @endforeach
             </div>
 

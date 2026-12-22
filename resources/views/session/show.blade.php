@@ -82,13 +82,23 @@
             <section x-show="screen === 'exercise'" x-cloak class="space-y-5">
                 <template x-if="ex">
                     <div class="space-y-5 [@media(max-height:700px)]:space-y-3">
-                        <div class="flex items-center gap-4">
-                            <button class="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-gray-800 [@media(max-height:700px)]:!h-14 [@media(max-height:700px)]:!w-14" @click="sheet = 'guide'" :aria-label="t.how_to">
-                                <img x-show="ex.exercise.images[0]" :src="ex.exercise.images[0]" alt="" class="h-full w-full object-cover">
+                        {{-- Foto gerakan bergerak (awal ↔ akhir) dengan judul di atasnya --}}
+                        <div class="relative overflow-hidden rounded-[22px] bg-gray-800 ring-1 ring-white/[.06]" :class="ex.exercise.images[0] ? 'h-52 sm:h-64 [@media(max-height:700px)]:!h-36' : ''">
+                            <template x-if="ex.exercise.images[0]">
+                                <div class="absolute inset-0">
+                                    <img :src="ex.exercise.images[0]" :alt="ex.exercise.name" class="photo h-full w-full object-cover">
+                                    <img x-show="ex.exercise.images[1]" :src="ex.exercise.images[1]" alt="" aria-hidden="true" class="kb-frame2 photo absolute inset-0 h-full w-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-black/85"></div>
+                                </div>
+                            </template>
+                            <button type="button" x-show="ex.exercise.images[0]" class="absolute right-3 top-3 flex h-9 items-center gap-1.5 rounded-full bg-gray-950/75 px-3 text-[13px] font-semibold text-gray-50 backdrop-blur" @click="sheet = 'guide'">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                                <span x-text="t.how_to"></span>
                             </button>
-                            <div class="min-w-0">
-                                <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:700px)]:!text-3xl" x-text="ex.exercise.name"></h1>
-                                <p class="mt-1 text-sm text-gray-400 num" x-text="t.target.replace(':sets', ex.sets_planned).replace(':min', ex.rep_min).replace(':max', ex.rep_max).replace(':rest', ex.rest_seconds)"></p>
+                            <div :class="ex.exercise.images[0] ? 'absolute inset-x-4 bottom-3.5' : 'p-5'">
+                                <p class="hidden text-xs font-semibold text-brand-300 lg:block" x-text="t.exercise_of.replace(':a', idx + 1).replace(':b', total)"></p>
+                                <h1 class="display mt-0.5 text-3xl text-[#fff] sm:text-4xl [@media(max-height:700px)]:!text-2xl" x-text="ex.exercise.name"></h1>
+                                <p class="num mt-1 text-[13px] !font-normal text-[#fff]/75" x-text="t.target.replace(':sets', ex.sets_planned).replace(':min', ex.rep_min).replace(':max', ex.rep_max).replace(':rest', ex.rest_seconds)"></p>
                             </div>
                         </div>
                         <p x-show="ex.exercise.needs_supervision" class="card card-pad border-warn-400/40 text-sm text-warn-200" x-text="t.supervision"></p>
@@ -119,9 +129,9 @@
                             <template x-if="pending">
                                 <div class="space-y-3">
                                     <div><p class="eyebrow" x-text="t.set.replace(':n', pending.set_no) + ' · ' + (pending.weight_kg != null ? fmt(pending.weight_kg) + ' kg × ' : '') + pending.reps"></p><p class="display mt-1 text-3xl" x-text="t.ask_title"></p><p class="mt-1 text-sm text-gray-400 [@media(max-height:700px)]:hidden" x-text="t.ask_sub"></p></div>
-                                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('4_plus')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
-                                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('2_3')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
-                                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('0_1')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
+                                    <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('4_plus')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
+                                    <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('2_3')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
+                                    <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('0_1')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
                                     <div class="flex flex-wrap gap-x-5 gap-y-1 pt-1 text-sm">
                                         <button :class="pending?.technique_flag ? 'text-brand-300 font-semibold' : 'text-gray-400'" @click="toggleTechnique()" x-text="t.flag_technique"></button>
                                         <button class="text-gray-400" @click="sheet = 'discomfort'" x-text="t.flag_discomfort"></button>
@@ -194,10 +204,10 @@
                                     <span class="flex items-center gap-3"><button class="btn-ghost h-11 w-11" @click="calib.reps = Math.max(0, calib.reps - 1)">−</button><b class="num text-2xl" x-text="calib.reps"></b><button class="btn-ghost h-11 w-11" @click="calib.reps++">+</button></span>
                                 </div>
                                 <div><p class="font-semibold" x-text="t.ask_title"></p><p class="text-xs text-gray-400" x-text="t.ask_sub"></p></div>
-                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('6_plus')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_6_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_6_plus_sub"></span></button>
-                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('4_plus')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
-                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('2_3')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
-                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('0_1')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('6_plus')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_6_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_6_plus_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('4_plus')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('2_3')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('0_1')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
                                 <div class="flex gap-4 pt-1 text-sm text-gray-400">
                                     <button @click="calibAnswer('uncomfortable')" x-text="t.uncomfortable"></button>
                                     <button @click="calibAnswer('pain')" x-text="t.pain"></button>
@@ -280,7 +290,7 @@
                         </template>
                         <template x-if="(summary.achievements || []).length">
                             <div class="card card-pad !border-brand-300/40"><p class="eyebrow" x-text="t.achievement_new"></p>
-                                <ul class="mt-3 space-y-2"><template x-for="a in summary.achievements" :key="a.code"><li class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950">★</span><span><b class="block" x-text="a.title"></b><span class="text-xs text-gray-400" x-text="a.desc"></span></span></li></template></ul></div>
+                                <ul class="mt-3 space-y-2"><template x-for="a in summary.achievements" :key="a.code"><li class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-400 text-gray-950">★</span><span><b class="block" x-text="a.title"></b><span class="text-xs text-gray-400" x-text="a.desc"></span></span></li></template></ul></div>
                         </template>
                         <template x-if="summary.next">
                             <div class="card card-pad flex items-center justify-between gap-4"><div><p class="eyebrow" x-text="t.summary_next"></p><p class="display mt-1 text-3xl" x-text="summary.next.name"></p><p class="text-sm text-gray-400" x-text="summary.next.focus"></p></div><p class="text-right text-sm text-brand-200" x-text="summary.next.day"></p></div>
@@ -296,7 +306,7 @@
         <div x-show="rest && screen !== 'summary'" x-cloak x-transition.opacity class="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-gray-950/95 px-8 text-center backdrop-blur-xl">
             <p class="eyebrow" x-text="restLeft === 0 ? t.rest_ready : t.rest_title"></p>
             <div class="relative grid h-64 w-64 place-items-center">
-                <svg class="absolute inset-0 -rotate-90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgb(255 255 255 / .08)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="#D2A95A" stroke-width="5" stroke-linecap="round" stroke-dasharray="289" :stroke-dashoffset="289 * (1 - restProgress)" style="transition: stroke-dashoffset .25s linear"/></svg>
+                <svg class="absolute inset-0 -rotate-90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgb(255 255 255 / .08)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="rgb(var(--brand-400))" stroke-width="5" stroke-linecap="round" stroke-dasharray="289" :stroke-dashoffset="289 * (1 - restProgress)" style="transition: stroke-dashoffset .25s linear"/></svg>
                 <p class="num text-6xl" x-text="restLabel" aria-live="off"></p>
             </div>
             <p class="text-lg text-gray-300" x-text="rest?.label"></p>
@@ -344,8 +354,8 @@
                     <p class="text-lg font-bold" x-text="t.guide_title + ' — ' + (ex?.exercise.name || '')"></p>
                     <template x-if="(ex?.exercise.images || []).length >= 2">
                         <div class="relative mx-auto max-w-sm overflow-hidden rounded-2xl bg-gray-800">
-                            <img :src="ex.exercise.images[0]" alt="" class="aspect-[4/3] w-full object-cover">
-                            <img :src="ex.exercise.images[1]" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full animate-swapfade object-cover opacity-0">
+                            <img :src="ex.exercise.images[0]" alt="" class="photo aspect-[4/3] w-full object-cover">
+                            <img :src="ex.exercise.images[1]" alt="" aria-hidden="true" class="kb-frame2 photo absolute inset-0 h-full w-full object-cover">
                         </div>
                     </template>
                     <template x-if="ex?.exercise.guide">
@@ -376,9 +386,9 @@
 
                 <div x-show="sheet === 'skip'" x-cloak class="space-y-3">
                     <p class="display text-3xl" x-text="t.skip_title"></p>
-                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal" @click="deferExercise()"><span class="font-semibold" x-text="t.skip_busy"></span><span class="text-xs font-normal text-gray-400" x-text="t.skip_busy_hint"></span></button>
-                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal" @click="skipExercise()"><span class="font-semibold" x-text="t.skip_tired"></span><span class="text-xs font-normal text-gray-400" x-text="t.skip_tired_hint"></span></button>
-                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal" x-show="ex?.alternatives?.length" @click="sheet = 'swap'"><span class="font-semibold" x-text="t.skip_discomfort"></span><span class="text-xs font-normal text-gray-400" x-text="t.skip_discomfort_hint"></span></button>
+                    <button class="btn-ghost min-h-[60px] w-full !justify-between" @click="deferExercise()"><span class="font-semibold" x-text="t.skip_busy"></span><span class="text-xs font-normal text-gray-400" x-text="t.skip_busy_hint"></span></button>
+                    <button class="btn-ghost min-h-[60px] w-full !justify-between" @click="skipExercise()"><span class="font-semibold" x-text="t.skip_tired"></span><span class="text-xs font-normal text-gray-400" x-text="t.skip_tired_hint"></span></button>
+                    <button class="btn-ghost min-h-[60px] w-full !justify-between" x-show="ex?.alternatives?.length" @click="sheet = 'swap'"><span class="font-semibold" x-text="t.skip_discomfort"></span><span class="text-xs font-normal text-gray-400" x-text="t.skip_discomfort_hint"></span></button>
                     <button class="btn-quiet w-full" @click="sheet = null" x-text="t.end_back"></button>
                 </div>
 

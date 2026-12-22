@@ -23,7 +23,7 @@ final class ProgressQueries
             ->when($exerciseId, fn ($q) => $q->where('session_exercises.exercise_id', $exerciseId))
             ->whereNotNull('performed_reps')
             ->whereHas('session', fn ($q) => $q->whereIn('status', ['finished', 'auto_finished']))
-            ->with(['session', 'exercise'])
+            ->with(['session', 'exercise.images'])
             ->get()
             ->sortBy(fn (SessionExercise $e) => $e->session->started_at)
             ->values();
@@ -32,7 +32,7 @@ final class ProgressQueries
     /**
      * Daftar exercise yang pernah dilakukan.
      *
-     * @return list<array{exercise_id: int, name: string, slug: string, weighted: bool, first: ?float, current: ?float, gain: ?float, last_reps: list<int>, sessions: int, is_pr: bool}>
+     * @return list<array{exercise_id: int, name: string, slug: string, weighted: bool, images: list<string>, first: ?float, current: ?float, gain: ?float, last_reps: list<int>, sessions: int, is_pr: bool}>
      */
     public function exercises(User $user): array
     {
@@ -43,6 +43,7 @@ final class ProgressQueries
 
             return [
                 'exercise_id' => $first->exercise_id, 'name' => $first->exercise->displayName(), 'slug' => $first->exercise->slug, 'weighted' => $weighted,
+                'images' => $first->exercise->images->take(2)->map(fn ($i) => $i->url())->values()->all(),
                 'first' => $first->performed_weight_kg, 'current' => $last->performed_weight_kg,
                 'gain' => $weighted && $first->performed_weight_kg !== null ? round(($last->performed_weight_kg ?? 0) - $first->performed_weight_kg, 2) : null,
                 'last_reps' => $last->performed_reps ?? [], 'sessions' => $rows->count(), 'is_pr' => $rows->contains('is_pr', true),

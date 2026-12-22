@@ -131,5 +131,5 @@ test('jadwal ke depan bergantian 1-2 di hari latihan dan bergeser sesuai urutan'
     $program->update(['next_sequence_no' => 2]);
     expect($schedule->upcoming($this->user->fresh(), $program->fresh(), 1, $tuesday)[0]['type'])->toBe('B');
 
-    $this->actingAs($this->user)->get('/program')->assertOk()->assertSee('Latihan berikutnya')->assertSee('Kenapa cuma 2 latihan?');
+    $this->actingAs($this->user)->get('/program')->assertOk()->assertSee('Jadwal ke depan')->assertSee('Kenapa cuma 2 latihan?');
 });

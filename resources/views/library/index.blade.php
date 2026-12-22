@@ -23,13 +23,13 @@
 
             <a href="{{ route('library.glossary') }}" class="flex items-center justify-between rounded-xl px-1 text-sm text-brand-200 sm:hidden">{{ __('library.glossary') }} <span aria-hidden="true">→</span></a>
             <div :class="open ? 'block' : 'hidden'" class="card card-pad space-y-4 lg:!block">
-                <label class="block text-xs font-medium uppercase tracking-wider text-gray-500">{{ __('library.muscle') }}
+                <label class="block text-xs font-medium text-gray-500">{{ __('library.muscle') }}
                     <select name="muscle" class="field mt-1.5 normal-case tracking-normal"><option value="">{{ __('library.all') }}</option>@foreach ($muscles as $m)<option value="{{ $m->code }}" @selected(($filters['muscle'] ?? '') === $m->code)>{{ $m->name_id }}</option>@endforeach</select>
                 </label>
-                <label class="block text-xs font-medium uppercase tracking-wider text-gray-500">{{ __('library.equipment') }}
+                <label class="block text-xs font-medium text-gray-500">{{ __('library.equipment') }}
                     <select name="equipment" class="field mt-1.5 normal-case tracking-normal"><option value="">{{ __('library.all') }}</option>@foreach ($equipmentOptions as $e)<option value="{{ $e }}" @selected(($filters['equipment'] ?? '') === $e)>{{ $e }}</option>@endforeach</select>
                 </label>
-                <label class="block text-xs font-medium uppercase tracking-wider text-gray-500">{{ __('library.level') }}
+                <label class="block text-xs font-medium text-gray-500">{{ __('library.level') }}
                     <select name="level" class="field mt-1.5 normal-case tracking-normal"><option value="">{{ __('library.all') }}</option>@foreach (__('library.levels') as $k => $label)<option value="{{ $k }}" @selected((int) ($filters['level'] ?? 0) === $k)>{{ $label }}</option>@endforeach</select>
                 </label>
                 <label class="flex min-h-[44px] cursor-pointer items-center gap-3 text-sm">
@@ -55,7 +55,7 @@
                                 <x-exercise-thumb :src="$img" class="transition duration-500 group-hover:scale-105" />
                             </div>
                             <div class="min-w-0 sm:p-4">
-                                @if ($ex->guide_exists)<span class="badge mb-1.5">{{ __('library.guide_badge') }}</span>@endif
+                                @if ($ex->guide_exists)<span class="mb-0.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-300"><span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span>{{ __('library.guide_badge') }}</span>@endif
                                 <p class="truncate font-semibold">{{ $ex->displayName() }}</p>
                                 @if ($ex->name_id)<p class="truncate text-xs text-gray-500">{{ $ex->name_en }}</p>@endif
                                 <p class="mt-1 truncate text-xs text-gray-400">{{ $primary ?: $ex->equipment_category }}</p>
