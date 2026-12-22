@@ -31,6 +31,33 @@
                     </section>
                 @endforeach
             </div>
+
+            @php $focus = (array) (auth()->user()->profile->focus_areas ?? []); @endphp
+            @if ($focus)
+                <p class="mt-4 text-sm text-gray-400">{{ __('program.known.focus', ['areas' => collect($focus)->map(fn ($f) => __('onboarding.focus_areas')[$f] ?? $f)->implode(', ')]) }}</p>
+            @endif
+
+            {{-- KNW-01: menengah/mahir mengisi beban yang sudah diketahui supaya tidak perlu kalibrasi --}}
+            @if ($unknown->isNotEmpty())
+                <details class="card card-pad mt-5" @if ($errors->any()) open @endif>
+                    <summary class="cursor-pointer list-none">
+                        <span class="flex items-center justify-between gap-3"><span><span class="block font-semibold">{{ __('program.known.title') }}</span><span class="text-sm text-gray-400">{{ __('program.known.hint') }}</span></span><span class="chip shrink-0">{{ __('program.known.open') }}</span></span>
+                    </summary>
+                    <form method="POST" action="{{ route('program.known-weights') }}" class="mt-4 space-y-2">
+                        @csrf
+                        <div class="grid grid-cols-[minmax(0,1fr)_5rem_4.5rem] gap-2 px-1 text-xs text-gray-500"><span></span><span>kg</span><span>{{ __('program.known.reps') }}</span></div>
+                        @foreach ($unknown as $pe)
+                            <div class="grid grid-cols-[minmax(0,1fr)_5rem_4.5rem] items-center gap-2">
+                                <span class="truncate text-sm">{{ $pe->exercise->displayName() }}<span class="block text-xs text-gray-500">{{ workout_name($pe->slot->session_type) }}</span></span>
+                                <input type="number" inputmode="decimal" step="0.5" min="0.5" max="500" name="known[{{ $pe->id }}][weight]" class="field !px-2 text-center" aria-label="{{ $pe->exercise->displayName() }} kg">
+                                <input type="number" inputmode="numeric" min="1" max="30" name="known[{{ $pe->id }}][reps]" class="field !px-2 text-center" aria-label="{{ $pe->exercise->displayName() }} {{ __('program.known.reps') }}">
+                            </div>
+                        @endforeach
+                        <x-input-error :messages="$errors->all()" />
+                        <button class="btn-ghost mt-2 w-full">{{ __('program.known.save') }}</button>
+                    </form>
+                </details>
+            @endif
         </div>
 
         <div class="glass relative z-10 shrink-0 border-t px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:border-0 lg:bg-transparent lg:pb-8 lg:backdrop-blur-none">

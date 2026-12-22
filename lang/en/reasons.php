@@ -18,6 +18,7 @@ return [
     'technique_hold' => ':exercise: let\'s clean up the technique first. Check the guide before your next session.',
     'bodyweight_upgrade' => ':exercise feels easy now. A tougher variation is available.',
     'not_evaluated' => '',
+    'known_weight' => ':exercise starts at :weight kg, from the set you already know.',
     'carried_over' => ':exercise starts at :weight kg, your last working weight.',
     'summary_free' => 'Custom workout done! Sets and records are saved to your history.',
     'summary_title' => [

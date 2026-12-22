@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Web;
 
+use App\Domain\Program\Actions\ApplyKnownWeights;
 use App\Domain\Program\Actions\RestartProgram;
 use App\Domain\Program\Actions\SwapExercise;
 use App\Domain\Program\InsufficientEquipment;
@@ -32,8 +33,12 @@ final class ProgramController extends Controller
         }
         $profile = $request->user()->profile;
 
+        $experienced = in_array($profile->experience ?? 'none', ['intermediate', 'advanced'], true);
+
         return view('program.summary', [
-            'program' => $program, 'byType' => collect($program->sessionTypes())->mapWithKeys(fn (string $t) => [$t => $overview->exercises($program, $t)])->all(),
+            'program' => $program,
+            // KNW-01: menengah/mahir boleh mengisi beban yang sudah diketahui untuk exercise yang belum punya beban kerja
+            'unknown' => $experienced ? $program->exercises()->where('status', 'active')->where('measure_type', 'weight_reps')->whereNull('working_weight_kg')->with(['exercise', 'slot'])->get()->sortBy(fn ($pe) => [$pe->slot->session_type, $pe->slot->position])->values() : collect(), 'byType' => collect($program->sessionTypes())->mapWithKeys(fn (string $t) => [$t => $overview->exercises($program, $t)])->all(),
             'capped' => $profile->requested_days_per_week > $profile->days_per_week ? $profile->requested_days_per_week : null,
             'firstDay' => $schedule->nextDay($request->user(), $program),
         ]);
@@ -122,6 +127,18 @@ final class ProgramController extends Controller
         $request->user()->activeProgram?->update(['graduation_seen_at' => now()]);
 
         return redirect()->route('dashboard');
+    }
+
+    /** KNW-01: simpan beban yang sudah diketahui (beban × repetisi) dari layar ringkasan program. */
+    public function knownWeights(Request $request, ApplyKnownWeights $apply): RedirectResponse
+    {
+        $data = $request->validate([
+            'known' => ['required', 'array'], 'known.*.weight' => ['nullable', 'numeric', 'between:0.5,500'], 'known.*.reps' => ['nullable', 'integer', 'between:1,30'],
+        ]);
+        $program = $request->user()->activeProgram ?? abort(404);
+        $n = $apply->handle($program, $data['known']); // hanya exercise program aktif pengguna ini yang diproses
+
+        return redirect()->route('program.summary')->with('status', trans_choice('program.known.saved', $n, ['n' => $n]));
     }
 
     /** CYC-02: setelah lulus, pemula bisa naik ke level menengah (program baru, beban dibawa lewat CYC-03). */

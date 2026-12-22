@@ -160,6 +160,9 @@ Semua di `app/Domain/Training/Rules/`, murni, dengan test di `tests/Unit/Rules/`
 | T10.5 | Pilihan split saat ulang program (SPL-01) **[UI]** | T10.4 | `ExperienceRulesTest` |
 | T10.6 | Pilihan split di onboarding (langkah jadwal, hanya menengah/mahir) **[UI]** | T10.5 | `ExperienceTest` |
 | T10.7 | Salin sesi program jadi custom workout **[UI]** | T10.3 | `RoutineTest` |
+| T12.1 | Onboarding satu pertanyaan per layar (11 langkah) + nama, jenis kelamin, umur **[UI]** | T10.6 | `OnboardingFlowTest` |
+| T12.2 | Area fokus + peta otot (FOC-01..03), juga di Profil **[UI]** | T12.1 | `OnboardingFlowTest`, `FocusKnownWeightRulesTest` |
+| T12.3 | Beban yang sudah diketahui di ringkasan program (KNW-01..02) **[UI]** | T12.1 | `OnboardingFlowTest`, `FocusKnownWeightRulesTest` |
 | T10.8 | Beranda: set × rep di pratinjau, kartu custom workouts; ringkasan program menyapa dengan nama **[UI]** | T10.3 | `RoutineTest`, `ProgramPagesTest` |
 
 ## 4. Risiko per milestone

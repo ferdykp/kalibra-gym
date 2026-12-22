@@ -13,6 +13,7 @@ use App\Domain\Training\Data\PlanItem;
 use App\Domain\Training\Data\SessionPlan;
 use App\Domain\Training\Rules\DurationEstimator;
 use App\Domain\Training\Rules\ExerciseSelector;
+use App\Domain\Training\Rules\FocusPolicy;
 use App\Domain\Training\Rules\PhaseParameters;
 use App\Domain\Training\Rules\PhaseTransition;
 use App\Models\MovementSlot;
@@ -20,6 +21,7 @@ use App\Models\Program;
 use App\Models\ProgramExercise;
 use App\Models\SlotCandidate;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Menyelaraskan exercise program dengan fase dan durasi (GEN-01..05, 3.5, DUR-02):
@@ -34,6 +36,7 @@ final class ReconcileProgram
         private PhaseParameters $params,
         private DurationEstimator $duration,
         private PhaseTransition $transition,
+        private FocusPolicy $focus,
     ) {}
 
     public function handle(Program $program): void
@@ -63,6 +66,15 @@ final class ReconcileProgram
             }
         }
 
+        // FOC-02: set ekstra untuk gerakan di area fokus (sebelum pemangkasan durasi, jadi tetap muat di DUR-02).
+        // profile() langsung dari DB: jangan mengisi relasi $user->profile dengan salinan basi (dipakai pemanggil sesudahnya)
+        $focus = $this->focus->sanitize((array) ($user->profile()->first()->focus_areas ?? []));
+        $primary = $focus === [] ? collect() : DB::table('exercise_muscle')->join('muscles', 'muscles.id', '=', 'exercise_muscle.muscle_id')
+            ->whereIn('exercise_muscle.exercise_id', array_map(fn ($w) => $w['view']->exerciseId, $wanted))->where('exercise_muscle.role', 'primary')
+            ->get(['exercise_muscle.exercise_id', 'muscles.code'])->groupBy('exercise_id')->map(fn ($rows) => $rows->pluck('code')->all());
+        $baseSets = fn (Params $p, CandidateView $view) => $view->measureType === MeasureType::Cardio ? $p->sets
+            : $this->focus->sets($p->sets, $primary[$view->exerciseId] ?? [], $focus, $phase);
+
         // 2. Rencana per jenis sesi, dipangkas ke durasi (DUR-02).
         $limit = $program->session_minutes * 60;
         $cardioGoal = isset($wanted['CARDIO']) ? $this->params->for($phase, 'A1', MeasureType::WeightReps, $goal)->cardioMinutes : 0;
@@ -76,7 +88,7 @@ final class ReconcileProgram
                     continue;
                 }
                 $p = $this->params->for($phase, $code, $w['view']->measureType, $goal);
-                $items[] = new PlanItem(PhaseParameters::slotNo($code), $p->sets, $p->restSeconds, $p->warmupSets);
+                $items[] = new PlanItem(PhaseParameters::slotNo($code), $baseSets($p, $w['view']), $p->restSeconds, $p->warmupSets);
             }
             $fit = $this->duration->fit(new SessionPlan($items, $cardioGoal), $limit);
             foreach ($fit->plan->items as $i) {

@@ -10,6 +10,7 @@ final readonly class OnboardingData
      * @param  list<int>  $equipmentIds
      * @param  list<int>  $avoidExerciseIds
      * @param  list<int>  $trainingDays  hari ISO 1..7 (hanya untuk tampilan jadwal)
+     * @param  array<int, string>  $focusAreas  FOC-01
      */
     public function __construct(
         public string $goal,
@@ -23,5 +24,8 @@ final readonly class OnboardingData
         public array $trainingDays = [],
         public string $experience = 'none',
         public ?string $splitPreference = null,
+        public ?string $sex = null,
+        public array $focusAreas = [],
+        public ?string $name = null,
     ) {}
 }

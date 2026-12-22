@@ -174,4 +174,13 @@ return [
         'ios' => 'In Safari: tap the Share icon, then choose "Add to Home Screen".',
     ],
     'routine_default' => 'Custom workout',
+    'known' => [
+        'title' => 'Already know your weights?',
+        'hint' => 'Fill in a set you can do (weight × reps) and we set your working weight. Leave blank to calibrate in the session.',
+        'open' => 'Fill in',
+        'reps' => 'Reps',
+        'save' => 'Save weights',
+        'saved' => '{0} Nothing filled in; those exercises will be calibrated.|{1} Working weight set for 1 exercise.|[2,*] Working weights set for :n exercises.',
+        'focus' => 'Focus: :areas (one extra set from phase 2).',
+    ],
 ];

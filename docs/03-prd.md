@@ -239,3 +239,5 @@ Format: "Sebagai pemula, saya ingin … supaya …". Kriteria memakai Given/When
 > - **US-36 — Rekor dan estimasi 1RM.** Given halaman Progres, Then kartu rekor menampilkan beban terbaik dan estimasi 1RM (PRG-10).
 >
 > Tetap non-goal: AI, sosial, langganan/pembayaran, integrasi wearable, notifikasi push, aplikasi native, ukuran tubuh selain berat.
+
+> **Catatan (2026-12-22, onboarding):** US-02 diperluas: satu pertanyaan per layar (11 langkah, beberapa opsional), ditambah nama, jenis kelamin, umur, area fokus (FOC-01), dan — untuk menengah/mahir — isi beban yang sudah diketahui di ringkasan program (KNW-01). Batas "maksimal 6 layar" di US-02 tidak berlaku lagi.

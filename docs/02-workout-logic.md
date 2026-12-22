@@ -316,3 +316,18 @@ Cek kondisi sebelum sesi (capek/kurang tidur → sesi ringan), progresi cardio, 
 - **CYC-02** Layar kelulusan menawarkan "naik level" untuk `none`/`novice`: pengalaman jadi `intermediate`, hari dibatasi EXP-04, lalu program baru dibuat seperti "Ulang program" (riwayat tetap).
 - **CYC-03** Setiap program baru (naik level atau ulang program) memakai beban kerja terakhir dari riwayat untuk exercise berbeban yang sama: tanpa kalibrasi, target repetisi = `rep_min` (seperti CAL-08). Ditulis sebagai `adjustments` dengan `rule_id = CYC-03`, `reason_code = carried_over`.
 - **SPL-01** Pengguna boleh memilih split di onboarding (langkah jadwal) dan saat "Ulang program": `full_body` selalu; `upper_lower` bila level menengah/mahir dan ≥ 4 hari; `ppl` bila level menengah/mahir dan ≥ 3 hari. Pilihan yang tidak sah untuk level/hari diabaikan dan split default EXP-03/05 dipakai. Disimpan di `user_profiles.split_preference`.
+
+### 3.14 Area fokus (catatan implementasi 2026-12-22, keputusan pemilik)
+
+- **FOC-01** Onboarding (dan Profil) menanyakan area fokus: 0–3 dari `chest`, `back`, `shoulders`, `arms`, `abs`, `glutes`, `legs` (peta ke kode otot di `focus.regions`). Kosong = program seimbang. Disimpan di `user_profiles.focus_areas`.
+- **FOC-02** Mulai fase 2, gerakan yang otot utamanya ada di area fokus mendapat +`focus.extra_sets` (1) set kerja, maksimal `focus.max_sets` (5). Diterapkan sebelum pemangkasan durasi (DUR-02), jadi set ekstra bisa terpangkas bila sesi tidak muat. Fase 1 dan cardio tidak berubah.
+- **FOC-03** Mengganti area fokus di Profil menyelaraskan program mulai sesi berikutnya dan menulis `adjustments` (`rule_id = FOC-03`, `reason_code = focus_changed`).
+
+### 3.15 Beban yang sudah diketahui (catatan implementasi 2026-12-22, keputusan pemilik)
+
+- **KNW-01** Level menengah/mahir boleh mengisi satu set yang sudah dikuasai (beban × repetisi 1–30) untuk exercise berbeban yang belum punya beban kerja, di layar ringkasan program. Beban kerja = Epley `beban × (1 + rep/30) / (1 + rep_min/30)`, dibulatkan ke bawah ke step (≥ minimum alat, CAL-10); target repetisi = `rep_min` (CAL-08). Tanpa kalibrasi. Ditulis sebagai `adjustments` (`KNW-01`, `known_weight`).
+- **KNW-02** Kolom yang dikosongkan tetap memakai kalibrasi (CAL) di sesi pertama. Pemula (`none`/`novice`) tidak ditawari formulir ini.
+
+### Catatan onboarding (2026-12-22)
+
+Onboarding kini satu pertanyaan per layar (11 langkah): pengalaman, nama, jenis kelamin*, umur*, tinggi*, berat* (+BMI), tujuan, area fokus*, hari latihan (+split), durasi, alat. (* opsional.) Jenis kelamin dan umur hanya dipakai estimasi kalori (NUT-02); berat awal juga menjadi catatan pertama berat badan (US-32).
