@@ -23,7 +23,7 @@ final class SessionSnapshot
     /** @var array<int, string> */
     private array $notes = [];
 
-    public function __construct(private SwapExercise $swap, private WeekSchedule $schedule, private WarmupPlan $warmup) {}
+    public function __construct(private SwapExercise $swap, private WeekSchedule $schedule, private WarmupPlan $warmup, private FreeExerciseProfile $free) {}
 
     /** @return array<string, mixed> */
     public function toArray(WorkoutSession $s): array
@@ -39,7 +39,8 @@ final class SessionSnapshot
                 'started_at' => $s->started_at->toIso8601String(), 'finished_at' => $s->finished_at?->toIso8601String(),
                 'counted' => $s->counted, 'evaluated' => $s->evaluated_at !== null,
                 'warmup' => $this->warmup->for($program->user),
-                'name' => workout_name($s->session_type, $program->split),
+                'name' => $s->isFree() ? ($s->routine->name ?? __('program.routine_default')) : workout_name($s->session_type, $program->split),
+                'free' => $s->isFree(),
                 'deload' => (bool) $s->deload,
                 'experienced' => in_array($program->user->profile?->experience, ['intermediate', 'advanced'], true),
             ],
@@ -54,6 +55,8 @@ final class SessionSnapshot
         $ex = $e->exercise;
         $pe = $e->programExercise;
         $cand = SlotCandidate::where('movement_slot_id', $e->movement_slot_id)->where('exercise_id', $e->exercise_id)->first();
+        $load = $pe !== null ? ['load_type' => $pe->load_type, 'step_kg' => $pe->step_kg, 'min_kg' => $pe->min_kg, 'start_kg' => $cand?->start_kg !== null ? (float) $cand->start_kg : null]
+            : array_intersect_key($this->free->for($ex), array_flip(['load_type', 'step_kg', 'min_kg', 'start_kg'])); // CUS-02
         $alts = [];
         if ($pe !== null && $e->measure_type !== 'cardio' && $e->status === 'pending') {
             $alts = $this->swap->alternatives($pe->setRelation('program', $program))->map(fn ($c) => [
@@ -70,8 +73,7 @@ final class SessionSnapshot
                 'muscles' => ['primary' => $ex->muscles->where('pivot.role', 'primary')->pluck('code')->values()->all(), 'secondary' => $ex->muscles->where('pivot.role', 'secondary')->pluck('code')->values()->all()],
                 'guide' => $ex->guide ? ['purpose' => $ex->guide->purpose, 'steps' => $ex->guide->steps, 'feel' => $ex->guide->feel, 'mistakes' => $ex->guide->mistakes] : null,
             ],
-            'measure_type' => $e->measure_type, 'load_type' => $pe?->load_type, 'step_kg' => $pe?->step_kg, 'min_kg' => $pe?->min_kg,
-            'start_kg' => $cand?->start_kg !== null ? (float) $cand->start_kg : null,
+            'measure_type' => $e->measure_type, ...$load,
             'sets_planned' => $e->sets_planned, 'rep_min' => $e->rep_min, 'rep_max' => $e->rep_max, 'target_weight_kg' => $e->target_weight_kg,
             'target_reps' => $e->target_reps, 'rest_seconds' => $e->rest_seconds, 'warmup_sets' => $e->warmup_sets,
             'needs_calibration' => $e->needs_calibration, 'calibrated_weight_kg' => $e->calibrated_weight_kg, 'cardio_minutes' => $e->cardio_minutes,
@@ -103,7 +105,7 @@ final class SessionSnapshot
         $program = $s->program;
 
         return [
-            'title' => __('reasons.summary_title')[$s->phase] ?? '',
+            'title' => $s->isFree() ? __('reasons.summary_free') : (__('reasons.summary_title')[$s->phase] ?? ''),
             'counted' => $s->counted, 'completed_sets' => $s->completed_working_sets, 'planned_sets' => $s->planned_working_sets,
             'duration_minutes' => $s->finished_at ? (int) round($s->started_at->diffInSeconds($s->finished_at) / 60) : null,
             'messages' => $messages,

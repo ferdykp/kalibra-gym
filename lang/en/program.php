@@ -113,6 +113,11 @@ return [
         'body' => 'From never setting foot in a gym to training regularly. Your program keeps running with phase 3 settings so the habit sticks.',
         'stats' => ':sessions sessions counted · :prs personal records',
         'cta' => 'Keep training',
+        'continue_hint' => 'Your program keeps running with no end date: weights keep progressing, and a lighter deload week comes every 6 weeks.',
+        'level_up_title' => 'Ready for the next level?',
+        'level_up_body' => 'Switch to the intermediate plan: more training days (up to 4), an Upper/Lower option, and scheduled deloads. Your current working weights carry over, so no recalibration.',
+        'level_up' => 'Level up to intermediate',
+        'level_up_confirm' => 'Start a new intermediate program? Your history stays in Progress.',
     ],
     'start_offline' => 'Connect to the internet to start today\'s first session.',
     'weekdays' => [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'],
@@ -168,4 +173,5 @@ return [
         'cta' => 'Install app',
         'ios' => 'In Safari: tap the Share icon, then choose "Add to Home Screen".',
     ],
+    'routine_default' => 'Custom workout',
 ];

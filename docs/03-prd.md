@@ -224,3 +224,18 @@ Format: "Sebagai pemula, saya ingin … supaya …". Kriteria memakai Given/When
 - **Hari latihan:** pengguna memilih 2–3 hari (memilih hari ke-4 memunculkan pesan STR-01 dan frekuensi tetap 3). Hari hanya dipakai untuk tampilan jadwal dan "sesi pertamamu: hari X"; urutan sesi tetap berbasis giliran (STR-03), jadi melewatkan hari tidak membuat sesi "hilang".
 
 > **Catatan (2026-12-24):** atas keputusan pemilik, beberapa non-goal V1 kini dikerjakan: level menengah/mahir (Upper/Lower, Push/Pull/Legs), deload terjadwal, dan panduan nutrisi sederhana (estimasi protein/kalori/air). Lihat docs/02 §3.8–3.10.
+
+> **Catatan (2026-12-22, keputusan pemilik — "Kalibra untuk semua level"):** Kalibra tidak lagi hanya untuk 12 minggu pertama; target pengguna kini pemula sampai mahir. Non-goal berikut dicabut dan dikerjakan (aturan di docs/02 §3.11–3.13, tabel di docs/07 catatan 2026-12-22, task M10 di docs/09):
+> - **Program lanjutan setelah fase 3** → program tidak berakhir: deload berkala untuk lulusan (CYC-01), tombol "naik level" di layar kelulusan (CYC-02), beban dibawa ke program baru (CYC-03).
+> - **Program custom buatan pengguna** → "Custom workouts": rutinitas sendiri dari Library + sesi bebas yang tercatat tapi tidak mengubah program (CUS-01..05).
+> - **Pelacakan berat badan** → log berat badan harian + grafik di Progres (ukuran tubuh lain tetap di luar).
+> - **Pilihan split** untuk menengah/mahir (SPL-01).
+>
+> User story baru:
+> - **US-32 — Catat berat badan.** Given halaman Progres, When saya mengisi berat (25–300 kg), Then tersimpan satu angka per hari (isi ulang menimpa), berat profil ikut diperbarui, dan grafik muncul setelah ≥ 2 catatan.
+> - **US-33 — Latihan custom.** Given halaman Custom workouts, When saya menyusun rutinitas (1–15 exercise, set/rep/istirahat) lalu menekan Mulai, Then Sesi Aktif berjalan seperti biasa, set dan PR tercatat di riwayat, dan target/fase/urutan program tidak berubah.
+> - **US-34 — Kalender latihan.** Given halaman Progres, Then kalender bulanan menandai hari sesi program, deload, custom, dan sesi sebagian; bulan bisa digeser.
+> - **US-35 — Lanjut setelah lulus.** Given program lulus (fase 4), Then program terus berjalan dengan deload berkala; pemula/novice bisa memilih "naik level" ke menengah tanpa kalibrasi ulang.
+> - **US-36 — Rekor dan estimasi 1RM.** Given halaman Progres, Then kartu rekor menampilkan beban terbaik dan estimasi 1RM (PRG-10).
+>
+> Tetap non-goal: AI, sosial, langganan/pembayaran, integrasi wearable, notifikasi push, aplikasi native, ukuran tubuh selain berat.

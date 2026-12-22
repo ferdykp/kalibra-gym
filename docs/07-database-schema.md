@@ -357,3 +357,9 @@ Volume per pengguna kecil (< 50 sesi × < 30 set dalam 12 minggu), jadi tidak pe
 - `achievements` (Des 2026): `user_id` FK cascade, `code` varchar(40), `workout_session_id` FK null (nullOnDelete), `created_at`; unique(`user_id`, `code`). Kode: first_session, perfect_week, sessions_10, first_pr, phase_2, prs_5, sessions_25, phase_3, graduated.
 
 > **Catatan (2026-12-24):** kolom baru `user_profiles.experience` (string, default `none`), `programs.split` (`full_body` | `upper_lower`), `movement_slots.split` (`full_body` | `upper_lower` | `any` untuk CARDIO). Lihat EXP-01..04 di docs/02 §3.8.
+
+> **Catatan (2026-12-22, "semua level"):** tabel/kolom baru untuk docs/02 §3.11–3.13:
+> - `body_weights`: `user_id` FK cascade, `measured_on` date, `weight_kg` decimal(5,1), timestamps; unique(`user_id`, `measured_on`). US-32.
+> - `routines`: `user_id` FK cascade, `name` varchar(60), timestamps. `routine_exercises`: `routine_id` FK cascade, `exercise_id` FK, `position` tinyint, `sets` tinyint, `reps` smallint, `rest_seconds` smallint. CUS-01.
+> - `workout_sessions.kind` varchar(10) default `program` (`program` | `free`), `workout_sessions.routine_id` FK null (nullOnDelete), `workout_sessions.sequence_no` kini nullable (NULL untuk sesi bebas; unique(`program_id`, `sequence_no`) tetap berlaku untuk sesi program). Sesi bebas memakai `session_type = F`. CUS-01..05.
+> - `user_profiles.split_preference` varchar(12) null. SPL-01.

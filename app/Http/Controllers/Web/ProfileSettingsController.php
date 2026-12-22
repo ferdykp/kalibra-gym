@@ -75,7 +75,7 @@ final class ProfileSettingsController extends Controller
         sort($days);
         $user = $request->user();
         $program = $user->activeProgram;
-        if ($program && $plan->split($level, count($days)) !== $program->split) {
+        if ($program && $plan->split($level, count($days), $user->profile->split_preference) !== $program->split) {
             return back()->with('status', __('profile.split_change'));
         }
         $program ? $action->handle($program, count($days), (int) $data['minutes']) : $user->profile()->update(['days_per_week' => count($days), 'session_minutes' => $data['minutes']]);
@@ -173,11 +173,15 @@ final class ProfileSettingsController extends Controller
     /** Ulang program dari awal (konfirmasi password). */
     public function restart(Request $request, RestartProgram $restart, ExperiencePlan $plan): RedirectResponse
     {
-        $data = $request->validateWithBag('restart', ['password' => ['required', 'current_password'], 'experience' => ['nullable', Rule::in(ExperiencePlan::LEVELS)]]);
+        $data = $request->validateWithBag('restart', [
+            'password' => ['required', 'current_password'], 'experience' => ['nullable', Rule::in(ExperiencePlan::LEVELS)],
+            'split' => ['nullable', Rule::in(['full_body', 'upper_lower', 'ppl'])],
+        ]);
+        $profile = $request->user()->profile;
         if (isset($data['experience'])) {
-            $profile = $request->user()->profile;
             $profile->update(['experience' => $data['experience'], 'days_per_week' => $plan->days($data['experience'], (int) $profile->requested_days_per_week)]);
         }
+        $profile->update(['split_preference' => $data['split'] ?? null]); // SPL-01: tidak sah untuk level/hari → default dipakai
         try {
             $restart->handle($request->user());
         } catch (InsufficientEquipment) {

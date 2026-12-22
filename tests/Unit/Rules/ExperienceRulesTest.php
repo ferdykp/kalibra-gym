@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Domain\Training\Data\CandidateView;
 use App\Domain\Training\Data\MeasureType;
+use App\Domain\Training\Rules\DeloadPolicy;
 use App\Domain\Training\Rules\ExperiencePlan;
 use App\Domain\Training\Rules\PhaseCalculator;
 use App\Domain\Training\Rules\ProgramShape;
@@ -61,4 +62,28 @@ it('EXP-05: Push/Pull/Legs untuk level mahir dengan ≥3 hari; urutan A → B �
         ->and(ExperiencePlan::slotPrefixes('ppl'))->toBe(['P', 'Q', 'G'])
         ->and(array_map(fn ($n) => $seq->typeFor($n, 3), [1, 2, 3, 4, 5, 6, 7]))->toBe(['A', 'B', 'C', 'A', 'B', 'C', 'A'])
         ->and(array_map(fn ($n) => $seq->typeFor($n), [1, 2, 3]))->toBe(['A', 'B', 'A']);
+});
+
+it('SPL-01: split pilihan dipakai hanya bila sah untuk level dan hari', function () {
+    $plan = new ExperiencePlan(trainingConfig());
+
+    expect($plan->splitOptions('none', 3))->toBe(['full_body'])
+        ->and($plan->splitOptions('intermediate', 3))->toBe(['full_body', 'ppl'])
+        ->and($plan->splitOptions('intermediate', 4))->toBe(['upper_lower', 'full_body', 'ppl'])
+        ->and($plan->splitOptions('advanced', 5))->toBe(['ppl', 'full_body', 'upper_lower'])
+        ->and($plan->split('intermediate', 3, 'ppl'))->toBe('ppl')
+        ->and($plan->split('advanced', 4, 'upper_lower'))->toBe('upper_lower')
+        ->and($plan->split('advanced', 4, 'full_body'))->toBe('full_body')
+        ->and($plan->split('novice', 3, 'ppl'))->toBe('full_body') // tidak sah → default
+        ->and($plan->split('intermediate', 3, 'upper_lower'))->toBe('full_body')
+        ->and($plan->split('advanced', 3, null))->toBe('ppl');
+});
+
+it('CYC-01: setelah lulus, level tanpa deload mendapat deload berkala; level lain tetap', function () {
+    $d = new DeloadPolicy(trainingConfig());
+
+    expect($d->afterGraduation(null))->toBe(6)
+        ->and($d->afterGraduation(5))->toBe(5)
+        ->and($d->isDeload(51, 3, 6))->toBe(true)   // minggu ke-17 (indeks 17 → 17 % 6 = 5)
+        ->and($d->isDeload(36, 3, 6))->toBe(false);
 });

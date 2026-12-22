@@ -3,6 +3,11 @@
 
 
     <div x-data="{ tab: @js($nextType), sheet: null, item: null, alt: [], histories: @js($histories ?? []), how: false }" @keydown.escape.window="sheet = null">
+        <a href="{{ route('routines') }}" class="card card-hover mb-6 flex items-center justify-between gap-4 p-4 lg:max-w-2xl">
+            <span><span class="block font-semibold">{{ __('routines.program_link') }}</span><span class="text-sm text-gray-400">{{ __('routines.program_link_hint') }}</span></span>
+            <span aria-hidden="true" class="text-brand-300">→</span>
+        </a>
+
         {{-- Jadwal ke depan: hari → latihan --}}
         <section class="mb-6">
             <p class="eyebrow mb-2.5">{{ __('program.plan.ahead') }}</p>

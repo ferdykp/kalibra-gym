@@ -7,7 +7,8 @@
         ['profile.edit', 'nav.profile', 'M12 12.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8a7.5 7.5 0 0 1 15 0'],
     ];
     $library = ['library', 'nav.library', 'M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13.5a2 2 0 0 0-2-2H4V5.5Zm16 0A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13.5a2 2 0 0 1 2-2h6V5.5Z'];
-    $isActive = fn ($route) => request()->routeIs($route === 'dashboard' ? 'dashboard' : explode('.', $route)[0].'*');
+    $mobileItems = [...array_slice($items, 0, 2), $library, ...array_slice($items, 2)];
+    $isActive = fn ($route) => request()->routeIs(...match ($route) { 'dashboard' => ['dashboard'], 'program' => ['program*', 'routines*'], default => [explode('.', $route)[0].'*'] });
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
@@ -60,11 +61,6 @@
                         <div class="min-w-0 flex-1">
                             @isset($header){{ $header }}@endisset
                         </div>
-                        @unless ($isActive('library'))
-                        <a href="{{ route('library') }}" class="chip h-10 w-10 shrink-0 justify-center px-0 lg:hidden" aria-label="{{ __('nav.library') }}">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
-                        </a>
-                        @endunless
                     </div>
                 </header>
 
@@ -75,8 +71,8 @@
 
             {{-- Navigasi bawah: HP dan tablet --}}
             <nav style="view-transition-name: bottomnav" class="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="{{ __('nav.main') }}">
-                <ul class="mx-auto grid max-w-xl grid-cols-4">
-                    @foreach ($items as [$route, $label, $icon])
+                <ul class="mx-auto grid max-w-xl grid-cols-5">
+                    @foreach ($mobileItems as [$route, $label, $icon])
                         @php $active = $isActive($route); @endphp
                         <li>
                             <a href="{{ route($route) }}" @if ($active) aria-current="page" @endif

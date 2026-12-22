@@ -6,6 +6,7 @@ namespace App\Domain\Training\Actions;
 
 use App\Domain\Program\Actions\ReconcileProgram;
 use App\Domain\Program\Queries\CandidateCatalog;
+use App\Domain\Training\Rules\DeloadPolicy;
 use App\Domain\Training\Rules\PhaseCalculator;
 use App\Domain\Training\Rules\PhaseTransition;
 use App\Models\Adjustment;
@@ -21,6 +22,7 @@ final class AdvancePhase
         private ReconcileProgram $reconcile,
         private PhaseTransition $transition,
         private CandidateCatalog $catalog,
+        private DeloadPolicy $deload,
     ) {}
 
     public function handle(Program $program): Program
@@ -33,7 +35,10 @@ final class AdvancePhase
         }
 
         $before = $program->exercises()->where('status', 'active')->get()->mapWithKeys(fn (ProgramExercise $e) => [$e->id => ['weight' => $e->working_weight_kg, 'target_reps' => $e->target_reps]]);
-        $program->update(['current_phase' => $new, 'graduated_at' => $new >= 4 ? ($program->graduated_at ?? now()) : $program->graduated_at]);
+        $program->update([
+            'current_phase' => $new, 'graduated_at' => $new >= 4 ? ($program->graduated_at ?? now()) : $program->graduated_at,
+            'deload_every' => $new >= 4 ? $this->deload->afterGraduation($program->deload_every) : $program->deload_every, // CYC-01
+        ]);
         $program->load('user');
         $this->reconcile->handle($program);
 

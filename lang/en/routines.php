@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'title' => 'Custom workouts',
+    'eyebrow' => 'Your own sessions',
+    'intro' => 'Build your own workout from any exercise in the Library. Custom sessions are logged with sets, records, and history, but they never change your program targets or phase.',
+    'empty' => 'No custom workouts yet.',
+    'new' => 'New workout',
+    'edit' => 'Edit',
+    'edit_title' => 'Edit workout',
+    'start' => 'Start workout',
+    'exercises_n' => '{1} :n exercise|[2,*] :n exercises',
+    'more' => '+ :n more',
+    'name' => 'Name',
+    'name_placeholder' => 'e.g. Arm day',
+    'exercises' => 'Exercises',
+    'no_exercises' => 'Add at least one exercise below.',
+    'add' => 'Add exercise',
+    'search' => 'Search by name or equipment',
+    'sets' => 'Sets',
+    'reps' => 'Reps / sec / min',
+    'rest' => 'Rest (sec)',
+    'up' => 'Move up',
+    'down' => 'Move down',
+    'remove' => 'Remove',
+    'save' => 'Save workout',
+    'cancel' => 'Cancel',
+    'saved' => 'Workout saved.',
+    'deleted' => 'Workout deleted.',
+    'delete' => 'Delete this workout',
+    'delete_confirm' => 'Delete this workout? Past sessions stay in your history.',
+    'limit' => 'You have reached the maximum number of custom workouts.',
+    'add_to_routine' => 'Add to a new workout',
+    'program_link' => 'Custom workouts',
+    'program_link_hint' => 'Build your own sessions outside the program',
+];

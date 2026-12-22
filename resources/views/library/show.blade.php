@@ -28,6 +28,7 @@
                 <span class="badge-muted">{{ __('library.levels')[$exercise->level] ?? '' }}</span>
                 <span class="badge-muted">{{ $exercise->equipment_category }}</span>
                 @if ($guide)<span class="badge">{{ __('library.guide_badge') }}</span>@endif
+                <a href="{{ route('routines.create', ['exercise' => $exercise->id]) }}" class="chip ml-auto">+ {{ __('routines.add_to_routine') }}</a>
             </div>
             <div class="card card-pad flex items-center gap-5">
                 <x-muscle-map :primary="$primary->pluck('code')->all()" :secondary="$secondary->pluck('code')->all()" class="w-40 shrink-0 sm:w-48" />

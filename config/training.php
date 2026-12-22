@@ -9,6 +9,8 @@ return [
     // DEL-01..03 (docs/02 §3.9): deload terjadwal; null = tidak ada deload untuk level itu.
     'deload' => [
         'every_weeks' => ['none' => null, 'novice' => null, 'intermediate' => 6, 'advanced' => 5],
+        // CYC-01: pemula yang sudah lulus 12 minggu juga mendapat deload berkala
+        'graduated_every_weeks' => 6,
         'weight_factor' => 0.9,
         'set_reduction' => 1,
     ],
@@ -23,6 +25,12 @@ return [
 
     // VAR-01: tawarkan variasi gerakan aksesori (slot ≥ min_slot) setelah sekian kali dilakukan.
     'variety' => ['after_exposures' => 8, 'min_slot' => 5],
+
+    // PRG-10 (docs/02 §3.11): estimasi 1RM (Epley) hanya dari set kerja dengan repetisi ≤ batas ini.
+    'progress' => ['e1rm_max_reps' => 10],
+
+    // CUS-01 (docs/02 §3.12): batas rutinitas buatan pengguna.
+    'routines' => ['max_per_user' => 20, 'max_exercises' => 15, 'default_sets' => 3, 'default_reps' => 10, 'default_rest' => 90],
 
     // EXP-01..04 (docs/02 §3.8): fase awal per tingkat pengalaman; Upper/Lower hanya untuk menengah dengan ≥ upper_lower_min_days hari.
     'experience' => [

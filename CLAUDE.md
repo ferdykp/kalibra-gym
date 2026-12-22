@@ -2,7 +2,7 @@
 
 ## Produk
 
-Kalibra adalah web app (PWA) pendamping 12 minggu pertama di gym untuk pemula total, berbahasa Indonesia. Aplikasi membuat program full body otomatis, mengkalibrasi beban awal, mencatat latihan (juga saat offline), dan menyesuaikan target dari data latihan dengan aturan yang jelas. Tidak ada AI di V1.
+Kalibra adalah web app (PWA) pendamping latihan gym untuk semua level — dari pemula total (12 minggu pertama) sampai menengah/mahir (keputusan pemilik 2026-12-22, lihat catatan di `docs/03-prd.md`). Aplikasi membuat program otomatis (full body, Upper/Lower, Push/Pull/Legs), menyediakan latihan custom, mengkalibrasi beban awal, mencatat latihan (juga saat offline), dan menyesuaikan target dari data latihan dengan aturan yang jelas. Tidak ada AI di V1.
 
 ## Dokumen (baca sebelum mengerjakan task)
 
