@@ -91,11 +91,11 @@
                         </ul>
 
                         {{-- set aktif --}}
-                        <div x-show="!allSetsDone" class="card card-pad space-y-5 border-brand-400/30">
-                            <p class="eyebrow" x-text="t.set.replace(':n', draft.set_no)"></p>
+                        <div x-show="!allSetsDone || editing" class="card card-pad space-y-5 border-brand-400/30">
+                            <p class="eyebrow" x-text="(editing ? t.edit_set : t.set).replace(':n', draft.set_no)"></p>
                             <div x-show="isWeighted" class="flex items-center justify-between gap-3">
                                 <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="adjustWeight(-1)" :aria-label="t.weight + ' −'">−</button>
-                                <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="fmt(draft.weight)"></p><p class="mt-1 text-xs text-gray-400" x-text="t.kg"></p></div>
+                                <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="fmt(draft.weight)"></p><p class="mt-1 text-xs text-gray-400" x-text="unitLabel"></p></div>
                                 <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="adjustWeight(1)" :aria-label="t.weight + ' +'">+</button>
                             </div>
                             <div class="flex items-center justify-between gap-3">
@@ -103,7 +103,8 @@
                                 <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="draft.reps"></p><p class="mt-1 text-xs text-gray-400" x-text="ex.measure_type === 'time' ? t.seconds : t.reps"></p></div>
                                 <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="adjustReps(ex.measure_type === 'time' ? 5 : 1)" :aria-label="t.reps + ' +'">+</button>
                             </div>
-                            <button class="btn-primary min-h-[56px] w-full text-base" @click="completeSet()" x-text="t.done_set"></button>
+                            <template x-if="!editing"><button class="btn-primary min-h-[56px] w-full text-base" @click="completeSet()" x-text="t.done_set"></button></template>
+                            <template x-if="editing"><div class="grid grid-cols-2 gap-3"><button class="btn-ghost min-h-[56px]" @click="cancelEdit()" x-text="t.edit_cancel"></button><button class="btn-primary min-h-[56px]" @click="saveEdit()" x-text="t.edit_save"></button></div></template>
                         </div>
 
                         <div class="flex flex-wrap gap-2 text-sm [@media(max-height:700px)]:gap-1.5 [&_.chip]:[@media(max-height:700px)]:!min-h-[34px] [&_.chip]:[@media(max-height:700px)]:!px-3">
@@ -135,7 +136,7 @@
                                 <p class="eyebrow" x-text="t.cal_try.replace(':n', calib.attempt)"></p>
                                 <div class="flex items-center justify-between gap-3">
                                     <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="calibAdjust(-1)">−</button>
-                                    <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="fmt(calib.weight)"></p><p class="mt-1 text-xs text-gray-400">kg</p></div>
+                                    <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="fmt(calib.weight)"></p><p class="mt-1 text-xs text-gray-400" x-text="unitLabel"></p></div>
                                     <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="calibAdjust(1)">+</button>
                                 </div>
                                 <p class="text-center text-gray-300" x-text="t.cal_do"></p>
@@ -282,8 +283,9 @@
 
                 <div x-show="sheet === 'swap'" x-cloak class="space-y-3">
                     <p class="text-lg font-bold" x-text="t.swap_title"></p>
+                    <p x-show="!online" class="rounded-xl border border-warn-400/40 bg-warn-500/10 px-3 py-2 text-sm text-warn-200" x-text="t.swap_offline_note"></p>
                     <template x-for="a in (ex?.alternatives || [])" :key="a.id">
-                        <button class="card flex w-full items-center gap-3 p-3 text-left" @click="swapTo(a)">
+                        <button class="card flex w-full items-center gap-3 p-3 text-left disabled:opacity-40" :disabled="!online" @click="swapTo(a)">
                             <span class="h-12 w-12 overflow-hidden rounded-lg bg-gray-800"><img x-show="a.image" :src="a.image" alt="" class="h-full w-full object-cover"></span>
                             <span class="flex-1"><b class="block" x-text="a.name"></b><span class="text-xs text-gray-400" x-text="a.equipment"></span></span>
                         </button>

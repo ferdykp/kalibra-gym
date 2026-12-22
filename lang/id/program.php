@@ -65,4 +65,22 @@ return [
     'history_line' => ':text',
     'history_weight' => ':from → :to kg',
     'history_reps' => 'Target :from → :to',
+    'phase_up' => [
+        'eyebrow' => 'Naik fase',
+        'title' => 'Selamat, kamu masuk Fase :n · :name!',
+        'changes' => [
+            2 => ['Gerakan utama jadi 3 set dengan rentang 8–12 repetisi.', 'Ada set pemanasan ringan sebelum gerakan pertama.', 'Exercise aksesori baru ditambahkan dan dikalibrasi dulu.', 'Kamu mungkin mendapat tawaran variasi yang lebih menantang.'],
+            3 => ['Istirahat sedikit lebih lama supaya bisa angkat lebih mantap.', 'Kaki kedua jadi 3 set.', 'Kalau tujuanmu lebih kuat, gerakan utama memakai rentang 6–10.'],
+            4 => ['Kamu sudah melewati 12 minggu pertama.'],
+        ],
+        'ok' => 'Oke, siap',
+    ],
+    'graduate' => [
+        'eyebrow' => 'Lulus',
+        'title' => 'Kamu menyelesaikan 12 minggu pertama!',
+        'body' => 'Dari belum pernah ke gym sampai rutin latihan. Program tetap berjalan dengan parameter fase 3 supaya kebiasaanmu tidak putus.',
+        'stats' => ':sessions sesi dihitung · :prs rekor pribadi',
+        'cta' => 'Lanjut latihan',
+    ],
+    'start_offline' => 'Sambungkan internet untuk memulai sesi pertama hari ini.',
 ];

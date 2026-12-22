@@ -351,3 +351,4 @@ Volume per pengguna kecil (< 50 sesi × < 30 set dalam 12 minggu), jadi tidak pe
 
 - `user_profiles`: baris dibuat saat disclaimer disetujui, jadi `goal`, `days_per_week`, `requested_days_per_week`, `session_minutes` nullable sampai onboarding selesai (`onboarded_at`).
 - `program_exercises.status = replaced` juga dipakai untuk exercise yang dipangkas karena durasi (DUR-02) tanpa pengganti (`replaced_by_id` null).
+- `programs.phase_announced` (tinyint, default 1): fase terakhir yang sudah diumumkan ke pengguna (kartu "naik fase" di Beranda). `programs.graduation_seen_at` (timestamp null): layar kelulusan sudah dilihat (STR-07).

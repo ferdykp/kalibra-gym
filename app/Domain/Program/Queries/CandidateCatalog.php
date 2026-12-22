@@ -30,6 +30,22 @@ final class CandidateCatalog
         return array_merge(...array_values($this->bySlotCode() ?: [[]]));
     }
 
+    /**
+     * Apakah alat untuk exercise ini dimiliki (semua grup terpenuhi, cukup salah satu di dalam grup).
+     *
+     * @param  list<string>  $owned
+     */
+    public function requirementsMet(int $exerciseId, array $owned): bool
+    {
+        foreach ($this->requirements()[$exerciseId] ?? [] as $group) {
+            if (array_intersect($group, $owned) === []) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     /** @return array<int, list<list<string>>> */
     public function requirements(): array
     {

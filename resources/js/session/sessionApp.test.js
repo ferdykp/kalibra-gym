@@ -77,6 +77,30 @@ describe('akhiri dan batalkan sesi', () => {
     });
 });
 
+describe('edit set', () => {
+    it('mengubah angka set yang sudah dicatat tanpa bertanya ulang', async () => {
+        const { app, sent } = await make();
+        app.finishWarmup();
+        app.calibManual();
+        app.calibManualSave();
+        app.calibContinue();
+        app.completeSet();
+        app.answerReserve('2_3');
+        app.skipRest();
+        const set = app.sets[0];
+        app.editSet(set);
+        expect(app.editing).toBe(set.uuid);
+        app.adjustReps(1);
+        app.saveEdit();
+        expect(app.sets[0].reps).toBe(set.reps + 1);
+        expect(app.sets[0].reserve).toBe('2_3');
+        expect(app.sheet).toBeNull();
+        await app.flushNow();
+        const ups = sent.filter((o) => o.type === 'set_upserted' && o.payload.set_uuid === set.uuid);
+        expect(ups).toHaveLength(2);
+    });
+});
+
 describe('sessionApp', () => {
     it('mulai dari pemanasan, lalu kalibrasi untuk exercise tanpa beban', async () => {
         const { app } = await make();

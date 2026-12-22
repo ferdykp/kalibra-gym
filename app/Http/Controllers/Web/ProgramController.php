@@ -11,6 +11,7 @@ use App\Models\Adjustment;
 use App\Models\Exercise;
 use App\Models\Program;
 use App\Models\ProgramExercise;
+use App\Models\SessionExercise;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -91,5 +92,35 @@ final class ProgramController extends Controller
         }
 
         return $out;
+    }
+
+    /** STR-07 / US-31: layar kelulusan, tampil sekali. */
+    public function graduate(Request $request): View|RedirectResponse
+    {
+        $program = $request->user()->activeProgram;
+        if ($program?->graduated_at === null) {
+            return redirect()->route('dashboard');
+        }
+
+        return view('program.graduate', [
+            'program' => $program,
+            'prs' => SessionExercise::where('user_id', $request->user()->id)->where('is_pr', true)->count(),
+        ]);
+    }
+
+    public function graduateSeen(Request $request): RedirectResponse
+    {
+        $request->user()->activeProgram?->update(['graduation_seen_at' => now()]);
+
+        return redirect()->route('dashboard');
+    }
+
+    /** Momen naik fase (PHS-02) sudah dibaca. */
+    public function phaseSeen(Request $request): RedirectResponse
+    {
+        $program = $request->user()->activeProgram;
+        $program?->update(['phase_announced' => $program->current_phase]);
+
+        return redirect()->route('dashboard');
     }
 }

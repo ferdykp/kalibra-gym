@@ -5,6 +5,16 @@
         <p class="card card-pad mb-6 text-sm text-brand-100" role="status">{{ session('status') }}</p>
     @endif
 
+    @if (session('equipment_affected'))
+        <div class="card card-pad mb-6 border-warn-400/40" role="alert">
+            <p class="text-warn-200">{{ __('profile.equipment_affected', ['list' => collect(session('equipment_affected'))->pluck('name')->implode(', ')]) }}</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+                <form method="POST" action="{{ route('profile.equipment.apply') }}">@csrf<button class="btn-primary">{{ __('profile.equipment_apply') }}</button></form>
+                <a href="{{ route('profile.edit') }}" class="btn-ghost">{{ __('profile.equipment_keep') }}</a>
+            </div>
+        </div>
+    @endif
+
     <div class="grid items-start gap-5 lg:grid-cols-2 [&>*]:min-w-0">
         {{-- Tujuan --}}
         <form method="POST" action="{{ route('profile.goal') }}" class="card card-pad space-y-3">

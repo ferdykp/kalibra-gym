@@ -19,13 +19,13 @@
                         @foreach ($sessions[$t] as $row)
                             @php $e = $row['model']; $img = $e->exercise->images->first()?->url(); @endphp
                             <li class="card card-hover flex items-center gap-4 p-3 lg:p-4">
-                                <a href="{{ route('library.show', $e->exercise) }}" class="h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-xl bg-gray-800 lg:h-20 lg:w-20">@if ($img)<img src="{{ $img }}" alt="" loading="lazy" class="h-full w-full object-cover">@endif</a>
+                                <a href="{{ route('library.show', $e->exercise) }}" class="h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-xl bg-gray-800 lg:h-20 lg:w-20"><x-exercise-thumb :src="$img" /></a>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate font-semibold">{{ $e->exercise->displayName() }}</p>
                                     <p class="num text-sm text-gray-400">{{ __($e->measure_type === 'time' ? 'program.sets_time' : 'program.sets_range', ['sets' => $e->sets, 'min' => $e->rep_min, 'max' => $e->rep_max]) }}</p>
                                     <p class="mt-0.5 text-xs">
                                         @if ($e->measure_type === 'weight_reps')
-                                            <span class="text-brand-200">{{ $e->working_weight_kg !== null ? rtrim(rtrim(number_format($e->working_weight_kg, 2, ',', ''), '0'), ',').' kg' : __('program.calibrate_later') }}</span>
+                                            <span class="text-brand-200">{{ $e->working_weight_kg !== null ? rtrim(rtrim(number_format($e->working_weight_kg, 2, ',', ''), '0'), ',').($e->load_type === 'dumbbell' ? ' kg / tangan' : ' kg') : __('program.calibrate_later') }}</span>
                                         @endif
                                         <span class="text-gray-500">{{ $e->measure_type === 'weight_reps' ? '· ' : '' }}{{ __('program.rest', ['s' => $e->rest_seconds]) }}</span>
                                     </p>

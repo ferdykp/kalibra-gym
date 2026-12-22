@@ -13,6 +13,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $started_at
  * @property Carbon|null $last_session_finished_at
  * @property Carbon|null $graduated_at
+ * @property Carbon|null $graduation_seen_at
  * @property array<int, int> $phase_boundaries
  */
 class Program extends Model
@@ -23,7 +24,7 @@ class Program extends Model
     protected function casts(): array
     {
         return [
-            'phase_boundaries' => 'array', 'started_at' => 'datetime', 'last_session_finished_at' => 'datetime', 'graduated_at' => 'datetime',
+            'phase_boundaries' => 'array', 'started_at' => 'datetime', 'last_session_finished_at' => 'datetime', 'graduated_at' => 'datetime', 'graduation_seen_at' => 'datetime',
         ];
     }
 

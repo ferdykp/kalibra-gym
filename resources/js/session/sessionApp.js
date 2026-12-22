@@ -26,6 +26,7 @@ export function createSessionApp(cfg, deps = {}) {
         idx: 0,
         warmupDone: false,
         draft: { set_no: 1, weight: null, reps: 0 },
+        editing: null, // uuid set yang sedang diedit
         pending: null, // set yang menunggu jawaban "masih bisa berapa lagi"
         sheet: null, // reserve | discomfort | safety | swap | guide | confirm_finish | menu
         rest: null, // { endsAt, total, label }
@@ -149,6 +150,7 @@ export function createSessionApp(cfg, deps = {}) {
         get allSetsDone() { return this.ex ? exerciseFinished(this.ex) : false; },
         get isLastExercise() { return this.exercises.slice(this.idx + 1).every((e) => !isOpen(e)); },
         get isWeighted() { return !!this.ex && isWeighted(this.ex); },
+        get unitLabel() { return this.ex?.load_type === 'dumbbell' ? this.t.kg_per_hand : this.t.kg; },
         get unlogged() { return unloggedSets(this.exercises); },
         get loggedSetCount() { return this.exercises.reduce((n, e) => n + e.sets.length, 0); },
         /** Batal hanya boleh kalau belum ada data sama sekali (sama dengan aturan CancelSession di server). */
@@ -216,10 +218,22 @@ export function createSessionApp(cfg, deps = {}) {
             this.sheet = 'reserve';
         },
 
+        /** Edit set yang sudah dicatat: angka dimuat ke kartu set, lalu "Simpan perubahan" (jawaban lama dipertahankan). */
         editSet(set) {
+            this.editing = set.uuid;
             this.draft = { set_no: set.set_no, weight: set.weight_kg, reps: set.reps };
-            this.completeSet(set);
         },
+        saveEdit() {
+            const old = this.ex.sets.find((x) => x.uuid === this.editing);
+            if (!old) return this.cancelEdit();
+            const s = { ...old, weight_kg: this.isWeighted ? this.draft.weight : null, reps: this.draft.reps };
+            this.upsertLocalSet(this.ex, s);
+            this.enqueue('set_upserted', { set_uuid: s.uuid, session_exercise_id: this.ex.id, ...this.opSet(s) });
+            this.editing = null;
+            this.prepareDraft();
+            this.save();
+        },
+        cancelEdit() { this.editing = null; this.prepareDraft(); },
 
         toggleTechnique() { this.pending.technique_flag = !this.pending.technique_flag; },
 

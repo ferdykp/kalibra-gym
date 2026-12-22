@@ -11,6 +11,20 @@
     @else
         @if (session('status'))<p class="card card-pad mb-6 text-sm text-brand-100" role="status">{{ session('status') }}</p>@endif
 
+        @if ($program->current_phase > $program->phase_announced)
+            @php $pn = __('program.phases')[$program->current_phase]; @endphp
+            <section class="relative mb-6 overflow-hidden rounded-3xl border border-brand-300/40 bg-gradient-to-br from-brand-400/[.18] via-gray-900 to-gray-950 p-6 lg:p-8">
+                <p class="eyebrow">{{ __('program.phase_up.eyebrow') }}</p>
+                <h2 class="display mt-2 text-4xl lg:text-5xl">{{ __('program.phase_up.title', ['n' => $program->current_phase, 'name' => $pn[0]]) }}</h2>
+                <ul class="mt-4 space-y-2 text-gray-300">
+                    @foreach (__('program.phase_up.changes')[$program->current_phase] ?? [] as $line)
+                        <li class="flex gap-3"><span class="text-brand-300">→</span><span>{{ $line }}</span></li>
+                    @endforeach
+                </ul>
+                <form method="POST" action="{{ route('program.phase.seen') }}" class="mt-6">@csrf<button class="btn-primary">{{ __('program.phase_up.ok') }}</button></form>
+            </section>
+        @endif
+
         <div class="grid gap-6 lg:grid-cols-3">
             {{-- Kolom utama --}}
             <div class="space-y-6 lg:col-span-2">
@@ -27,17 +41,18 @@
                             @if (! empty($openSession))
                                 <a href="{{ route('session.show', $openSession) }}" class="btn-primary min-h-[56px] w-full text-base">{{ __('program.home.resume') }}</a>
                             @else
-                                <form method="POST" action="{{ route('session.start') }}" x-data="{ busy: false }" @submit="busy = true">
+                                <form method="POST" action="{{ route('session.start') }}" x-data="{ busy: false, online: navigator.onLine }" @online.window="online = true" @offline.window="online = false" @submit="if (!online) { $event.preventDefault(); return } busy = true">
                                     @csrf
-                                    <button class="btn-primary min-h-[56px] w-full text-base" :disabled="busy">{{ __('program.home.start') }}</button>
+                                    <button class="btn-primary min-h-[56px] w-full text-base" :disabled="busy || !online">{{ __('program.home.start') }}</button>
+                                    <p x-show="!online" x-cloak class="mt-2 text-sm text-warn-200">{{ __('program.start_offline') }}</p>
                                 </form>
                             @endif
                         </div>
                     </div>
                     {{-- Pratinjau isi sesi (layar lebar) --}}
-                    <ol class="relative mt-8 hidden gap-x-8 gap-y-1 border-t hairline pt-6 sm:grid sm:grid-cols-2">
+                    <ol class="relative mt-6 grid gap-x-8 gap-y-0.5 border-t hairline pt-4 sm:mt-8 sm:grid-cols-2 sm:pt-6">
                         @foreach ($preview as $i => $e)
-                            <li class="flex items-center gap-3 py-2 text-sm"><span class="num w-5 text-gray-500">{{ $i + 1 }}</span><span class="flex-1 truncate">{{ $e->exercise->displayName() }}</span><span class="num text-gray-400">{{ $e->sets }}×{{ $e->rep_min }}–{{ $e->rep_max }}</span></li>
+                            <li class="flex items-center gap-3 py-1.5 text-sm sm:py-2"><span class="num w-5 text-gray-500">{{ $i + 1 }}</span><span class="flex-1 truncate">{{ $e->exercise->displayName() }}</span><span class="num text-gray-400">{{ $e->sets }}×{{ $e->rep_min }}–{{ $e->rep_max }}</span></li>
                         @endforeach
                     </ol>
                 </section>

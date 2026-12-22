@@ -13,6 +13,7 @@ use App\Models\Program;
 use App\Models\User;
 use App\Models\WorkoutSession;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -48,9 +49,12 @@ final class HomeController extends Controller
         return $out;
     }
 
-    public function __invoke(Request $request, ProgramOverview $overview, SessionSequencer $sequencer): View
+    public function __invoke(Request $request, ProgramOverview $overview, SessionSequencer $sequencer): View|RedirectResponse
     {
         $program = $request->user()->activeProgram;
+        if ($program?->graduated_at !== null && $program->graduation_seen_at === null) {
+            return redirect()->route('program.graduate'); // STR-07: layar kelulusan sekali
+        }
         $data = ['user' => $request->user(), 'program' => $program];
 
         if ($program !== null) {

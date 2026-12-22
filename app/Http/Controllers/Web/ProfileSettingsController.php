@@ -4,12 +4,19 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Web;
 
+use App\Domain\Program\Actions\ReconcileProgram;
+use App\Domain\Program\Actions\SwapExercise;
 use App\Domain\Program\Actions\UpdateSchedule;
+use App\Domain\Program\Queries\CandidateCatalog;
 use App\Http\Controllers\Controller;
+use App\Models\Adjustment;
 use App\Models\Equipment;
+use App\Models\Program;
+use App\Models\ProgramExercise;
 use App\Models\SlotCandidate;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -31,11 +38,23 @@ final class ProfileSettingsController extends Controller
         ]);
     }
 
-    public function goal(Request $request): RedirectResponse
+    public function goal(Request $request, ReconcileProgram $reconcile): RedirectResponse
     {
         $data = $request->validate(['goal' => ['required', Rule::in(['fat_loss', 'muscle', 'strength', 'recomposition', 'general', 'endurance'])]]);
-        $request->user()->profile()->update($data);
-        $request->user()->activeProgram?->update($data);
+        $user = $request->user();
+        $user->profile()->update($data);
+        $program = $user->activeProgram;
+        if ($program !== null && $program->goal !== $data['goal']) {
+            DB::transaction(function () use ($program, $data, $reconcile, $user) {
+                $before = $program->goal;
+                $program->update($data);
+                $reconcile->handle($program->setRelation('user', $user)); // cardio & rentang ikut tujuan baru (3.7)
+                Adjustment::create([
+                    'user_id' => $user->id, 'program_id' => $program->id, 'rule_id' => 'GOAL', 'reason_code' => 'goal_changed',
+                    'before' => ['goal' => $before], 'after' => ['goal' => $data['goal']], 'message_params' => [], 'created_at' => now(),
+                ]);
+            });
+        }
 
         return $this->done();
     }
@@ -49,12 +68,50 @@ final class ProfileSettingsController extends Controller
         return $this->done();
     }
 
-    public function equipment(Request $request): RedirectResponse
+    public function equipment(Request $request, ReconcileProgram $reconcile, CandidateCatalog $catalog): RedirectResponse
     {
         $data = $request->validate(['equipment' => 'required|array|min:1', 'equipment.*' => 'integer|exists:equipment,id']);
-        $request->user()->equipment()->sync($data['equipment']);
+        $user = $request->user();
+        $user->equipment()->sync($data['equipment']);
+        $program = $user->activeProgram;
+        if ($program === null) {
+            return $this->done();
+        }
+        $reconcile->handle($program->setRelation('user', $user)); // slot yang tadinya kosong bisa terisi
 
-        return $this->done();
+        // Exercise yang alatnya sudah tidak ada: ditawarkan untuk diganti, tidak diganti diam-diam (P-06).
+        $affected = $this->affected($program, $catalog, $user->equipment()->pluck('code')->all());
+
+        return $this->done()->with('equipment_affected', $affected);
+    }
+
+    public function applyEquipment(Request $request, SwapExercise $swap, CandidateCatalog $catalog): RedirectResponse
+    {
+        $user = $request->user();
+        $program = $user->activeProgram;
+        abort_if($program === null, 404);
+        $swapped = 0;
+        foreach ($this->affected($program, $catalog, $user->equipment()->pluck('code')->all()) as $row) {
+            $pe = ProgramExercise::with('program.user')->find($row['id']);
+            $alt = $pe ? $swap->alternatives($pe)->first() : null;
+            if ($alt !== null) {
+                $swap->handle($pe, $alt->exercise_id);
+                $swapped++;
+            }
+        }
+
+        return redirect()->route('profile.edit')->with('status', __('profile.equipment_swapped', ['n' => $swapped]));
+    }
+
+    /**
+     * @param  list<string>  $owned
+     * @return list<array{id: int, name: string}>
+     */
+    private function affected(Program $program, CandidateCatalog $catalog, array $owned): array
+    {
+        return $program->exercises()->where('status', 'active')->with('exercise')->get()
+            ->reject(fn (ProgramExercise $pe) => $catalog->requirementsMet($pe->exercise_id, $owned))
+            ->map(fn (ProgramExercise $pe) => ['id' => $pe->id, 'name' => $pe->exercise->displayName()])->values()->all();
     }
 
     public function avoid(Request $request): RedirectResponse

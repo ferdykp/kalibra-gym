@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 return [
     'title' => 'Profil',
+    'equipment_affected' => 'Exercise ini butuh alat yang baru kamu hapus: :list.',
+    'equipment_apply' => 'Ganti otomatis dengan alternatif',
+    'equipment_keep' => 'Biarkan dulu',
+    'equipment_swapped' => ':n exercise diganti. Exercise baru akan dikalibrasi di sesi berikutnya.',
     'applies_next' => 'Berlaku mulai sesi berikutnya.',
     'saved' => 'Tersimpan.',
     'goal' => 'Tujuan',

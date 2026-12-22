@@ -47,7 +47,7 @@
                     <li>
                         <a href="{{ route('library.show', $ex) }}" class="card card-hover group flex h-full items-center gap-4 p-3 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0">
                             <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-gray-800 sm:h-44 sm:w-full sm:rounded-b-none sm:rounded-t-2xl">
-                                @if ($img)<img src="{{ $img }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">@endif
+                                <x-exercise-thumb :src="$img" class="transition duration-500 group-hover:scale-105" />
                             </div>
                             <div class="min-w-0 sm:p-4">
                                 @if ($ex->guide_exists)<span class="badge mb-1.5">{{ __('library.guide_badge') }}</span>@endif

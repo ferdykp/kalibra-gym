@@ -22,6 +22,9 @@ Route::middleware(['auth', 'onboarded'])->group(function () {
     Route::get('beranda', HomeController::class)->name('dashboard');
     Route::get('program', [ProgramController::class, 'index'])->name('program');
     Route::get('program/ringkasan', [ProgramController::class, 'summary'])->name('program.summary');
+    Route::get('lulus', [ProgramController::class, 'graduate'])->name('program.graduate');
+    Route::post('lulus', [ProgramController::class, 'graduateSeen'])->name('program.graduate.seen');
+    Route::post('program/fase-dibaca', [ProgramController::class, 'phaseSeen'])->name('program.phase.seen');
     Route::post('program/exercises/{programExercise}/swap', [ProgramController::class, 'swap'])->name('program.swap');
     Route::post('program/exercises/{programExercise}/step', [ProgramController::class, 'step'])->name('program.step');
     Route::post('offers/{offer}/respond', [OfferController::class, 'respond'])->name('offers.respond');
@@ -51,6 +54,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile/goal', [ProfileSettingsController::class, 'goal'])->name('profile.goal');
     Route::patch('/profile/schedule', [ProfileSettingsController::class, 'schedule'])->name('profile.schedule');
     Route::patch('/profile/equipment', [ProfileSettingsController::class, 'equipment'])->name('profile.equipment');
+    Route::post('/profile/equipment/apply', [ProfileSettingsController::class, 'applyEquipment'])->name('profile.equipment.apply');
     Route::patch('/profile/avoid', [ProfileSettingsController::class, 'avoid'])->name('profile.avoid');
     Route::patch('/profile/body', [ProfileSettingsController::class, 'body'])->name('profile.body');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
