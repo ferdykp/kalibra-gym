@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="theme-color" content="#0E0D0B">
+        <script src="/theme.js"></script>
         <title>@yield('title') · Kalibra</title>
         <link href="https://fonts.bunny.net/css?family=barlow:400,500,600,700|barlow-condensed:600,700,800,800i&display=swap" rel="stylesheet" />
         @vite(['resources/css/app.css'])

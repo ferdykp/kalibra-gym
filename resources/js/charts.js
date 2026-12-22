@@ -1,6 +1,12 @@
 // Chart.js dimuat malas (hanya di halaman Progres) supaya bundle Sesi Aktif tetap kecil.
 
-const colors = { brand: '#D2A95A', grid: 'rgba(255,255,255,.06)', text: '#8F897D', muted: 'rgba(255,255,255,.14)' };
+const isLight = () => document.documentElement.classList.contains('light');
+const colors = {
+    get brand() { return isLight() ? '#A57A2E' : '#D2A95A'; },
+    get grid() { return isLight() ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.06)'; },
+    get text() { return isLight() ? '#5E584E' : '#8F897D'; },
+    get muted() { return isLight() ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.14)'; },
+};
 
 async function loadChart() {
     const { Chart } = await import('chart.js/auto');

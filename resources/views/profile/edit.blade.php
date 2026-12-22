@@ -16,6 +16,16 @@
     @endif
 
     <div class="grid items-start gap-5 lg:grid-cols-2 [&>*]:min-w-0">
+        {{-- Tampilan --}}
+        <section class="card card-pad space-y-3 lg:col-span-2" x-data="{ theme: window.kalibraTheme?.get() ?? 'dark' }">
+            <h2 class="eyebrow">{{ __('profile.theme') }}</h2>
+            <div class="grid grid-cols-3 gap-2 sm:max-w-md">
+                @foreach (['dark' => __('profile.theme_dark'), 'light' => __('profile.theme_light'), 'system' => __('profile.theme_system')] as $key => $label)
+                    <button type="button" class="chip justify-center" :class="theme === '{{ $key }}' && 'chip-active'" :aria-pressed="theme === '{{ $key }}'" @click="theme = '{{ $key }}'; window.kalibraTheme.set('{{ $key }}')">{{ $label }}</button>
+                @endforeach
+            </div>
+        </section>
+
         {{-- Tujuan --}}
         <form method="POST" action="{{ route('profile.goal') }}" class="card card-pad space-y-3">
             @csrf @method('PATCH')

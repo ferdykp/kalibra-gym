@@ -3,12 +3,21 @@
 @tailwind utilities;
 
 @layer base {
+    /* Palet sebagai variabel supaya tema terang cukup membalik nilai (docs/05 §6). */
+    :root { --white: 255 255 255; --gray-50: 247 244 238; --gray-100: 237 233 225; --gray-200: 216 211 200; --gray-300: 182 176 163; --gray-400: 143 137 125; --gray-500: 108 103 93; --gray-600: 76 72 64; --gray-700: 52 49 43; --gray-800: 37 34 30; --gray-900: 25 23 21; --gray-950: 14 13 11; --brand-50: 251 247 236; --brand-100: 245 234 208; --brand-200: 235 214 162; --brand-300: 224 192 124; --brand-400: 210 169 90; --brand-500: 185 140 62; --brand-600: 148 108 44; --brand-700: 111 81 36; --brand-800: 76 56 30; --brand-900: 51 38 26; --warn-200: 240 196 184; --warn-300: 229 165 146; --warn-400: 217 130 108; --warn-500: 196 99 77; }
+    html.light { color-scheme: light; --white: 0 0 0; --gray-50: 20 18 15; --gray-100: 34 31 27; --gray-200: 52 48 42; --gray-300: 74 69 61; --gray-400: 94 88 78; --gray-500: 122 115 104; --gray-600: 163 155 142; --gray-700: 207 200 187; --gray-800: 227 221 210; --gray-900: 239 235 228; --gray-950: 248 246 241; --brand-50: 46 34 20; --brand-100: 76 56 30; --brand-200: 111 81 36; --brand-300: 133 96 31; --brand-400: 165 122 46; --brand-500: 185 140 62; --brand-600: 210 169 90; --brand-700: 224 192 124; --brand-800: 235 214 162; --brand-900: 245 234 208; --warn-200: 142 59 41; --warn-300: 164 71 47; --warn-400: 196 99 77; --warn-500: 217 130 108; }
+}
+
+@layer base {
     html { color-scheme: dark; -webkit-tap-highlight-color: transparent; font-size: 105%; }
     body {
         @apply bg-gray-950 text-gray-100 antialiased;
         background-image:
             radial-gradient(70rem 36rem at 8% -12%, rgb(210 169 90 / .10), transparent 60%),
             radial-gradient(50rem 30rem at 100% 0%, rgb(120 100 160 / .06), transparent 60%);
+    }
+    html.light body {
+        background-image: radial-gradient(70rem 36rem at 8% -12%, rgb(210 169 90 / .16), transparent 60%);
         background-attachment: fixed;
     }
     h1, h2, h3 { @apply tracking-tight; }
@@ -52,7 +61,7 @@
 
     /* Navigasi */
     .nav-link { @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-gray-400 transition hover:bg-white/[.05] hover:text-gray-50; }
-    .nav-link-active { @apply bg-white/[.07] text-gray-50 shadow-[inset_2px_0_0_0_theme(colors.brand.300)]; }
+    .nav-link-active { @apply bg-white/[.07] text-gray-50 shadow-[inset_2px_0_0_0_rgb(var(--brand-300))]; }
 
     /* Garis dekoratif halus */
     .rule-gold { @apply h-px w-full bg-gradient-to-r from-transparent via-brand-300/40 to-transparent; }
@@ -64,6 +73,9 @@
     .btn { min-height: 44px; }
     label.mb-1\.5, .mb-1\.5 { margin-bottom: .25rem; }
 }
+
+/* Tema terang: bayangan lebih halus */
+html.light .shadow-card, html.light .card { box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 14px 28px -18px rgb(0 0 0 / .22); }
 
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }

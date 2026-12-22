@@ -17,18 +17,11 @@ export default {
                 display: ['"Barlow Condensed"', 'Barlow', 'Arial Narrow', 'sans-serif'],
             },
             colors: {
-                // "Obsidian": netral hangat, bukan biru-abu
-                gray: {
-                    50: '#F7F4EE', 100: '#EDE9E1', 200: '#D8D3C8', 300: '#B6B0A3', 400: '#8F897D', 500: '#6C675D',
-                    600: '#4C4840', 700: '#34312B', 800: '#25221E', 900: '#191715', 950: '#0E0D0B',
-                },
-                // "Champagne": emas lembut sebagai satu-satunya aksen
-                brand: {
-                    50: '#FBF7EC', 100: '#F5EAD0', 200: '#EBD6A2', 300: '#E0C07C', 400: '#D2A95A', 500: '#B98C3E',
-                    600: '#946C2C', 700: '#6F5124', 800: '#4C381E', 900: '#33261A',
-                },
-                // peringatan/nyeri: terakota lembut (bukan merah menyala; docs/05 §6)
-                warn: { 200: '#F0C4B8', 300: '#E5A592', 400: '#D9826C', 500: '#C4634D' },
+                // Palet lewat variabel CSS (lihat app.css): gelap default, terang membalik nilai.
+                white: 'rgb(var(--white) / <alpha-value>)',
+                gray: { 50: 'rgb(var(--gray-50) / <alpha-value>)', 100: 'rgb(var(--gray-100) / <alpha-value>)', 200: 'rgb(var(--gray-200) / <alpha-value>)', 300: 'rgb(var(--gray-300) / <alpha-value>)', 400: 'rgb(var(--gray-400) / <alpha-value>)', 500: 'rgb(var(--gray-500) / <alpha-value>)', 600: 'rgb(var(--gray-600) / <alpha-value>)', 700: 'rgb(var(--gray-700) / <alpha-value>)', 800: 'rgb(var(--gray-800) / <alpha-value>)', 900: 'rgb(var(--gray-900) / <alpha-value>)', 950: 'rgb(var(--gray-950) / <alpha-value>)' },
+                brand: { 50: 'rgb(var(--brand-50) / <alpha-value>)', 100: 'rgb(var(--brand-100) / <alpha-value>)', 200: 'rgb(var(--brand-200) / <alpha-value>)', 300: 'rgb(var(--brand-300) / <alpha-value>)', 400: 'rgb(var(--brand-400) / <alpha-value>)', 500: 'rgb(var(--brand-500) / <alpha-value>)', 600: 'rgb(var(--brand-600) / <alpha-value>)', 700: 'rgb(var(--brand-700) / <alpha-value>)', 800: 'rgb(var(--brand-800) / <alpha-value>)', 900: 'rgb(var(--brand-900) / <alpha-value>)' },
+                warn: { 200: 'rgb(var(--warn-200) / <alpha-value>)', 300: 'rgb(var(--warn-300) / <alpha-value>)', 400: 'rgb(var(--warn-400) / <alpha-value>)', 500: 'rgb(var(--warn-500) / <alpha-value>)' },
             },
             boxShadow: {
                 glow: '0 0 0 1px rgb(210 169 90 / .35), 0 10px 40px -12px rgb(210 169 90 / .45)',

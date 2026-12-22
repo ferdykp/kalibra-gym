@@ -15,7 +15,7 @@ export default defineConfig({
                 globPatterns: ['**/*.{js,css,woff2}'],
                 modifyURLPrefix: { 'assets/': '/build/assets/' }, // sw.js dilayani dari /sw.js (scope root)
                 // halaman offline ikut di-precache (Blade, bukan berkas statis)
-                additionalManifestEntries: [{ url: '/offline', revision: process.env.APP_VERSION ?? 'v1' }],
+                additionalManifestEntries: [{ url: '/offline', revision: process.env.APP_VERSION ?? 'v1' }, { url: '/theme.js', revision: 'v1' }],
             },
         }),
     ],

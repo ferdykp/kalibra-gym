@@ -80,3 +80,9 @@ test('ulang program: butuh password, program lama diarsipkan dengan riwayat, pro
         ->and($this->user->fresh()->activeProgram->counted_sessions)->toBe(0)
         ->and(WorkoutSession::where('program_id', $old->id)->count())->toBe(1);
 });
+
+test('tema: skrip tema dimuat sebelum halaman, pilihan tampilan ada di Profil', function () {
+    $this->get('/login')->assertSee('<script src="/theme.js"></script>', false);
+    expect(file_exists(public_path('theme.js')))->toBeTrue();
+    $this->actingAs($this->user)->get('/profile')->assertSee('Tampilan')->assertSee('Ikuti sistem');
+});
