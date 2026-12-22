@@ -18,7 +18,7 @@
                     <a class="text-sm text-brand-200 hover:text-brand-100" href="{{ route('password.request') }}">{{ __('Forgot your password?') }}</a>
                 @endif
             </div>
-            <x-text-input id="password" class="block w-full" type="password" name="password" required autocomplete="current-password" />
+            <x-password-input id="password" class="block w-full" required />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
         <label for="remember_me" class="flex min-h-[44px] cursor-pointer items-center gap-3">

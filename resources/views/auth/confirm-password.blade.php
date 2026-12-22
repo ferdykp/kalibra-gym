@@ -6,7 +6,7 @@
         @csrf
         <div>
             <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block w-full" type="password" name="password" required autocomplete="current-password" />
+            <x-password-input id="password" class="block w-full" required />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
         <x-primary-button class="w-full min-h-[52px] text-base">{{ __('Confirm') }}</x-primary-button>

@@ -12,17 +12,18 @@
         <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input id="email" class="block w-full" type="email" name="email" :value="old('email')" required autocomplete="username" inputmode="email" />
+            <p class="mt-1.5 text-[11px] text-gray-500 [@media(max-height:760px)]:hidden">{{ __('authui.email_hint') }}</p>
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 [@media(max-height:760px)]:gap-3">
+        <div class="grid grid-cols-1 items-start gap-4 [@media(max-height:760px)]:gap-3">
             <div>
                 <x-input-label for="password" :value="__('Password')" />
-                <x-text-input id="password" class="block w-full" type="password" name="password" required autocomplete="new-password" />
+                <x-password-input id="password" class="block w-full" required autocomplete="new-password" :rules="true" />
                 <x-input-error :messages="$errors->get('password')" class="mt-2" />
             </div>
             <div>
                 <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-                <x-text-input id="password_confirmation" class="block w-full" type="password" name="password_confirmation" required autocomplete="new-password" />
+                <x-password-input id="password_confirmation" name="password_confirmation" class="block w-full" required autocomplete="new-password" match="password" />
                 <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
             </div>
         </div>

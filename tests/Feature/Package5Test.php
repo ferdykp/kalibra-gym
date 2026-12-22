@@ -86,3 +86,10 @@ test('tema: skrip tema dimuat sebelum halaman, pilihan tampilan ada di Profil', 
     expect(file_exists(public_path('theme.js')))->toBeTrue();
     $this->actingAs($this->user)->get('/profile')->assertSee('Appearance')->assertSee('System');
 });
+
+test('kolom password: tombol tampilkan/sembunyikan, syarat minimal, dan cek konfirmasi', function () {
+    auth()->logout();
+    $this->get('/login')->assertOk()->assertSee('Show password')->assertSee('Caps Lock is on');
+    $this->get('/register')->assertOk()->assertSee('At least 8 characters')->assertSee('Passwords do not match yet')->assertSee('minlength="8"', false);
+    $this->post('/register', ['name' => 'X', 'email' => 'x@example.test', 'password' => 'short', 'password_confirmation' => 'short'])->assertSessionHasErrors('password');
+});

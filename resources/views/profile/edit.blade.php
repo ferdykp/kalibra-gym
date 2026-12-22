@@ -137,7 +137,7 @@
                             <label class="block text-sm text-gray-400">{{ __('profile.restart_experience') }}
                                 <select name="experience" class="field mt-1.5">@foreach (__('onboarding.experience') as $key => [$title])<option value="{{ $key }}" @selected(($profile?->experience ?? 'none') === $key)>{{ $title }}</option>@endforeach</select>
                             </label>
-                            <label class="block text-sm text-gray-400">{{ __('profile.restart_confirm') }}<input type="password" name="password" autocomplete="current-password" class="field mt-1.5"></label>
+                            <label class="block text-sm text-gray-400">{{ __('profile.restart_confirm') }}<x-password-input id="restart_password" class="mt-1.5" /></label>
                             <x-input-error :messages="$errors->restart->get('password')" />
                             <button class="btn w-full border border-warn-400/50 bg-warn-500/15 text-warn-200 hover:bg-warn-500/25">{{ __('profile.restart') }}</button>
                         </form>
