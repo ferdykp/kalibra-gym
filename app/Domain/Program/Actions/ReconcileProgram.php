@@ -69,7 +69,7 @@ final class ReconcileProgram
         $keep = [];
         $setsFor = [];
         $cardio = null;
-        foreach (['A', 'B'] as $type) {
+        foreach ($program->sessionTypes() as $type) {
             $items = [];
             foreach ($wanted as $code => $w) {
                 if ($w['slot']->session_type !== $type) {

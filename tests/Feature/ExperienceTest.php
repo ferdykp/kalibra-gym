@@ -5,9 +5,12 @@ declare(strict_types=1);
 use App\Domain\Profile\Actions\CompleteOnboarding;
 use App\Domain\Profile\Data\OnboardingData;
 use App\Domain\Program\Queries\ProgramOverview;
+use App\Domain\Training\Actions\StartSession;
 use App\Models\Equipment;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Support\Str;
 
 beforeEach(function () {
     $this->seed(DatabaseSeeder::class);
@@ -67,4 +70,22 @@ test('onboarding lewat HTTP menyimpan pengalaman; ganti 4→3 hari pada Upper/Lo
     $u = $u->fresh();
     expect($u->profile->experience)->toBe('none')->and($u->profile->days_per_week)->toBe(3)
         ->and($u->activeProgram->split)->toBe('full_body')->and($u->activeProgram->current_phase)->toBe(1);
+});
+
+test('mahir 5 hari: Push/Pull/Legs mulai fase 3, sesi berputar Push → Pull → Legs', function () {
+    [$u, $p] = ($this->onboard)('advanced', 5);
+    expect($p->split)->toBe('ppl')->and($p->current_phase)->toBe(3)->and($p->days_per_week)->toBe(5)
+        ->and(array_map(fn ($n) => $p->typeFor($n), [1, 2, 3, 4]))->toBe(['A', 'B', 'C', 'A']);
+
+    $overview = app(ProgramOverview::class);
+    foreach (['A' => 'P', 'B' => 'Q', 'C' => 'G'] as $type => $prefix) {
+        $codes = $overview->exercises($p, $type)->map(fn ($e) => $e->slot->code)->all();
+        expect(count($codes))->toBeGreaterThanOrEqual(5)->and($codes)->each->toStartWith($prefix);
+    }
+
+    $session = app(StartSession::class)->handle($u, (string) Str::uuid(), CarbonImmutable::now());
+    expect($session->session_type)->toBe('A');
+
+    $this->actingAs($u)->get('/program')->assertOk()->assertSee('Push')->assertSee('Pull')->assertSee('Legs')->assertSee('How does Push/Pull/Legs work?');
+    $this->get('/program/summary')->assertOk()->assertSee('Push/Pull/Legs');
 });

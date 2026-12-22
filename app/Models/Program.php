@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Domain\Training\Rules\ExperiencePlan;
+use App\Domain\Training\Rules\SessionSequencer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -38,5 +40,17 @@ class Program extends Model
     public function exercises(): HasMany
     {
         return $this->hasMany(ProgramExercise::class);
+    }
+
+    /** @return list<string> jenis sesi yang bergantian (A/B, atau A/B/C untuk Push/Pull/Legs) */
+    public function sessionTypes(): array
+    {
+        return ExperiencePlan::sessionTypes($this->split ?? 'full_body');
+    }
+
+    /** STR-03/EXP-05: jenis sesi untuk nomor urut sesi tertentu. */
+    public function typeFor(int $sequenceNo): string
+    {
+        return (new SessionSequencer)->typeFor($sequenceNo, count($this->sessionTypes()));
     }
 }

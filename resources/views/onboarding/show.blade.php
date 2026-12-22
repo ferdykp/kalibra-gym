@@ -15,7 +15,7 @@
               common: @js($commonIds),
               toggle(list, id) { const i = this[list].indexOf(id); i === -1 ? this[list].push(id) : this[list].splice(i, 1) },
               experience: @js(old('experience')),
-              maxDays() { return this.experience === 'intermediate' ? 4 : 3 },
+              maxDays() { return ({ intermediate: 4, advanced: 6 })[this.experience] ?? 3 },
               can() { return [null, !!this.experience, true, !!this.goal, this.trainingDays.length >= 2 && this.minutes > 0, this.equipment.length > 0][this.step] },
               place: @js(old('equipment') ? 'custom' : null),
               trainingDays: @js(array_map('intval', old('training_days', []))), requestedDays: @js((int) old('days', 0)), capped: false,

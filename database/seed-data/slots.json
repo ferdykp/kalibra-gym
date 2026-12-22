@@ -248,5 +248,185 @@
     "pattern": "hip_extension",
     "min_phase": 1,
     "trim_order": null
+  },
+  {
+    "code": "P1",
+    "session_type": "A",
+    "split": "ppl",
+    "position": 1,
+    "name_id": "Chest press",
+    "pattern": "horizontal_push",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "P2",
+    "session_type": "A",
+    "split": "ppl",
+    "position": 2,
+    "name_id": "Overhead press",
+    "pattern": "vertical_push",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "P3",
+    "session_type": "A",
+    "split": "ppl",
+    "position": 3,
+    "name_id": "Incline press",
+    "pattern": "incline_push",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "P4",
+    "session_type": "A",
+    "split": "ppl",
+    "position": 4,
+    "name_id": "Chest fly",
+    "pattern": "chest_isolation",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "P5",
+    "session_type": "A",
+    "split": "ppl",
+    "position": 5,
+    "name_id": "Side delts",
+    "pattern": "lateral_raise",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "P6",
+    "session_type": "A",
+    "split": "ppl",
+    "position": 6,
+    "name_id": "Triceps",
+    "pattern": "elbow_extension",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "Q1",
+    "session_type": "B",
+    "split": "ppl",
+    "position": 1,
+    "name_id": "Vertical pull",
+    "pattern": "vertical_pull",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "Q2",
+    "session_type": "B",
+    "split": "ppl",
+    "position": 2,
+    "name_id": "Row",
+    "pattern": "horizontal_pull",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "Q3",
+    "session_type": "B",
+    "split": "ppl",
+    "position": 3,
+    "name_id": "Second pull",
+    "pattern": "pull_variation",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "Q4",
+    "session_type": "B",
+    "split": "ppl",
+    "position": 4,
+    "name_id": "Rear delts",
+    "pattern": "rear_delt",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "Q5",
+    "session_type": "B",
+    "split": "ppl",
+    "position": 5,
+    "name_id": "Biceps",
+    "pattern": "arm_flexion",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "Q6",
+    "session_type": "B",
+    "split": "ppl",
+    "position": 6,
+    "name_id": "Brachialis & forearms",
+    "pattern": "arm_flexion",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "G1",
+    "session_type": "C",
+    "split": "ppl",
+    "position": 1,
+    "name_id": "Squat",
+    "pattern": "knee_dominant",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "G2",
+    "session_type": "C",
+    "split": "ppl",
+    "position": 2,
+    "name_id": "Hinge",
+    "pattern": "hip_hinge",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "G3",
+    "session_type": "C",
+    "split": "ppl",
+    "position": 3,
+    "name_id": "Single leg / quads",
+    "pattern": "single_leg",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "G4",
+    "session_type": "C",
+    "split": "ppl",
+    "position": 4,
+    "name_id": "Hamstrings",
+    "pattern": "knee_flexion",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "G5",
+    "session_type": "C",
+    "split": "ppl",
+    "position": 5,
+    "name_id": "Calves",
+    "pattern": "ankle_extension",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "G6",
+    "session_type": "C",
+    "split": "ppl",
+    "position": 6,
+    "name_id": "Core",
+    "pattern": "core",
+    "min_phase": 1,
+    "trim_order": null
   }
 ]

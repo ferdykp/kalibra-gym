@@ -18,7 +18,7 @@ final class OnboardingRequest extends FormRequest
             'goal' => ['required', Rule::in(['fat_loss', 'muscle', 'strength', 'recomposition', 'general', 'endurance'])],
             'days' => ['required', 'integer', 'between:2,7'],
             'minutes' => ['required', Rule::in([30, 45, 60, 75, 90])],
-            'training_days' => ['nullable', 'array', 'min:2', 'max:'.($this->input('experience') === 'intermediate' ? 4 : 3)],
+            'training_days' => ['nullable', 'array', 'min:2', 'max:'.max(app(ExperiencePlan::class)->allowedDays((string) $this->input('experience', 'none')))],
             'training_days.*' => ['integer', 'between:1,7', 'distinct'],
             'equipment' => ['required', 'array', 'min:1'],
             'equipment.*' => ['integer', 'exists:equipment,id'],

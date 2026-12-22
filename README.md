@@ -53,6 +53,7 @@ Setelah selesai, jalankan semua test dan laporkan sesuai format di CLAUDE.md.
 | `home@kalibra.test` | Latihan di rumah (dumbbell + bangku), 2x/minggu |
 | `novice@kalibra.test` | Pengalaman 1–6 bulan: full body mulai fase 2 |
 | `lifter@kalibra.test` | Sudah rutin, 4 hari: Upper/Lower mulai fase 3, 6 sesi |
+| `advanced@kalibra.test` | Mahir, 5 hari: Push/Pull/Legs mulai fase 3, 7 sesi |
 
 Seeder ini dilewati di `production` dan `testing`.
 

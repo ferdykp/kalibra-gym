@@ -40,6 +40,7 @@ final class DemoUserSeeder extends Seeder
         'home@kalibra.test' => 'Home training: dumbbells + bench, no machines',
         'novice@kalibra.test' => 'Some experience (1–6 months): full body starting at phase 2',
         'lifter@kalibra.test' => 'Trained regularly: Upper/Lower 4 days a week, phase 3, 6 sessions logged',
+        'advanced@kalibra.test' => 'Advanced: Push/Pull/Legs 5 days a week, phase 3, 7 sessions logged',
     ];
 
     public function run(): void
@@ -78,6 +79,8 @@ final class DemoUserSeeder extends Seeder
         $this->user('novice@kalibra.test', 'Nora Novice', true, true, ['general', 3, 60, $common, 'novice']);
         $lifter = $this->user('lifter@kalibra.test', 'Leo Lifter', true, true, ['strength', 4, 75, $common, 'intermediate'], 16);
         $this->simulate($lifter, sessions: 6, firstDaysAgo: 14, spacing: [1, 2, 1, 3]);
+        $advanced = $this->user('advanced@kalibra.test', 'Ava Advanced', true, true, ['muscle', 5, 75, $common, 'advanced'], 12);
+        $this->simulate($advanced, sessions: 7, firstDaysAgo: 11, spacing: [1, 1, 2, 1, 1, 2]);
 
         $home = ['dumbbells', 'adjustable_bench', 'back_extension_bench', 'cable_station', 'treadmill'];
         try {

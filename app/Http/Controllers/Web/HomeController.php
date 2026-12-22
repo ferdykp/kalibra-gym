@@ -92,7 +92,7 @@ final class HomeController extends Controller
 
         if ($program !== null) {
             $data['openSession'] = WorkoutSession::where('user_id', $request->user()->id)->where('status', 'in_progress')->first();
-            $type = $sequencer->typeFor($program->next_sequence_no);
+            $type = $sequencer->typeFor($program->next_sequence_no, count($program->sessionTypes()));
             $data['offers'] = $this->offers($request->user());
             $data += [
                 'type' => $type,

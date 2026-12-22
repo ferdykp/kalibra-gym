@@ -30,7 +30,7 @@ final class ProgramController extends Controller
         $profile = $request->user()->profile;
 
         return view('program.summary', [
-            'program' => $program, 'a' => $overview->exercises($program, 'A'), 'b' => $overview->exercises($program, 'B'),
+            'program' => $program, 'byType' => collect($program->sessionTypes())->mapWithKeys(fn (string $t) => [$t => $overview->exercises($program, $t)])->all(),
             'capped' => $profile->requested_days_per_week > $profile->days_per_week ? $profile->requested_days_per_week : null,
             'firstDay' => $schedule->nextDay($request->user(), $program),
         ]);
@@ -43,7 +43,7 @@ final class ProgramController extends Controller
             return redirect()->route('dashboard');
         }
         $sessions = [];
-        foreach (['A', 'B'] as $type) {
+        foreach ($program->sessionTypes() as $type) {
             $sessions[$type] = $overview->exercises($program, $type)->map(fn (ProgramExercise $e) => [
                 'model' => $e,
                 'alternatives' => $swap->alternatives($e->setRelation('program', $program))->map(fn ($c) => [
@@ -54,9 +54,9 @@ final class ProgramController extends Controller
         }
 
         $upcoming = $schedule->upcoming($request->user(), $program);
-        $minutes = ['A' => (int) round($overview->estimateSeconds($program, 'A') / 60), 'B' => (int) round($overview->estimateSeconds($program, 'B') / 60)];
+        $minutes = collect($program->sessionTypes())->mapWithKeys(fn (string $t) => [$t => (int) round($overview->estimateSeconds($program, $t) / 60)])->all();
 
-        return view('program.index', ['warmup' => $warmup->for($request->user()), 'upcoming' => $upcoming, 'nextType' => $program->next_sequence_no % 2 === 1 ? 'A' : 'B', 'minutes' => $minutes, 'notes' => $request->user()->exerciseNotes()->pluck('note', 'exercise_id')->all(), 'program' => $program, 'sessions' => $sessions, 'cardio' => $overview->cardio($program), 'journey' => $overview->journey($program), 'histories' => $this->histories($program)]);
+        return view('program.index', ['warmup' => $warmup->for($request->user()), 'upcoming' => $upcoming, 'nextType' => $program->typeFor($program->next_sequence_no), 'minutes' => $minutes, 'notes' => $request->user()->exerciseNotes()->pluck('note', 'exercise_id')->all(), 'program' => $program, 'sessions' => $sessions, 'cardio' => $overview->cardio($program), 'journey' => $overview->journey($program), 'histories' => $this->histories($program)]);
     }
 
     public function swap(Request $request, ProgramExercise $programExercise, SwapExercise $action): RedirectResponse

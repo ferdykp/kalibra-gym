@@ -21,8 +21,9 @@
         </section>
 
         {{-- Pilih latihan (HP). Di layar lebar keduanya berdampingan --}}
-        <div class="grid grid-cols-2 gap-1 rounded-2xl bg-gray-900 p-1 lg:hidden" role="tablist">
-            @foreach (['A', 'B'] as $t)
+        @php $types = $program->sessionTypes(); @endphp
+        <div class="grid {{ count($types) === 3 ? 'grid-cols-3' : 'grid-cols-2' }} gap-1 rounded-2xl bg-gray-900 p-1 lg:hidden" role="tablist">
+            @foreach ($types as $t)
                 <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl text-sm font-semibold transition" :class="tab === '{{ $t }}' ? 'bg-gray-700 text-gray-50' : 'text-gray-400'">
                     {{ workout_name($t) }}
                     @if ($t === $nextType)<span class="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden="true"></span>@endif
@@ -30,8 +31,8 @@
             @endforeach
         </div>
 
-        <div class="mt-4 grid grid-cols-1 gap-8 lg:mt-0 lg:grid-cols-2 lg:gap-10">
-            @foreach (['A', 'B'] as $t)
+        <div class="mt-4 grid grid-cols-1 gap-8 lg:mt-0 {{ count($types) === 3 ? 'lg:grid-cols-3 lg:gap-6' : 'lg:grid-cols-2 lg:gap-10' }}">
+            @foreach ($types as $t)
                 <section :class="tab !== '{{ $t }}' && 'hidden lg:block'">
                     <div class="mb-1 flex items-end justify-between gap-3">
                         <div class="min-w-0">
@@ -84,10 +85,10 @@
         <div class="mt-6 space-y-2">
             <p class="text-xs text-gray-500">{{ __('program.plan.tap_hint') }}</p>
             <button type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-200 hover:text-gray-50" @click="how = !how" :aria-expanded="how">
-                {{ $program->split === 'upper_lower' ? __('program.plan.how_ul') : __('program.plan.how') }}
+                {{ ['upper_lower' => __('program.plan.how_ul'), 'ppl' => __('program.plan.how_ppl')][$program->split] ?? __('program.plan.how') }}
                 <svg class="h-4 w-4 transition" :class="how && 'rotate-90'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
             </button>
-            <p x-show="how" x-transition x-cloak class="max-w-2xl text-sm leading-relaxed text-gray-400">{{ $program->split === 'upper_lower' ? __('program.plan.how_body_ul') : __('program.plan.how_body') }}</p>
+            <p x-show="how" x-transition x-cloak class="max-w-2xl text-sm leading-relaxed text-gray-400">{{ ['upper_lower' => __('program.plan.how_body_ul'), 'ppl' => __('program.plan.how_body_ppl')][$program->split] ?? __('program.plan.how_body') }}</p>
         </div>
 
         {{-- Peta fase --}}

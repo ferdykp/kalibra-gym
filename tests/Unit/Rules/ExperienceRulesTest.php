@@ -7,6 +7,7 @@ use App\Domain\Training\Data\MeasureType;
 use App\Domain\Training\Rules\ExperiencePlan;
 use App\Domain\Training\Rules\PhaseCalculator;
 use App\Domain\Training\Rules\ProgramShape;
+use App\Domain\Training\Rules\SessionSequencer;
 
 it('EXP-02: fase awal per pengalaman, fase sebelumnya berbatas 0', function () {
     $plan = new ExperiencePlan(trainingConfig());
@@ -46,4 +47,18 @@ it('GEN-04 berlaku juga untuk slot Upper/Lower', function () {
 
     expect($shape->validate($sel, [], ['U', 'L'])->ok)->toBeFalse()
         ->and($shape->validate([...$sel, 'L2' => $c('L2'), 'L3' => $c('L3')], [], ['U', 'L'])->ok)->toBeTrue();
+});
+
+it('EXP-05: Push/Pull/Legs untuk level mahir dengan ≥3 hari; urutan A → B → C', function () {
+    $plan = new ExperiencePlan(trainingConfig());
+    $seq = new SessionSequencer;
+
+    expect($plan->split('advanced', 3))->toBe('ppl')
+        ->and($plan->split('advanced', 2))->toBe('full_body')
+        ->and($plan->startPhase('advanced'))->toBe(3)
+        ->and($plan->days('advanced', 7))->toBe(6)
+        ->and(ExperiencePlan::sessionTypes('ppl'))->toBe(['A', 'B', 'C'])
+        ->and(ExperiencePlan::slotPrefixes('ppl'))->toBe(['P', 'Q', 'G'])
+        ->and(array_map(fn ($n) => $seq->typeFor($n, 3), [1, 2, 3, 4, 5, 6, 7]))->toBe(['A', 'B', 'C', 'A', 'B', 'C', 'A'])
+        ->and(array_map(fn ($n) => $seq->typeFor($n), [1, 2, 3]))->toBe(['A', 'B', 'A']);
 });

@@ -58,7 +58,7 @@ final class StartSession
             }
 
             $tz = $user->profile->timezone ?? 'Asia/Jakarta';
-            $type = $this->sequencer->typeFor($program->next_sequence_no);
+            $type = $this->sequencer->typeFor($program->next_sequence_no, count($program->sessionTypes()));
             $goal = Goal::from($program->goal);
             $last = $program->last_session_finished_at ? CarbonImmutable::instance($program->last_session_finished_at)->setTimezone($tz) : null;
             $today = $now->setTimezone($tz);

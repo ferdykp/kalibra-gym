@@ -29,7 +29,7 @@ test('library menampilkan 30 per halaman dengan panduan lebih dulu', function ()
 
 test('pencarian dan filter panduan saja', function () {
     $this->get('/library?q=leg+press')->assertOk()->assertSee('Leg press');
-    expect($this->get('/library?guide=1')->viewData('exercises')->total())->toBe(43);
+    expect($this->get('/library?guide=1')->viewData('exercises')->total())->toBe(59);
     $this->get('/library?q=zzzzzz')->assertSee('Nothing matches');
 });
 

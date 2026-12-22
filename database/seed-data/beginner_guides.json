@@ -1085,5 +1085,398 @@
       "Chest pain, dizziness or severe breathlessness."
     ],
     "breathing": "Breathe steadily."
+  },
+  {
+    "source_id": "Incline_Dumbbell_Press",
+    "purpose": "Trains your upper chest, front shoulders and triceps on an incline bench.",
+    "setup": [
+      "Set the bench to an incline of about 30 degrees.",
+      "Sit with the dumbbells on your thighs, then lie back and bring them beside your upper chest.",
+      "Feet flat on the floor, shoulder blades pulled back and down."
+    ],
+    "steps": [
+      "Press the dumbbells up over your upper chest until your arms are almost straight.",
+      "Lower slowly for about 2 seconds until the dumbbells are beside your upper chest.",
+      "Keep your elbows about 45 degrees from your body.",
+      "Press back up without clashing the dumbbells."
+    ],
+    "feel": "Your upper chest and triceps should be working.",
+    "mistakes": [
+      "Bench set too steep, turning it into a shoulder press.",
+      "Elbows flared out to 90 degrees.",
+      "Bouncing the dumbbells at the bottom."
+    ],
+    "stop": [
+      "Sharp pain in your shoulder or elbow."
+    ],
+    "breathing": "Breathe in as you lower, breathe out as you press."
+  },
+  {
+    "source_id": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+    "purpose": "A barbell press on an incline bench to build upper-chest and shoulder strength.",
+    "setup": [
+      "Set the bench to about 30 degrees under a rack, or use an incline bench station.",
+      "Grip the bar slightly wider than your shoulders.",
+      "Set the safety bars or train with a spotter."
+    ],
+    "steps": [
+      "Unrack the bar and hold it over your upper chest with straight arms.",
+      "Lower slowly for about 2 seconds to just below your collarbones.",
+      "Press back up until your arms are almost straight.",
+      "Return the bar to the rack before letting go."
+    ],
+    "feel": "Your upper chest, front shoulders and triceps work.",
+    "mistakes": [
+      "Bouncing the bar off your chest.",
+      "Hips lifting off the bench.",
+      "Lifting heavy without safety bars or a spotter."
+    ],
+    "stop": [
+      "Sharp pain in your shoulder or chest.",
+      "The bar will not go up: lower it onto the safety bars or ask your spotter."
+    ],
+    "breathing": "Breathe in as you lower, breathe out as you press."
+  },
+  {
+    "source_id": "Cable_Crossover",
+    "purpose": "A chest isolation exercise with cables that keeps tension on your chest through the whole movement.",
+    "setup": [
+      "Set both pulleys at shoulder height or higher and attach single handles.",
+      "Take a handle in each hand and step forward into a split stance.",
+      "Lean forward slightly with a soft bend in your elbows."
+    ],
+    "steps": [
+      "Bring your hands together in a wide arc in front of your chest.",
+      "Squeeze your chest for 1 second when your hands meet.",
+      "Let your arms open back out slowly for about 2 seconds until you feel a stretch.",
+      "Keep the same slight elbow bend throughout."
+    ],
+    "feel": "Your chest should be working, not your arms.",
+    "mistakes": [
+      "Bending and straightening your elbows like a press.",
+      "Letting the weight pull your arms too far back.",
+      "Using momentum to swing the handles."
+    ],
+    "stop": [
+      "Sharp pain at the front of your shoulder."
+    ],
+    "breathing": "Breathe out as you bring your hands together, breathe in as you open."
+  },
+  {
+    "source_id": "Dumbbell_Flyes",
+    "purpose": "Trains your chest through a wide stretch using dumbbells.",
+    "setup": [
+      "Lie on a flat bench with a dumbbell in each hand above your chest, palms facing each other.",
+      "Bend your elbows slightly and keep them there.",
+      "Feet flat on the floor."
+    ],
+    "steps": [
+      "Open your arms out to the sides in a wide arc, taking about 2 seconds.",
+      "Stop when you feel a stretch across your chest, with the dumbbells around chest height.",
+      "Bring the dumbbells back up over your chest in the same arc.",
+      "Use a light weight: this is a stretch exercise, not a press."
+    ],
+    "feel": "A stretch and squeeze across your chest.",
+    "mistakes": [
+      "Lowering the dumbbells too far below the bench.",
+      "Straightening your arms completely.",
+      "Turning it into a press by bending your elbows more."
+    ],
+    "stop": [
+      "Sharp pain at the front of your shoulder."
+    ],
+    "breathing": "Breathe in as you open, breathe out as you bring the dumbbells together."
+  },
+  {
+    "source_id": "Standing_Military_Press",
+    "purpose": "The standing barbell overhead press, building shoulder and triceps strength and full-body stability.",
+    "setup": [
+      "Set the bar in a rack at upper-chest height.",
+      "Grip it just outside your shoulders and step back with feet hip-width apart.",
+      "Brace your abs and squeeze your glutes."
+    ],
+    "steps": [
+      "Press the bar straight up, moving your head back slightly so the bar passes your face.",
+      "Finish with the bar over your mid-foot and arms straight, head through.",
+      "Lower slowly for about 2 seconds back to your upper chest.",
+      "Keep your ribs down and do not lean back."
+    ],
+    "feel": "Your shoulders and triceps work, with your core holding you upright.",
+    "mistakes": [
+      "Leaning far back to push the bar up.",
+      "Pressing the bar forward instead of straight up.",
+      "Loose abs and glutes."
+    ],
+    "stop": [
+      "Sharp pain in your shoulder or lower back."
+    ],
+    "breathing": "Breathe in and brace before each rep, breathe out at the top."
+  },
+  {
+    "source_id": "Lying_Triceps_Press",
+    "purpose": "Lying triceps extension (skull crusher) with a bar to build your triceps.",
+    "setup": [
+      "Lie on a flat bench holding a barbell or EZ bar above your chest with a narrow grip.",
+      "Arms straight, angled slightly back towards your head."
+    ],
+    "steps": [
+      "Bend only at your elbows and lower the bar slowly towards your forehead, taking about 2 seconds.",
+      "Stop just above your head with your elbows pointing up.",
+      "Straighten your elbows to lift the bar back up.",
+      "Keep your upper arms still throughout."
+    ],
+    "feel": "The back of your upper arms should be working.",
+    "mistakes": [
+      "Elbows flaring out to the sides.",
+      "Moving your upper arms like a press.",
+      "Using a weight you cannot control near your head."
+    ],
+    "stop": [
+      "Sharp pain in your elbow."
+    ],
+    "breathing": "Breathe in as you lower, breathe out as you straighten."
+  },
+  {
+    "source_id": "Pullups",
+    "purpose": "The classic bodyweight pull for your lats, upper back and biceps.",
+    "setup": [
+      "Grip the bar slightly wider than your shoulders, palms facing forward.",
+      "Hang with straight arms and brace your abs."
+    ],
+    "steps": [
+      "Pull your shoulders down first, then pull your body up by driving your elbows down.",
+      "Go up until your chin is over the bar.",
+      "Lower slowly for about 2 seconds until your arms are straight.",
+      "Avoid swinging; pause briefly at the bottom."
+    ],
+    "feel": "Your lats and biceps should be working.",
+    "mistakes": [
+      "Kicking or swinging to get up.",
+      "Half reps without straightening your arms.",
+      "Shoulders shrugging up at the bottom."
+    ],
+    "stop": [
+      "Sharp pain in your shoulder or elbow."
+    ],
+    "breathing": "Breathe out as you pull up, breathe in as you lower."
+  },
+  {
+    "source_id": "Bent_Over_Barbell_Row",
+    "purpose": "A barbell row for your middle back, lats and rear shoulders.",
+    "setup": [
+      "Stand with feet hip-width apart, holding the bar with an overhand grip just outside your thighs.",
+      "Hinge at your hips until your upper body is about 45 degrees, knees slightly bent.",
+      "Keep your back straight and abs braced."
+    ],
+    "steps": [
+      "Pull the bar towards your lower ribs by driving your elbows back.",
+      "Squeeze your shoulder blades together for 1 second.",
+      "Lower slowly for about 2 seconds until your arms are straight.",
+      "Keep your torso still; do not stand up to lift the bar."
+    ],
+    "feel": "Your middle back and lats work. Your lower back holds the position without strain.",
+    "mistakes": [
+      "Rounding your back.",
+      "Jerking your torso up to move the bar.",
+      "Pulling towards your chest instead of your ribs."
+    ],
+    "stop": [
+      "Sharp pain in your lower back."
+    ],
+    "breathing": "Breathe out as you pull, breathe in as you lower."
+  },
+  {
+    "source_id": "Face_Pull",
+    "purpose": "Trains your rear shoulders and upper back, balancing out all the pressing work.",
+    "setup": [
+      "Set a rope on the cable at about head height.",
+      "Grip the rope with thumbs pointing back and step back until the cable is taut.",
+      "Stand tall with a slight lean back."
+    ],
+    "steps": [
+      "Pull the rope towards your face, spreading the ends apart.",
+      "Finish with your hands beside your ears and elbows high.",
+      "Pause for 1 second, then return slowly for about 2 seconds."
+    ],
+    "feel": "The backs of your shoulders and upper back should be working.",
+    "mistakes": [
+      "Pulling with your elbows low like a row.",
+      "Leaning far back to move the weight.",
+      "Using too much weight."
+    ],
+    "stop": [
+      "Sharp pain in your shoulder."
+    ],
+    "breathing": "Breathe out as you pull, breathe in as you return."
+  },
+  {
+    "source_id": "Reverse_Flyes",
+    "purpose": "Trains your rear shoulders and upper back with light dumbbells.",
+    "setup": [
+      "Hold light dumbbells and hinge forward at your hips until your chest is almost parallel to the floor.",
+      "Let the dumbbells hang below your shoulders, elbows slightly bent.",
+      "Keep your back straight."
+    ],
+    "steps": [
+      "Raise your arms out to the sides until they are level with your body.",
+      "Squeeze your shoulder blades for 1 second.",
+      "Lower slowly for about 2 seconds."
+    ],
+    "feel": "The backs of your shoulders should be working.",
+    "mistakes": [
+      "Swinging your body to lift.",
+      "Shrugging your shoulders up.",
+      "Weights too heavy."
+    ],
+    "stop": [
+      "Pain in your lower back or a sharp pain in your shoulder."
+    ],
+    "breathing": "Breathe out as you raise, breathe in as you lower."
+  },
+  {
+    "source_id": "EZ-Bar_Curl",
+    "purpose": "A bar curl for your biceps, letting you use more weight than dumbbells.",
+    "setup": [
+      "Stand tall holding the bar with an underhand grip, hands about shoulder-width apart.",
+      "Elbows tucked against your sides."
+    ],
+    "steps": [
+      "Curl the bar towards your shoulders, taking about 1 second.",
+      "Pause briefly at the top without moving your elbows forward.",
+      "Lower slowly for about 2 seconds until your arms are almost straight."
+    ],
+    "feel": "Your biceps should be working.",
+    "mistakes": [
+      "Swinging your body.",
+      "Elbows drifting forward.",
+      "Dropping the bar quickly."
+    ],
+    "stop": [
+      "Sharp pain in your elbow or wrist."
+    ],
+    "breathing": "Breathe out as you curl, breathe in as you lower."
+  },
+  {
+    "source_id": "Cable_Hammer_Curls_-_Rope_Attachment",
+    "purpose": "A neutral-grip curl on the cable for your biceps and forearms with constant tension.",
+    "setup": [
+      "Attach a rope to the low cable.",
+      "Hold the rope ends with palms facing each other, elbows tucked at your sides.",
+      "Stand tall a small step from the machine."
+    ],
+    "steps": [
+      "Curl the rope towards your shoulders.",
+      "Pause briefly at the top.",
+      "Lower slowly for about 2 seconds."
+    ],
+    "feel": "Your biceps and forearms should be working.",
+    "mistakes": [
+      "Elbows drifting forward.",
+      "Leaning back to lift.",
+      "Letting the weight drop."
+    ],
+    "stop": [
+      "Sharp pain in your elbow or wrist."
+    ],
+    "breathing": "Breathe out as you curl, breathe in as you lower."
+  },
+  {
+    "source_id": "Barbell_Deadlift",
+    "purpose": "The conventional deadlift: a full-body pull from the floor for your glutes, hamstrings, back and grip.",
+    "setup": [
+      "Stand with the bar over your mid-foot, feet hip-width apart.",
+      "Hinge down and grip the bar just outside your legs.",
+      "Bring your shins to the bar, chest up and back straight, shoulders slightly in front of the bar."
+    ],
+    "steps": [
+      "Brace your abs, then push the floor away to lift the bar, keeping it close to your legs.",
+      "Stand tall by driving your hips forward; do not lean back at the top.",
+      "Lower the bar by pushing your hips back first, then bending your knees once the bar passes them.",
+      "Reset your position before every rep."
+    ],
+    "feel": "Your glutes, hamstrings and back work together. Your lower back should feel tight, never rounded or painful.",
+    "mistakes": [
+      "Rounding your back.",
+      "Bar drifting away from your legs.",
+      "Jerking the bar off the floor.",
+      "Leaning back at the top."
+    ],
+    "stop": [
+      "Sharp pain in your lower back.",
+      "You cannot keep your back straight: lower the weight."
+    ],
+    "breathing": "Breathe in and brace before each rep, breathe out at the top."
+  },
+  {
+    "source_id": "Calf_Press_On_The_Leg_Press_Machine",
+    "purpose": "Trains your calves using the leg press machine.",
+    "setup": [
+      "Sit in the leg press with the balls of your feet on the bottom edge of the platform.",
+      "Straighten your legs, keeping a soft bend in your knees.",
+      "Keep the safety catches engaged if the machine allows."
+    ],
+    "steps": [
+      "Push the platform away by pointing your toes as far as you can.",
+      "Pause for 1 second at the top.",
+      "Let your heels come back slowly for about 2 seconds until you feel a stretch."
+    ],
+    "feel": "Your calves should be working.",
+    "mistakes": [
+      "Bending your knees to move the weight.",
+      "Bouncing at the bottom.",
+      "Feet slipping off the platform."
+    ],
+    "stop": [
+      "Sharp pain in your Achilles tendon or calf."
+    ],
+    "breathing": "Breathe out as you push, breathe in as you return."
+  },
+  {
+    "source_id": "Standing_Dumbbell_Calf_Raise",
+    "purpose": "Trains your calves with dumbbells while standing.",
+    "setup": [
+      "Hold a dumbbell in each hand at your sides.",
+      "Stand with the balls of your feet on a step or plate, heels hanging off, if available.",
+      "Hold on to something for balance if you need to."
+    ],
+    "steps": [
+      "Rise up onto your toes as high as you can.",
+      "Pause for 1 second at the top.",
+      "Lower slowly for about 2 seconds until your heels drop below the step."
+    ],
+    "feel": "Your calves should be working.",
+    "mistakes": [
+      "Bouncing at the bottom.",
+      "Bending your knees.",
+      "Rushing the reps."
+    ],
+    "stop": [
+      "Sharp pain in your Achilles tendon or calf."
+    ],
+    "breathing": "Breathe out as you rise, breathe in as you lower."
+  },
+  {
+    "source_id": "Cable_Crunch",
+    "purpose": "A weighted crunch on the cable for your abs.",
+    "setup": [
+      "Attach a rope to the high cable.",
+      "Kneel facing the machine and hold the rope beside your head.",
+      "Keep your hips still above your knees."
+    ],
+    "steps": [
+      "Curl your chest towards your knees by rounding your upper back.",
+      "Squeeze your abs for 1 second at the bottom.",
+      "Return slowly for about 2 seconds."
+    ],
+    "feel": "Your abs should be working, not your arms or hips.",
+    "mistakes": [
+      "Sitting back on your heels to move the weight.",
+      "Pulling with your arms.",
+      "Moving fast with momentum."
+    ],
+    "stop": [
+      "Pain in your lower back or neck."
+    ],
+    "breathing": "Breathe out as you crunch, breathe in as you return."
   }
 ]

@@ -123,7 +123,7 @@ final class SessionSnapshot
     /** @return array{name: string, focus: string, day: string} */
     private function next(Program $program): array
     {
-        $type = $program->next_sequence_no % 2 === 1 ? 'A' : 'B';
+        $type = $program->typeFor($program->next_sequence_no);
         $day = $this->schedule->nextDay($program->user, $program, CarbonImmutable::now()->addDay());
 
         return ['name' => workout_name($type, $program->split), 'focus' => workout_focus($type, $program->split), 'day' => __('program.weekdays')[$day->isoWeekday()].', '.$day->translatedFormat('j M')];

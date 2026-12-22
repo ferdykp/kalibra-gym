@@ -19,10 +19,14 @@ if (! function_exists('workout_name')) {
 }
 
 if (! function_exists('workout_number')) {
-    /** Label ringkas untuk lencana bulat: 1/2 atau U/L. */
+    /** Label ringkas untuk lencana bulat: 1/2, U/L, atau PS/PL/LG. */
     function workout_number(string $type, ?string $split = null): string
     {
-        return (($split ?? workout_split()) === 'upper_lower' ? ['A' => 'U', 'B' => 'L'] : ['A' => '1', 'B' => '2'])[$type] ?? $type;
+        return (match ($split ?? workout_split()) {
+            'upper_lower' => ['A' => 'U', 'B' => 'L'],
+            'ppl' => ['A' => 'PS', 'B' => 'PL', 'C' => 'LG'],
+            default => ['A' => '1', 'B' => '2'],
+        })[$type] ?? $type;
     }
 }
 

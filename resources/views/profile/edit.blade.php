@@ -33,7 +33,7 @@
                     @csrf @method('PATCH')
                     <h3 class="font-semibold">{{ __('profile.schedule') }}</h3>
                     @php $picked = array_map('intval', $profile?->training_days ?? \App\Domain\Program\Queries\WeekSchedule::defaultDays($program?->days_per_week ?? 3)); @endphp
-                    <div x-data="{ days: @js($picked), toggle(d) { const i = this.days.indexOf(d); if (i !== -1) { if (this.days.length > 2) this.days.splice(i, 1) } else if (this.days.length < {{ ($profile?->experience ?? 'none') === 'intermediate' ? 4 : 3 }}) { this.days.push(d); this.days.sort() } } }">
+                    <div x-data="{ days: @js($picked), toggle(d) { const i = this.days.indexOf(d); if (i !== -1) { if (this.days.length > 2) this.days.splice(i, 1) } else if (this.days.length < {{ max(app(\App\Domain\Training\Rules\ExperiencePlan::class)->allowedDays($profile?->experience ?? 'none')) }}) { this.days.push(d); this.days.sort() } } }">
                         <p class="mb-1.5 text-sm text-gray-400">{{ __('profile.days') }}</p>
                         <div class="grid grid-cols-7 gap-1.5">
                             @foreach (__('program.weekdays_short') as $iso => $short)

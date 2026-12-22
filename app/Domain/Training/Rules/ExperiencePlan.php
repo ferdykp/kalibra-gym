@@ -11,10 +11,11 @@ use App\Domain\Training\Data\TrainingConfig;
  * - none: full body mulai fase 1 (alur pemula).
  * - novice (1–6 bulan): full body mulai fase 2.
  * - intermediate (≥6 bulan rutin): mulai fase 3; Upper/Lower bila ≥4 hari, selain itu full body.
+ * - advanced (≥2 tahun): mulai fase 3; Push/Pull/Legs bila ≥3 hari (EXP-05), selain itu full body.
  */
 final class ExperiencePlan
 {
-    public const LEVELS = ['none', 'novice', 'intermediate'];
+    public const LEVELS = ['none', 'novice', 'intermediate', 'advanced'];
 
     public function __construct(private TrainingConfig $config) {}
 
@@ -26,7 +27,11 @@ final class ExperiencePlan
     /** @return list<int> */
     public function allowedDays(string $experience): array
     {
-        return array_map('intval', $this->config->get($experience === 'intermediate' ? 'frequency.allowed_intermediate' : 'frequency.allowed'));
+        return array_map('intval', $this->config->get(match ($experience) {
+            'intermediate' => 'frequency.allowed_intermediate',
+            'advanced' => 'frequency.allowed_advanced',
+            default => 'frequency.allowed',
+        }));
     }
 
     public function days(string $experience, int $requested): int
@@ -38,7 +43,11 @@ final class ExperiencePlan
 
     public function split(string $experience, int $days): string
     {
-        return $experience === 'intermediate' && $days >= $this->config->int('experience.upper_lower_min_days') ? 'upper_lower' : 'full_body';
+        return match (true) {
+            $experience === 'advanced' && $days >= $this->config->int('experience.ppl_min_days') => 'ppl',
+            $experience === 'intermediate' && $days >= $this->config->int('experience.upper_lower_min_days') => 'upper_lower',
+            default => 'full_body',
+        };
     }
 
     /**
@@ -48,6 +57,20 @@ final class ExperiencePlan
      */
     public static function slotPrefixes(string $split): array
     {
-        return $split === 'upper_lower' ? ['U', 'L'] : ['A', 'B'];
+        return match ($split) {
+            'upper_lower' => ['U', 'L'],
+            'ppl' => ['P', 'Q', 'G'],
+            default => ['A', 'B'],
+        };
+    }
+
+    /**
+     * Jenis sesi (session_type) yang bergantian di split ini.
+     *
+     * @return list<string>
+     */
+    public static function sessionTypes(string $split): array
+    {
+        return $split === 'ppl' ? ['A', 'B', 'C'] : ['A', 'B'];
     }
 }

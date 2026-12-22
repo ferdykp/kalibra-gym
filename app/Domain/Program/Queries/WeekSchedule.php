@@ -19,7 +19,9 @@ final class WeekSchedule
     public static function defaultDays(int $perWeek): array
     {
         return match (true) {
-            $perWeek >= 4 => [1, 2, 4, 5],
+            $perWeek >= 6 => [1, 2, 3, 4, 5, 6],
+            $perWeek === 5 => [1, 2, 3, 5, 6],
+            $perWeek === 4 => [1, 2, 4, 5],
             $perWeek === 3 => [1, 3, 5],
             default => [2, 5],
         };
@@ -106,7 +108,7 @@ final class WeekSchedule
             }
             $diff = (int) $now->startOfDay()->diffInDays($d);
             $out[] = [
-                'date' => $d, 'today' => $diff === 0, 'type' => $seq % 2 === 1 ? 'A' : 'B',
+                'date' => $d, 'today' => $diff === 0, 'type' => $program->typeFor($seq),
                 'label' => match ($diff) {
                     0 => __('program.schedule.today'), 1 => __('program.schedule.tomorrow'), default => __('program.weekdays')[$d->isoWeekday()]
                 },
