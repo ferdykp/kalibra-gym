@@ -58,6 +58,13 @@
     .rule-gold { @apply h-px w-full bg-gradient-to-r from-transparent via-brand-300/40 to-transparent; }
 }
 
+/* layar pendek (HP kecil/landscape): rapatkan kontrol supaya formulir muat tanpa scroll */
+@media (max-height: 760px) {
+    .field { min-height: 44px; }
+    .btn { min-height: 44px; }
+    label.mb-1\.5, .mb-1\.5 { margin-bottom: .25rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
 }

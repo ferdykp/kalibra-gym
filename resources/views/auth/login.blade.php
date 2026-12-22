@@ -1,10 +1,10 @@
 <x-guest-layout :title="__('Log in')">
-    <h1 class="display text-5xl lg:text-6xl">{{ __('authui.login_title') }}</h1>
-    <p class="mt-3 text-gray-400">{{ __('authui.login_sub') }}</p>
+    <h1 class="display text-4xl sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-4xl">{{ __('authui.login_title') }}</h1>
+    <p class="mt-2 text-gray-400 [@media(max-height:760px)]:hidden">{{ __('authui.login_sub') }}</p>
 
     <x-auth-session-status class="mt-6" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}" class="mt-8 space-y-5">
+    <form method="POST" action="{{ route('login') }}" class="mt-5 space-y-4 [@media(max-height:760px)]:space-y-3">
         @csrf
         <div>
             <x-input-label for="email" :value="__('Email')" />
@@ -29,6 +29,6 @@
     </form>
 
     @if (config('app.registration_open') && Route::has('register'))
-        <p class="mt-8 text-center text-sm text-gray-400">{{ __('authui.no_account') }} <a href="{{ route('register') }}" class="font-semibold text-brand-200 hover:text-brand-100">{{ __('Register') }}</a></p>
+        <p class="mt-5 text-center text-sm text-gray-400 [@media(max-height:760px)]:mt-3">{{ __('authui.no_account') }} <a href="{{ route('register') }}" class="font-semibold text-brand-200 hover:text-brand-100">{{ __('Register') }}</a></p>
     @endif
 </x-guest-layout>
