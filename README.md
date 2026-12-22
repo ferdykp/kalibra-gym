@@ -38,6 +38,22 @@ Setelah selesai, jalankan semua test dan laporkan sesuai format di CLAUDE.md.
 
 4. Review diff, commit, lanjut ke task berikutnya. M1 dan M2 bisa dikerjakan bergantian.
 
+## Akun demo (local/staging)
+
+`php artisan migrate:fresh --seed` membuat akun berikut (password semuanya `password`). Riwayat latihan dibuat lewat Action sungguhan, jadi beban, PR, penyesuaian, dan penawaran mengikuti aturan di `docs/02`.
+
+| Email | Kondisi |
+| --- | --- |
+| `demo@kalibra.test` | 14 sesi dalam 5 minggu, fase 2, ada PR, riwayat penyesuaian, dan 2 penawaran upgrade |
+| `pemula@kalibra.test` | Onboarding selesai, belum pernah latihan |
+| `onboarding@kalibra.test` | Baru setuju disclaimer |
+| `baru@kalibra.test` | Baru mendaftar |
+| `kembali@kalibra.test` | Terakhir latihan 25 hari lalu (kebijakan jeda besar) |
+| `sibuk@kalibra.test` | 1 sesi per minggu, ada penawaran turun frekuensi |
+| `rumahan@kalibra.test` | Latihan di rumah (dumbbell + bangku), 2x/minggu |
+
+Seeder ini dilewati di `production` dan `testing`.
+
 ## Atribusi
 
 Data dan gambar exercise: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense / public domain). Panduan Pemula ditulis untuk Kalibra.
