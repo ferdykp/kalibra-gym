@@ -63,6 +63,13 @@
     /* Garis pemisah halus */
     .rule-gold { @apply h-px w-full bg-white/[.08]; }
 
+    /* Peta otot */
+    .muscle-map .mm-base { fill: rgb(var(--gray-800)); }
+    .muscle-map .mm { fill: rgb(var(--gray-700)); transition: fill .2s; }
+    .muscle-map .mm.ms { fill: rgb(var(--brand-400) / .38); }
+    .muscle-map .mm.mp { fill: rgb(var(--brand-400)); }
+    .muscle-map .mm-label { fill: rgb(var(--gray-500)); font-size: 7px; font-weight: 600; }
+
     /* Foto exercise: hitam-putih supaya latar foto sumber tidak bentrok dengan desain */
     .photo { filter: grayscale(1) contrast(1.08) brightness(.95); }
 }

@@ -70,8 +70,21 @@
 
             {{-- a. Pemanasan --}}
             <section x-show="screen === 'warmup'" x-cloak class="space-y-5">
-                <p class="eyebrow">{{ __('session.warmup_title') }}</p>
-                <h1 class="display-case text-3xl leading-tight lg:text-4xl" x-text="t.warmup_body"></h1>
+                {{-- STR-08: pemanasan cardio ringan, alat sesuai yang dimiliki pengguna --}}
+                <div class="relative overflow-hidden rounded-[22px] bg-gray-800 ring-1 ring-white/[.06]" :class="(snap?.session.warmup?.images || []).length ? 'h-56 sm:h-72 [@media(max-height:700px)]:!h-40' : ''">
+                    <template x-if="(snap?.session.warmup?.images || []).length">
+                        <div class="absolute inset-0">
+                            <img :src="snap.session.warmup.images[0]" :alt="snap.session.warmup.name" class="photo h-full w-full object-cover">
+                            <img x-show="snap.session.warmup.images[1]" :src="snap.session.warmup.images[1]" alt="" aria-hidden="true" class="kb-frame2 photo absolute inset-0 h-full w-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-black/85"></div>
+                        </div>
+                    </template>
+                    <div :class="(snap?.session.warmup?.images || []).length ? 'absolute inset-x-4 bottom-3.5' : 'p-5'">
+                        <p class="text-xs font-semibold text-brand-300">{{ __('session.warmup_title') }} · <span x-text="t.warmup_minutes.replace(':n', snap?.session.warmup?.minutes ?? 5)"></span></p>
+                        <h1 class="display mt-0.5 text-3xl sm:text-4xl" :class="(snap?.session.warmup?.images || []).length && 'text-[#fff]'" x-text="snap?.session.warmup?.name"></h1>
+                    </div>
+                </div>
+                <p class="text-lg leading-relaxed text-gray-200" x-text="snap?.session.warmup?.body"></p>
                 <template x-if="snap?.session.gap_policy === 'small'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_small.replace(':days', snap.session.gap_days)"></p></template>
                 <template x-if="snap?.session.gap_policy === 'large'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_large"></p></template>
                 <button class="btn-primary min-h-[56px] w-full" @click="finishWarmup()" x-text="t.warmup_next"></button>
@@ -358,6 +371,14 @@
                             <img :src="ex.exercise.images[1]" alt="" aria-hidden="true" class="kb-frame2 photo absolute inset-0 h-full w-full object-cover">
                         </div>
                     </template>
+                    <div class="flex items-center gap-4 rounded-2xl bg-gray-800/60 p-3">
+                        <x-muscle-map bind="ex?.exercise.muscles" class="w-44 shrink-0" />
+                        <div class="space-y-2 text-sm">
+                            <p class="font-semibold" x-text="t.muscles_title"></p>
+                            <p class="flex items-center gap-2 text-gray-300"><span class="h-2.5 w-2.5 rounded-full bg-brand-400"></span><span x-text="t.muscles_primary"></span></p>
+                            <p class="flex items-center gap-2 text-gray-300"><span class="h-2.5 w-2.5 rounded-full bg-brand-400/40"></span><span x-text="t.muscles_secondary"></span></p>
+                        </div>
+                    </div>
                     <template x-if="ex?.exercise.guide">
                         <div class="space-y-4 text-sm leading-relaxed">
                             <p x-text="ex.exercise.guide.purpose"></p>

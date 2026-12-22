@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Domain\Program\Actions\SwapExercise;
 use App\Domain\Program\Queries\ProgramOverview;
+use App\Domain\Program\Queries\WarmupPlan;
 use App\Domain\Program\Queries\WeekSchedule;
 use App\Http\Controllers\Controller;
 use App\Models\Adjustment;
@@ -35,7 +36,7 @@ final class ProgramController extends Controller
         ]);
     }
 
-    public function index(Request $request, ProgramOverview $overview, SwapExercise $swap, WeekSchedule $schedule): View|RedirectResponse
+    public function index(Request $request, ProgramOverview $overview, SwapExercise $swap, WeekSchedule $schedule, WarmupPlan $warmup): View|RedirectResponse
     {
         $program = $request->user()->activeProgram;
         if ($program === null) {
@@ -55,7 +56,7 @@ final class ProgramController extends Controller
         $upcoming = $schedule->upcoming($request->user(), $program);
         $minutes = ['A' => (int) round($overview->estimateSeconds($program, 'A') / 60), 'B' => (int) round($overview->estimateSeconds($program, 'B') / 60)];
 
-        return view('program.index', ['upcoming' => $upcoming, 'nextType' => $program->next_sequence_no % 2 === 1 ? 'A' : 'B', 'minutes' => $minutes, 'notes' => $request->user()->exerciseNotes()->pluck('note', 'exercise_id')->all(), 'program' => $program, 'sessions' => $sessions, 'cardio' => $overview->cardio($program), 'journey' => $overview->journey($program), 'histories' => $this->histories($program)]);
+        return view('program.index', ['warmup' => $warmup->for($request->user()), 'upcoming' => $upcoming, 'nextType' => $program->next_sequence_no % 2 === 1 ? 'A' : 'B', 'minutes' => $minutes, 'notes' => $request->user()->exerciseNotes()->pluck('note', 'exercise_id')->all(), 'program' => $program, 'sessions' => $sessions, 'cardio' => $overview->cardio($program), 'journey' => $overview->journey($program), 'histories' => $this->histories($program)]);
     }
 
     public function swap(Request $request, ProgramExercise $programExercise, SwapExercise $action): RedirectResponse

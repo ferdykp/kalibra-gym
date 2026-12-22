@@ -80,6 +80,10 @@
                         {{-- Semua gerakan sesi ini: thumbnail bergerak, ketuk untuk detail program --}}
                         <a href="{{ route('program') }}" class="group block pt-1" aria-label="{{ __('program.home.see_plan') }}">
                             <ol class="flex gap-2 overflow-x-auto pb-1">
+                                <li class="w-[4.5rem] shrink-0 lg:w-24">
+                                    <span class="relative block h-[4.5rem] overflow-hidden rounded-2xl bg-gray-800 lg:h-24"><x-exercise-thumb :src="$warmup['images'][0] ?? null" :src2="$warmup['images'][1] ?? null" /><span class="absolute inset-x-1 bottom-1 rounded-md bg-black/70 py-0.5 text-center text-[10px] font-semibold text-[#fff]">{{ __('program.cardio_minutes', ['n' => $warmup['minutes']]) }}</span></span>
+                                    <span class="mt-1.5 block truncate text-[11px] text-brand-300 lg:text-xs">{{ __('session.warmup_label') }}</span>
+                                </li>
                                 @foreach ($preview as $i => $e)
                                     <li class="w-[4.5rem] shrink-0 lg:w-24">
                                         <span class="block h-[4.5rem] overflow-hidden rounded-2xl bg-gray-800 lg:h-24"><x-exercise-thumb :src="$e->exercise->images->get(0)?->url()" :src2="$e->exercise->images->get(1)?->url()" :delay="$i * 0.3" /></span>

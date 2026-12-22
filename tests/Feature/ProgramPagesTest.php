@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Domain\Profile\Actions\CompleteOnboarding;
 use App\Domain\Profile\Data\OnboardingData;
 use App\Domain\Program\Actions\SwapExercise;
+use App\Domain\Program\Queries\WarmupPlan;
 use App\Domain\Program\Queries\WeekSchedule;
 use App\Domain\Training\Actions\AdvancePhase;
 use App\Models\Equipment;
@@ -132,4 +133,22 @@ test('jadwal ke depan bergantian 1-2 di hari latihan dan bergeser sesuai urutan'
     expect($schedule->upcoming($this->user->fresh(), $program->fresh(), 1, $tuesday)[0]['type'])->toBe('B');
 
     $this->actingAs($this->user)->get('/program')->assertOk()->assertSee('Coming up')->assertSee('Why only 2 workouts?');
+});
+
+test('pemanasan (STR-08) memakai alat cardio yang dimiliki, atau tanpa alat', function () {
+    $plan = app(WarmupPlan::class);
+    $user = $this->user->fresh();
+    $w = $plan->for($user);
+    expect($w['minutes'])->toBe(5)->and($w['name'])->toBe('Treadmill walk');
+
+    $user->equipment()->sync(Equipment::where('code', 'stationary_bike')->pluck('id'));
+    expect($plan->for($user->fresh())['name'])->toBe('Stationary bike');
+
+    $user->equipment()->sync(Equipment::where('code', 'dumbbells')->pluck('id'));
+    expect($plan->for($user->fresh()))->toMatchArray(['name' => 'Bodyweight warm-up', 'images' => [], 'slug' => null]);
+});
+
+test('program dan detail exercise menampilkan pemanasan dan peta otot', function () {
+    $this->actingAs($this->user)->get('/program')->assertOk()->assertSee('Warm-up')->assertSee('Treadmill walk');
+    $this->get('/library/leg-press')->assertOk()->assertSee('muscle-map', false)->assertSee('class="mm mp"', false);
 });

@@ -29,10 +29,13 @@
                 <span class="badge-muted">{{ $exercise->equipment_category }}</span>
                 @if ($guide)<span class="badge">{{ __('library.guide_badge') }}</span>@endif
             </div>
-            <dl class="card card-pad space-y-3 text-sm">
-                <div><dt class="eyebrow">{{ __('library.primary') }}</dt><dd class="mt-1 font-medium">{{ $primary->pluck('name_id')->implode(', ') ?: '—' }}</dd></div>
-                @if ($secondary->isNotEmpty())<div><dt class="eyebrow">{{ __('library.secondary') }}</dt><dd class="mt-1 text-gray-300">{{ $secondary->pluck('name_id')->implode(', ') }}</dd></div>@endif
-            </dl>
+            <div class="card card-pad flex items-center gap-5">
+                <x-muscle-map :primary="$primary->pluck('code')->all()" :secondary="$secondary->pluck('code')->all()" class="w-40 shrink-0 sm:w-48" />
+                <dl class="min-w-0 space-y-3 text-sm">
+                    <div><dt class="flex items-center gap-2 text-[13px] font-semibold text-gray-400"><span class="h-2.5 w-2.5 rounded-full bg-brand-400"></span>{{ __('library.primary') }}</dt><dd class="mt-1 font-medium">{{ $primary->pluck('name_id')->implode(', ') ?: '—' }}</dd></div>
+                    @if ($secondary->isNotEmpty())<div><dt class="flex items-center gap-2 text-[13px] font-semibold text-gray-400"><span class="h-2.5 w-2.5 rounded-full bg-brand-400/40"></span>{{ __('library.secondary') }}</dt><dd class="mt-1 text-gray-300">{{ $secondary->pluck('name_id')->implode(', ') }}</dd></div>@endif
+                </dl>
+            </div>
             @if ($exercise->needs_supervision)
                 <p class="card card-pad border-warn-400/40 text-sm text-warn-200">{{ __('library.supervision') }}</p>
             @endif

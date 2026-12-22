@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Training\Queries;
 
 use App\Domain\Program\Actions\SwapExercise;
+use App\Domain\Program\Queries\WarmupPlan;
 use App\Domain\Program\Queries\WeekSchedule;
 use App\Models\Achievement;
 use App\Models\Adjustment;
@@ -22,12 +23,12 @@ final class SessionSnapshot
     /** @var array<int, string> */
     private array $notes = [];
 
-    public function __construct(private SwapExercise $swap, private WeekSchedule $schedule) {}
+    public function __construct(private SwapExercise $swap, private WeekSchedule $schedule, private WarmupPlan $warmup) {}
 
     /** @return array<string, mixed> */
     public function toArray(WorkoutSession $s): array
     {
-        $s->load(['exercises.exercise.images', 'exercises.exercise.guide', 'exercises.sets', 'exercises.programExercise']);
+        $s->load(['exercises.exercise.images', 'exercises.exercise.muscles', 'exercises.exercise.guide', 'exercises.sets', 'exercises.programExercise']);
         $program = $s->program()->with('user')->firstOrFail();
         $this->notes = $program->user->exerciseNotes()->pluck('note', 'exercise_id')->all();
 
@@ -37,6 +38,7 @@ final class SessionSnapshot
                 'estimated_seconds' => $s->estimated_seconds, 'gap_policy' => $s->gap_policy, 'gap_days' => $s->gap_days,
                 'started_at' => $s->started_at->toIso8601String(), 'finished_at' => $s->finished_at?->toIso8601String(),
                 'counted' => $s->counted, 'evaluated' => $s->evaluated_at !== null,
+                'warmup' => $this->warmup->for($program->user),
             ],
             'exercises' => $s->exercises->map(fn (SessionExercise $e) => $this->exercise($e, $program))->values()->all(),
             'summary' => $s->evaluated_at !== null ? $this->summary($s) : null,
@@ -62,6 +64,7 @@ final class SessionSnapshot
             'exercise' => [
                 'id' => $ex->id, 'name' => $ex->displayName(), 'slug' => $ex->slug, 'needs_supervision' => $ex->needs_supervision,
                 'images' => $ex->images->map(fn ($i) => $i->url())->filter()->values()->all(),
+                'muscles' => ['primary' => $ex->muscles->where('pivot.role', 'primary')->pluck('code')->values()->all(), 'secondary' => $ex->muscles->where('pivot.role', 'secondary')->pluck('code')->values()->all()],
                 'guide' => $ex->guide ? ['purpose' => $ex->guide->purpose, 'steps' => $ex->guide->steps, 'feel' => $ex->guide->feel, 'mistakes' => $ex->guide->mistakes] : null,
             ],
             'measure_type' => $e->measure_type, 'load_type' => $pe?->load_type, 'step_kg' => $pe?->step_kg, 'min_kg' => $pe?->min_kg,

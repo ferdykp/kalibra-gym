@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Web;
 
 use App\Domain\Program\Queries\ProgramOverview;
+use App\Domain\Program\Queries\WarmupPlan;
 use App\Domain\Program\Queries\WeekSchedule;
 use App\Domain\Training\Rules\SessionSequencer;
 use App\Http\Controllers\Controller;
@@ -81,7 +82,7 @@ final class HomeController extends Controller
         return $out;
     }
 
-    public function __invoke(Request $request, ProgramOverview $overview, SessionSequencer $sequencer, WeekSchedule $schedule): View|RedirectResponse
+    public function __invoke(Request $request, ProgramOverview $overview, SessionSequencer $sequencer, WeekSchedule $schedule, WarmupPlan $warmup): View|RedirectResponse
     {
         $program = $request->user()->activeProgram;
         if ($program?->graduated_at !== null && $program->graduation_seen_at === null) {
@@ -95,6 +96,7 @@ final class HomeController extends Controller
             $data['offers'] = $this->offers($request->user());
             $data += [
                 'type' => $type,
+                'warmup' => $warmup->for($request->user()),
                 'preview' => $overview->exercises($program, $type),
                 'count' => $overview->exercises($program, $type)->count() + ($overview->cardio($program) ? 1 : 0),
                 'minutes' => (int) round($overview->estimateSeconds($program, $type) / 60),

@@ -11,7 +11,7 @@
                     <li>
                         <button type="button" @click="tab = '{{ $u['type'] }}'"
                             class="w-full rounded-2xl px-3 py-2.5 text-left transition {{ $i === 0 ? 'bg-gray-800 ring-[1.5px] ring-inset ring-brand-400' : 'bg-gray-900 hover:bg-gray-800' }}">
-                            <span class="block truncate text-xs font-semibold {{ $i === 0 ? 'text-brand-300' : 'text-gray-400' }}">{{ \Illuminate\Support\Str::ucfirst($u['label']) }}</span>
+                            <span class="block truncate text-xs font-semibold {{ $i === 0 ? 'text-brand-300' : 'text-gray-400' }}">{{ $u['today'] ? \Illuminate\Support\Str::ucfirst($u['label']) : $u['date']->translatedFormat('D') }}</span>
                             <span class="display block text-xl">FB{{ workout_number($u['type']) }}</span>
                             <span class="num block text-[11px] !font-normal text-gray-500">{{ $u['date']->format('j') }} {{ $u['date']->translatedFormat('M') }}</span>
                         </button>
@@ -41,6 +41,15 @@
                         <p class="shrink-0 text-sm text-gray-500">{{ __('program.plan.meta', ['n' => $minutes[$t], 'count' => count($sessions[$t])]) }}</p>
                     </div>
                     <ul class="stagger">
+                        {{-- STR-08: pemanasan selalu di awal sesi --}}
+                        <li class="flex items-center gap-4 border-b hairline py-3">
+                            <span class="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-gray-800 lg:h-[4.5rem] lg:w-[4.5rem]"><x-exercise-thumb :src="$warmup['images'][0] ?? null" :src2="$warmup['images'][1] ?? null" /></span>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-semibold text-brand-300">{{ __('session.warmup_label') }}</p>
+                                <p class="truncate font-semibold">{{ $warmup['name'] }}</p>
+                                <p class="text-sm text-gray-400">{{ __('session.warmup_minutes', ['n' => $warmup['minutes']]) }}</p>
+                            </div>
+                        </li>
                         @foreach ($sessions[$t] as $i => $row)
                             @php $e = $row['model']; $imgs = $e->exercise->images; @endphp
                             <li class="flex items-center gap-4 border-b hairline py-3">

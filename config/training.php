@@ -37,6 +37,7 @@ return [
         'base_seconds' => 480,
         'work_seconds_per_set' => 45,
         'warmup_set_seconds' => 60,
+        'warmup_minutes' => 5, // STR-08: pemanasan cardio ringan di awal sesi
         'transition_seconds' => 60,
         // DUR-02: urutan pangkas per nomor slot
         'trim_remove_first' => 6,
