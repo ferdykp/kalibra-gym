@@ -10,6 +10,7 @@ use App\Domain\Training\Data\Decision;
 use App\Domain\Training\Data\LoggedSet;
 use App\Domain\Training\Data\ReasonCode;
 use App\Domain\Training\Rules\AdjustmentEngine;
+use App\Domain\Training\Rules\DeloadPolicy;
 use App\Domain\Training\Rules\ProgressionEngine;
 use App\Models\Adjustment;
 use App\Models\Offer;
@@ -30,6 +31,7 @@ final class EvaluateSession
         private SwapExercise $swap,
         private AdvancePhase $advance,
         private AwardAchievements $achievements,
+        private DeloadPolicy $deload,
     ) {}
 
     public function handle(WorkoutSession $session): WorkoutSession
@@ -46,7 +48,13 @@ final class EvaluateSession
                 if ($pe === null || $pe->status !== 'active' || $se->measure_type === 'cardio' || in_array($se->status, ['skipped', 'swapped'], true)) {
                     continue;
                 }
+                if ($session->deload) { // DEL-03: catat performa, target program tidak berubah
+                    $this->recordPerformance($se, $pe, $se->sets->where('kind', 'working')->sortBy('set_no')->values());
+
+                    continue;
+                }
                 $this->evaluateExercise($session, $se, $pe, $firstAfterGap);
+                $this->offerVariety($session, $pe);
             }
 
             $session->update(['evaluated_at' => now()]);
@@ -55,6 +63,31 @@ final class EvaluateSession
 
             return $session->refresh();
         });
+    }
+
+    /** VAR-01: tawarkan gerakan lain untuk slot aksesori yang sudah sering dilakukan (sekali per exercise program). */
+    private function offerVariety(WorkoutSession $session, ProgramExercise $pe): void
+    {
+        $pe->refresh();
+        if ($pe->status !== 'active' || $pe->needsCalibration()) {
+            return;
+        }
+        $exposures = SessionExercise::where('program_exercise_id', $pe->id)->where('status', 'done')->count();
+        if (! $this->deload->varietyDue($exposures, (int) $pe->slot()->value('position'))) {
+            return;
+        }
+        if (Offer::where('program_exercise_id', $pe->id)->where('type', 'accessory_rotate')->exists()) {
+            return;
+        }
+        $pe->setRelation('program', $pe->program()->with('user')->firstOrFail());
+        $alts = $this->swap->alternatives($pe)->pluck('exercise_id')->take(3)->values()->all();
+        if ($alts === []) {
+            return;
+        }
+        Offer::create([
+            'user_id' => $session->user_id, 'program_id' => $session->program_id, 'type' => 'accessory_rotate',
+            'program_exercise_id' => $pe->id, 'payload' => ['alternatives' => $alts, 'exposures' => $exposures], 'status' => 'open',
+        ]);
     }
 
     private function evaluateExercise(WorkoutSession $session, SessionExercise $se, ProgramExercise $pe, bool $firstAfterGap): void

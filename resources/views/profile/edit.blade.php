@@ -95,6 +95,10 @@
                         <label class="block text-sm text-gray-400">{{ __('profile.height') }}<input type="number" inputmode="numeric" name="height_cm" value="{{ old('height_cm', $profile?->height_cm) }}" class="field mt-1 px-3"></label>
                         <label class="block text-sm text-gray-400">{{ __('profile.weight') }}<input type="number" inputmode="decimal" step="0.1" name="weight_kg" value="{{ old('weight_kg', $profile?->weight_kg) }}" class="field mt-1 px-3"></label>
                     </div>
+                    <label class="block text-sm text-gray-400">{{ __('profile.sex') }}
+                        <select name="sex" class="field mt-1"><option value="">{{ __('profile.sex_none') }}</option><option value="male" @selected($profile?->sex === 'male')>{{ __('profile.sex_male') }}</option><option value="female" @selected($profile?->sex === 'female')>{{ __('profile.sex_female') }}</option></select>
+                        <span class="mt-1 block text-xs text-gray-500">{{ __('profile.sex_hint') }}</span>
+                    </label>
                     <label class="block text-sm text-gray-400">{{ __('profile.timezone') }}
                         <select name="timezone" class="field mt-1">@foreach (__('profile.tz') as $tz => $label)<option value="{{ $tz }}" @selected(($profile?->timezone ?? 'Asia/Jakarta') === $tz)>{{ $label }}</option>@endforeach</select>
                     </label>

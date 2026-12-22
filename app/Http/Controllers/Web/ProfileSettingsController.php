@@ -147,8 +147,9 @@ final class ProfileSettingsController extends Controller
         $data = $request->validate([
             'birth_year' => ['nullable', 'integer', 'between:1930,'.date('Y')], 'height_cm' => ['nullable', 'integer', 'between:100,250'],
             'weight_kg' => ['nullable', 'numeric', 'between:25,300'], 'timezone' => ['required', Rule::in(array_keys(__('profile.tz')))],
+            'sex' => ['nullable', Rule::in(['male', 'female'])],
         ]);
-        $request->user()->profile()->update($data);
+        $request->user()->profile()->update($data + ['sex' => null]);
 
         return $this->done();
     }

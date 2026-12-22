@@ -457,7 +457,9 @@ export function createSessionApp(cfg, deps = {}) {
         // ---------- kalibrasi ----------
         startCalibration() {
             const ex = this.ex;
-            this.calib = { attempt: 1, weight: ex.start_kg ?? ex.min_kg ?? 5, reps: 10, phase: 'intro', result: null, manual: false };
+            // Level berpengalaman biasanya sudah tahu bebannya: langsung isian manual (kalibrasi tetap bisa dipilih).
+            const manual = !!this.snap?.session?.experienced;
+            this.calib = { attempt: 1, weight: ex.start_kg ?? ex.min_kg ?? 5, reps: 10, phase: manual ? 'manual' : 'intro', result: null, manual };
             this.save();
         },
         calibAdjust(dir) { this.calib.weight = stepValue(this.calib.weight, dir, this.ex.step_kg ?? 1, this.ex.min_kg ?? 0); },

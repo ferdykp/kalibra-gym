@@ -46,6 +46,7 @@
                         <div class="absolute inset-x-5 bottom-4 lg:inset-x-8 lg:bottom-6">
                             <h2 class="display text-[2.5rem] text-[#fff] sm:text-5xl lg:text-6xl">{{ workout_name($type) }}</h2>
                             <p class="mt-1.5 text-[15px] text-[#fff]/80">{{ workout_focus($type) }}</p>
+                            @if ($deload)<p class="mt-2 inline-flex rounded-full bg-brand-400 px-2.5 py-0.5 text-xs font-semibold text-gray-950">{{ __('session.deload_title') }}</p>@endif
                         </div>
                     </div>
 
@@ -104,12 +105,12 @@
                             <button type="button" class="text-sm text-brand-200 hover:text-brand-100" @click="why = !why" :aria-expanded="why">{{ __('program.offer_why') }}</button>
                         </div>
                         <p class="mt-2 text-lg leading-relaxed">{{ $offer['text'] }}</p>
-                        <p x-show="why" x-cloak x-transition class="mt-3 rounded-xl bg-white/[.04] p-3 text-sm leading-relaxed text-gray-300">{{ __('program.offer_reasons')[$offer['type']] ?? '' }}</p>
+                        <p x-show="why" x-cloak x-transition class="mt-3 rounded-xl bg-white/[.04] p-3 text-sm leading-relaxed text-gray-300">{{ __('program.offer_reasons.'.$offer['type'], ['n' => $offer['exposures'] ?? '']) }}</p>
                         <form method="POST" action="{{ route('offers.respond', $offer['id']) }}" class="mt-5 space-y-4">
                             @csrf
-                            @if (in_array($offer['type'], ['swap_after_reset', 'bodyweight_upgrade']) && count($offer['alternatives']) > 1)
+                            @if (in_array($offer['type'], ['swap_after_reset', 'bodyweight_upgrade', 'accessory_rotate']) && count($offer['alternatives']) > 1)
                                 <div class="flex flex-wrap gap-2">@foreach ($offer['alternatives'] as $alt)<button type="button" class="chip" :class="pick === {{ $alt['id'] }} && 'chip-active'" @click="pick = {{ $alt['id'] }}">{{ $alt['name'] }}</button>@endforeach</div>
-                            @elseif (in_array($offer['type'], ['swap_after_reset', 'bodyweight_upgrade']))
+                            @elseif (in_array($offer['type'], ['swap_after_reset', 'bodyweight_upgrade', 'accessory_rotate']))
                                 <p class="text-sm text-brand-200">{{ $offer['alternatives'][0]['name'] ?? '' }}</p>
                             @endif
                             <input type="hidden" name="exercise_id" :value="pick">
@@ -141,6 +142,22 @@
                         @endforeach
                     </ol>
                     <a href="{{ route('profile.edit') }}" class="mt-3 inline-block text-sm font-medium text-gray-300 hover:text-gray-50">{{ __('program.schedule.edit') }} →</a>
+                </section>
+
+                {{-- NUT-01..03: estimasi kebutuhan harian --}}
+                <section class="card card-pad">
+                    <div class="flex items-baseline justify-between"><p class="eyebrow">{{ __('program.nutrition.title') }}</p><a href="{{ route('profile.edit') }}" class="text-xs font-medium text-gray-400 hover:text-gray-100">{{ __('program.nutrition.edit') }}</a></div>
+                    @if ($nutrition)
+                        <dl class="mt-3 grid grid-cols-3 gap-2 text-center">
+                            <div class="rounded-xl bg-gray-800 px-2 py-3"><dt class="text-[11px] text-gray-400">{{ __('program.nutrition.protein') }}</dt><dd class="display num mt-0.5 text-xl">{{ $nutrition['protein_g'] }}<span class="text-xs font-medium text-gray-400"> g</span></dd></div>
+                            <div class="rounded-xl bg-gray-800 px-2 py-3"><dt class="text-[11px] text-gray-400">{{ __('program.nutrition.calories') }}</dt><dd class="display num mt-0.5 text-xl">@if ($nutrition['kcal']){{ number_format($nutrition['kcal']) }}<span class="text-xs font-medium text-gray-400"> kcal</span>@else<span class="text-gray-500">—</span>@endif</dd></div>
+                            <div class="rounded-xl bg-gray-800 px-2 py-3"><dt class="text-[11px] text-gray-400">{{ __('program.nutrition.water') }}</dt><dd class="display num mt-0.5 text-xl">{{ $nutrition['water_l'] }}<span class="text-xs font-medium text-gray-400"> L</span></dd></div>
+                        </dl>
+                        <p class="mt-3 text-xs leading-relaxed text-gray-400">{{ __('program.nutrition.goal_'.$program->goal) }} @unless ($nutrition['kcal']){{ __('program.nutrition.need_more') }}@endunless</p>
+                        <p class="mt-1 text-[11px] text-gray-500">{{ __('program.nutrition.disclaimer') }}</p>
+                    @else
+                        <p class="mt-2 text-sm text-gray-400">{{ __('program.nutrition.need_weight') }}</p>
+                    @endif
                 </section>
 
                 @php $phase = __('program.phases')[$journey['phase']]; $pct = $journey['phase_total'] ? round($journey['in_phase'] / $journey['phase_total'] * 100) : 100; @endphp

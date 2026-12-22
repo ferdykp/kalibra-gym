@@ -46,6 +46,15 @@
 
         {{-- Hasil --}}
         <section class="mt-6 lg:mt-0">
+            {{-- Kategori bagian tubuh --}}
+            @php $q = collect($filters)->except(['region', 'page'])->filter(fn ($v) => $v !== null && $v !== ''); @endphp
+            <nav class="mb-4 flex gap-2 overflow-x-auto pb-1" aria-label="{{ __('library.region') }}">
+                <a href="{{ route('library', $q->all()) }}" class="chip shrink-0 {{ empty($filters['region']) ? 'chip-active' : '' }}">{{ __('library.all') }}</a>
+                @foreach (__('library.regions') as $key => $label)
+                    <a href="{{ route('library', $q->merge(['region' => $key])->all()) }}" class="chip shrink-0 {{ ($filters['region'] ?? null) === $key ? 'chip-active' : '' }}">{{ $label }}</a>
+                @endforeach
+            </nav>
+            @if (! empty($filters['region']))<input type="hidden" name="region" value="{{ $filters['region'] }}">@endif
             <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 @forelse ($exercises as $ex)
                     @php $img = $ex->images->first()?->url(); $primary = $ex->muscles->where('pivot.role', 'primary')->pluck('name_id')->take(2)->implode(', '); @endphp

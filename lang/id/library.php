@@ -13,6 +13,8 @@ return [
     'equipment' => 'Equipment',
     'level' => 'Tingkat',
     'levels' => [1 => 'Pemula', 2 => 'Menengah', 3 => 'Mahir'],
+    'region' => 'Bagian tubuh',
+    'regions' => ['upper' => 'Tubuh atas', 'lower' => 'Tubuh bawah', 'core' => 'Core', 'cardio' => 'Cardio'],
     'all' => 'Semua',
     'reset' => 'Hapus filter',
     'empty' => 'Tidak ada yang cocok. Coba kata lain atau hapus filter.',

@@ -283,3 +283,17 @@ Cek kondisi sebelum sesi (capek/kurang tidur → sesi ringan), deload terjadwal,
 - **EXP-03** Split: `intermediate` dengan ≥ 4 hari/minggu memakai **Upper/Lower** (sesi A = Upper, slot U1–U6; sesi B = Lower, slot L1–L6), bergantian seperti STR-03. Selain itu tetap full body A/B. Slot 1–3 = gerakan utama (3.5), cardio penutup dipakai bersama.
 - **EXP-04** Frekuensi maksimum: 3 hari (`none`, `novice`), 4 hari (`intermediate`). Pindah antara 3 ↔ 4 hari yang mengubah split dilakukan lewat "Ulang program"; pengalaman bisa diganti di sana.
 - **EXP-05** Level `advanced` (≥ 2 tahun): mulai fase 3, frekuensi 2–6 hari. Dengan ≥ 3 hari memakai **Push/Pull/Legs**: sesi A = Push (slot P1–P6), B = Pull (Q1–Q6), C = Legs (G1–G6), berputar A → B → C menurut nomor urut sesi (perluasan STR-03). Dengan 2 hari tetap full body. Kolom `session_type` kini string 1 huruf.
+
+### 3.9 Deload dan variasi (catatan implementasi 2026-12-24, keputusan pemilik)
+
+- **DEL-01** Level `intermediate` deload setiap 6 minggu, `advanced` setiap 5 minggu; `none`/`novice` tanpa deload di 12 minggu pertama. Minggu dihitung dari sesi yang dihitung: `minggu = floor(dihitung / hari per minggu)`; deload bila `minggu mod N = N − 1`. Tidak berlaku bersamaan dengan GAP-xx (jeda sudah meringankan).
+- **DEL-02** Sesi deload: set kerja −1 (minimal 1), beban × 0,9 dibulatkan ke bawah ke step (≥ beban minimum). Disimpan di `workout_sessions.deload`.
+- **DEL-03** Sesi deload tetap dihitung (STR-05) tapi tidak dievaluasi untuk progresi; target program tidak berubah.
+- **VAR-01** Exercise di slot aksesori (posisi ≥ 5) yang sudah selesai ≥ 8 kali mendapat satu penawaran `accessory_rotate` berisi ≤ 3 alternatif yang memenuhi GEN-01..03. Diterima → ditukar seperti SWAP; ditolak → tidak ditawarkan lagi untuk exercise itu.
+- **GEN (data)** Slot B4 kini memprioritaskan Leg extension (kesulitan 2) supaya paha depan terlatih di kedua sesi full body mulai fase 2; pemula fase 1 tetap mendapat Leg curl.
+
+### 3.10 Panduan nutrisi (catatan implementasi 2026-12-24)
+
+- **NUT-01** Protein harian = berat × g/kg per tujuan (`config/training.php` → `nutrition.protein_g_per_kg`), dibulatkan ke 5 g.
+- **NUT-02** Kalori = Mifflin-St Jeor × faktor aktivitas per hari latihan × (1 + penyesuaian tujuan), dibulatkan ke 50 kkal; hanya bila jenis kelamin, tinggi, dan tahun lahir diisi.
+- **NUT-03** Air = berat × 35 ml. Ditampilkan sebagai estimasi, bukan saran medis.

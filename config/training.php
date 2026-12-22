@@ -6,6 +6,24 @@ declare(strict_types=1);
 return [
     'frequency' => ['allowed' => [2, 3], 'allowed_intermediate' => [2, 3, 4], 'allowed_advanced' => [2, 3, 4, 5, 6]],
 
+    // DEL-01..03 (docs/02 §3.9): deload terjadwal; null = tidak ada deload untuk level itu.
+    'deload' => [
+        'every_weeks' => ['none' => null, 'novice' => null, 'intermediate' => 6, 'advanced' => 5],
+        'weight_factor' => 0.9,
+        'set_reduction' => 1,
+    ],
+
+    // NUT-01..03 (docs/02 §3.10): panduan nutrisi kasar dari profil.
+    'nutrition' => [
+        'protein_g_per_kg' => ['fat_loss' => 2.0, 'muscle' => 1.8, 'strength' => 1.8, 'recomposition' => 2.0, 'general' => 1.6, 'endurance' => 1.6],
+        'calorie_adjust' => ['fat_loss' => -0.20, 'muscle' => 0.10, 'strength' => 0.05, 'recomposition' => -0.10, 'general' => 0.0, 'endurance' => 0.0],
+        'activity_factor' => [2 => 1.375, 3 => 1.45, 4 => 1.55, 5 => 1.6, 6 => 1.65],
+        'water_ml_per_kg' => 35,
+    ],
+
+    // VAR-01: tawarkan variasi gerakan aksesori (slot ≥ min_slot) setelah sekian kali dilakukan.
+    'variety' => ['after_exposures' => 8, 'min_slot' => 5],
+
     // EXP-01..04 (docs/02 §3.8): fase awal per tingkat pengalaman; Upper/Lower hanya untuk menengah dengan ≥ upper_lower_min_days hari.
     'experience' => [
         'start_phase' => ['none' => 1, 'novice' => 2, 'intermediate' => 3, 'advanced' => 3],

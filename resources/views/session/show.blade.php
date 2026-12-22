@@ -70,6 +70,7 @@
 
             {{-- a. Pemanasan --}}
             <section x-show="screen === 'warmup'" x-cloak class="space-y-5">
+                <p x-show="snap?.session.deload" class="rounded-2xl bg-brand-400/10 px-4 py-3 text-sm text-gray-200 ring-1 ring-brand-400/30"><span class="font-semibold text-brand-300" x-text="t.deload_title"></span> · <span x-text="t.deload_body"></span></p>
                 {{-- STR-08: pemanasan cardio ringan, alat sesuai yang dimiliki pengguna --}}
                 <div class="relative overflow-hidden rounded-[22px] bg-gray-800 ring-1 ring-white/[.06]" :class="(snap?.session.warmup?.images || []).length ? 'h-56 sm:h-72 [@media(max-height:700px)]:!h-40' : ''">
                     <template x-if="(snap?.session.warmup?.images || []).length">
@@ -85,6 +86,11 @@
                     </div>
                 </div>
                 <p class="text-lg leading-relaxed text-gray-200" x-text="snap?.session.warmup?.body"></p>
+                {{-- Timer hitung mundur pemanasan (lokal, tidak dicatat) --}}
+                <div x-data="{ left: null, iv: null, total() { return (snap?.session.warmup?.minutes ?? 5) * 60 }, toggle() { if (this.iv) { clearInterval(this.iv); this.iv = null; return } if (this.left === null || this.left <= 0) this.left = this.total(); this.iv = setInterval(() => { this.left--; if (this.left <= 0) { clearInterval(this.iv); this.iv = null; navigator.vibrate?.(300) } }, 1000) }, fmtT(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') } }" x-effect="if (screen !== 'warmup' && iv) { clearInterval(iv); iv = null }" class="flex items-center gap-4 rounded-2xl bg-gray-900 p-4 ring-1 ring-white/[.06]">
+                    <p class="display num flex-1 text-4xl" x-text="fmtT(left ?? total())" aria-live="off"></p>
+                    <button type="button" class="btn-ghost min-w-[7.5rem]" @click="toggle()" x-text="iv ? t.timer_pause : (left !== null && left > 0 && left < total() ? t.timer_resume : (left === 0 ? t.timer_restart : t.timer_start))"></button>
+                </div>
                 <template x-if="snap?.session.gap_policy === 'small'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_small.replace(':days', snap.session.gap_days)"></p></template>
                 <template x-if="snap?.session.gap_policy === 'large'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_large"></p></template>
                 <button class="btn-primary min-h-[56px] w-full" @click="finishWarmup()" x-text="t.warmup_next"></button>
@@ -236,6 +242,7 @@
                                     <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @pointerdown.prevent="hold(() => calibAdjust(1))" @pointerup="release()" @pointerleave="release()" @pointercancel="release()" @click="$event.detail === 0 && calibAdjust(1)">+</button>
                                 </div>
                                 <button class="btn-primary min-h-[56px] w-full" @click="calibManualSave()" x-text="t.cal_manual_save"></button>
+                                <button class="min-h-[44px] w-full text-sm text-gray-400" @click="calib.phase = 'intro'; calib.manual = false" x-text="t.cal_instead"></button>
                             </div>
                         </template>
                         <template x-if="calib && calib.phase === 'result'">

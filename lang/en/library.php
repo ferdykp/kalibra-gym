@@ -13,6 +13,8 @@ return [
     'equipment' => 'Equipment',
     'level' => 'Level',
     'levels' => [1 => 'Beginner', 2 => 'Intermediate', 3 => 'Advanced'],
+    'region' => 'Body region',
+    'regions' => ['upper' => 'Upper body', 'lower' => 'Lower body', 'core' => 'Core', 'cardio' => 'Cardio'],
     'all' => 'All',
     'reset' => 'Clear filters',
     'empty' => 'Nothing matches. Try another word or clear the filters.',

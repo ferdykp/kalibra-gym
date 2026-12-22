@@ -28,8 +28,9 @@ final class RespondToOffer
                 $program = $offer->program()->with('user')->firstOrFail();
                 match ($offer->type) {
                     'phase_upgrade' => $this->swapTo($offer, (int) $offer->payload['to']),
-                    'swap_after_reset', 'bodyweight_upgrade' => $this->swapTo($offer, $this->choose($offer, $exerciseId)),
+                    'swap_after_reset', 'bodyweight_upgrade', 'accessory_rotate' => $this->swapTo($offer, $this->choose($offer, $exerciseId)),
                     'frequency_down' => $this->frequency($offer, $program),
+                    default => throw new InvalidArgumentException("Unknown offer type: {$offer->type}"),
                 };
             }
             $offer->update(['status' => $accept ? 'accepted' : 'declined', 'responded_at' => now()]);

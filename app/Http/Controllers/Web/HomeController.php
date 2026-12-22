@@ -7,6 +7,8 @@ namespace App\Http\Controllers\Web;
 use App\Domain\Program\Queries\ProgramOverview;
 use App\Domain\Program\Queries\WarmupPlan;
 use App\Domain\Program\Queries\WeekSchedule;
+use App\Domain\Training\Rules\DeloadPolicy;
+use App\Domain\Training\Rules\NutritionGuide;
 use App\Domain\Training\Rules\SessionSequencer;
 use App\Http\Controllers\Controller;
 use App\Models\Adjustment;
@@ -63,6 +65,14 @@ final class HomeController extends Controller
             ->whereBetween('started_at', [$start->setTimezone($db), $start->addWeek()->setTimezone($db)])->count();
     }
 
+    /** @return array{protein_g: int, water_l: float, kcal: ?int}|null */
+    private function nutrition(User $user, Program $program, NutritionGuide $guide): ?array
+    {
+        $p = $user->profile;
+
+        return $guide->for($p->weight_kg !== null ? (float) $p->weight_kg : null, $program->goal, $program->days_per_week, $p->height_cm, $p->birth_year ? (int) date('Y') - (int) $p->birth_year : null, $p->sex);
+    }
+
     /** @return list<array<string, mixed>> */
     private function offers(User $user): array
     {
@@ -76,13 +86,13 @@ final class HomeController extends Controller
                 'phase_upgrade' => __('program.offers.phase_upgrade', ['new' => $names([$p['to']])[$p['to']]->displayName(), 'old' => $names([$p['from']])[$p['from']]->displayName()]),
                 default => __('program.offers.'.$key, ['exercise' => $o->programExercise?->exercise->displayName() ?? '']),
             };
-            $out[] = ['id' => $o->id, 'type' => $o->type, 'text' => $text, 'alternatives' => $alts];
+            $out[] = ['id' => $o->id, 'type' => $o->type, 'text' => $text, 'alternatives' => $alts, 'exposures' => $p['exposures'] ?? null];
         }
 
         return $out;
     }
 
-    public function __invoke(Request $request, ProgramOverview $overview, SessionSequencer $sequencer, WeekSchedule $schedule, WarmupPlan $warmup): View|RedirectResponse
+    public function __invoke(Request $request, ProgramOverview $overview, SessionSequencer $sequencer, WeekSchedule $schedule, WarmupPlan $warmup, DeloadPolicy $deload, NutritionGuide $nutrition): View|RedirectResponse
     {
         $program = $request->user()->activeProgram;
         if ($program?->graduated_at !== null && $program->graduation_seen_at === null) {
@@ -97,6 +107,8 @@ final class HomeController extends Controller
             $data += [
                 'type' => $type,
                 'warmup' => $warmup->for($request->user()),
+                'nutrition' => $this->nutrition($request->user(), $program, $nutrition),
+                'deload' => $deload->isDeload($program->counted_sessions, $program->days_per_week, $program->deload_every),
                 'preview' => $overview->exercises($program, $type),
                 'count' => $overview->exercises($program, $type)->count() + ($overview->cardio($program) ? 1 : 0),
                 'minutes' => (int) round($overview->estimateSeconds($program, $type) / 60),

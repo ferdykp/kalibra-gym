@@ -15,11 +15,19 @@ use Illuminate\View\View;
 
 final class LibraryController extends Controller
 {
+    /** Kategori bagian tubuh untuk penjelajahan Library (kode otot sumber). */
+    public const REGIONS = [
+        'upper' => ['chest', 'shoulders', 'triceps', 'biceps', 'forearms', 'lats', 'middle back', 'lower back', 'traps', 'neck'],
+        'lower' => ['quadriceps', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors'],
+        'core' => ['abdominals'],
+    ];
+
     public function index(Request $request): View
     {
         $f = $request->validate([
             'q' => 'nullable|string|max:80', 'muscle' => 'nullable|string|max:30', 'equipment' => 'nullable|string|max:20',
             'level' => 'nullable|integer|between:1,3', 'guide' => 'nullable|boolean', 'mine' => 'nullable|boolean',
+            'region' => 'nullable|in:upper,lower,core,cardio',
         ]);
 
         $exercises = Exercise::query()
@@ -28,6 +36,9 @@ final class LibraryController extends Controller
             ->withExists('guide')
             ->search($f['q'] ?? null)
             ->when($f['muscle'] ?? null, fn ($q, $m) => $q->whereHas('muscles', fn ($w) => $w->where('code', $m)->where('role', 'primary')))
+            ->when($f['region'] ?? null, fn ($q, $r) => $r === 'cardio'
+                ? $q->where('category', 'cardio')
+                : $q->where('category', '!=', 'cardio')->whereHas('muscles', fn ($w) => $w->whereIn('code', self::REGIONS[$r])->where('role', 'primary')))
             ->when($f['equipment'] ?? null, fn ($q, $e) => $q->where('equipment_category', $e))
             ->when($f['level'] ?? null, fn ($q, $l) => $q->where('level', $l))
             ->when($f['guide'] ?? null, fn ($q) => $q->whereHas('guide'))

@@ -40,6 +40,8 @@ final class SessionSnapshot
                 'counted' => $s->counted, 'evaluated' => $s->evaluated_at !== null,
                 'warmup' => $this->warmup->for($program->user),
                 'name' => workout_name($s->session_type, $program->split),
+                'deload' => (bool) $s->deload,
+                'experienced' => in_array($program->user->profile?->experience, ['intermediate', 'advanced'], true),
             ],
             'exercises' => $s->exercises->map(fn (SessionExercise $e) => $this->exercise($e, $program))->values()->all(),
             'summary' => $s->evaluated_at !== null ? $this->summary($s) : null,

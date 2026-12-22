@@ -7,6 +7,7 @@ namespace App\Domain\Program\Actions;
 use App\Domain\Program\InsufficientEquipment;
 use App\Domain\Program\Queries\CandidateCatalog;
 use App\Domain\Training\Data\Goal;
+use App\Domain\Training\Rules\DeloadPolicy;
 use App\Domain\Training\Rules\ExerciseSelector;
 use App\Domain\Training\Rules\ExperiencePlan;
 use App\Domain\Training\Rules\PhaseCalculator;
@@ -29,6 +30,7 @@ final class CreateProgram
         private CandidateCatalog $catalog,
         private ReconcileProgram $reconcile,
         private ExperiencePlan $experience,
+        private DeloadPolicy $deload,
     ) {}
 
     public function handle(User $user, UserProfile $profile): Program
@@ -48,11 +50,13 @@ final class CreateProgram
             throw new InsufficientEquipment($result->emptySlots, $result->suggestedEquipment);
         }
 
-        return DB::transaction(function () use ($user, $profile, $phase, $split) {
+        $deloadEvery = $this->deload->everyWeeks($level);
+
+        return DB::transaction(function () use ($user, $profile, $phase, $split, $deloadEvery) {
             $user->programs()->where('status', 'active')->update(['status' => 'archived']);
             $program = Program::create([
                 'user_id' => $user->id, 'status' => 'active', 'goal' => $profile->goal, 'days_per_week' => $profile->days_per_week,
-                'session_minutes' => $profile->session_minutes, 'generator_version' => self::GENERATOR_VERSION, 'split' => $split,
+                'session_minutes' => $profile->session_minutes, 'generator_version' => self::GENERATOR_VERSION, 'split' => $split, 'deload_every' => $deloadEvery,
                 'phase_boundaries' => $this->phases->boundaries((int) $profile->days_per_week, $phase), 'current_phase' => $phase, 'phase_announced' => $phase, 'started_at' => now(),
             ]);
             $program->setRelation('user', $user);

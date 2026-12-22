@@ -601,11 +601,31 @@
   },
   {
     "slot": "B4",
+    "source_id": "Leg_Extensions",
+    "name_id": "Leg extension",
+    "name_en": "Leg Extensions",
+    "difficulty": 2,
+    "priority": 1,
+    "measure_type": "weight_reps",
+    "equipment_required": [
+      [
+        "leg_extension_machine"
+      ]
+    ],
+    "load_type": "machine_stack",
+    "step_kg": 5,
+    "start_kg": 5,
+    "min_kg": 5,
+    "needs_supervision": false,
+    "has_guide": true
+  },
+  {
+    "slot": "B4",
     "source_id": "Seated_Leg_Curl",
     "name_id": "Seated leg curl",
     "name_en": "Seated Leg Curl",
     "difficulty": 1,
-    "priority": 1,
+    "priority": 2,
     "measure_type": "weight_reps",
     "equipment_required": [
       [
@@ -625,7 +645,7 @@
     "name_id": "Lying leg curl",
     "name_en": "Lying Leg Curls",
     "difficulty": 1,
-    "priority": 2,
+    "priority": 3,
     "measure_type": "weight_reps",
     "equipment_required": [
       [
@@ -645,7 +665,7 @@
     "name_id": "Dumbbell split squat",
     "name_en": "Split Squat with Dumbbells",
     "difficulty": 2,
-    "priority": 3,
+    "priority": 4,
     "measure_type": "weight_reps",
     "equipment_required": [
       [
@@ -665,7 +685,7 @@
     "name_id": "Dumbbell lunge",
     "name_en": "Dumbbell Lunges",
     "difficulty": 3,
-    "priority": 4,
+    "priority": 5,
     "measure_type": "weight_reps",
     "equipment_required": [
       [

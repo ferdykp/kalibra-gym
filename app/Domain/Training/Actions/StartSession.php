@@ -10,6 +10,7 @@ use App\Domain\Training\Data\Goal;
 use App\Domain\Training\Data\MeasureType;
 use App\Domain\Training\Data\PlanItem;
 use App\Domain\Training\Data\SessionPlan;
+use App\Domain\Training\Rules\DeloadPolicy;
 use App\Domain\Training\Rules\DurationEstimator;
 use App\Domain\Training\Rules\GapPolicy;
 use App\Domain\Training\Rules\PhaseParameters;
@@ -34,6 +35,7 @@ final class StartSession
         private DurationEstimator $duration,
         private ProgramOverview $overview,
         private FinishSession $finish,
+        private DeloadPolicy $deload,
     ) {}
 
     public function handle(User $user, string $clientUuid, ?CarbonImmutable $now = null): WorkoutSession
@@ -88,7 +90,7 @@ final class StartSession
             $session = WorkoutSession::create([
                 'uuid' => $clientUuid, 'user_id' => $user->id, 'program_id' => $program->id, 'sequence_no' => $program->next_sequence_no,
                 'session_type' => $type, 'phase' => $program->current_phase, 'status' => 'in_progress', 'started_at' => $now,
-                'gap_days' => $days, 'gap_policy' => $policy,
+                'gap_days' => $days, 'gap_policy' => $policy, 'deload' => $isDeload = $policy === 'none' && $this->deload->isDeload($program->counted_sessions, $program->days_per_week, $program->deload_every),
             ]);
 
             $items = [];
@@ -100,10 +102,15 @@ final class StartSession
                 $sets = $phase1 ? $p->sets : $pe->sets;
                 $rest = $phase1 ? $p->restSeconds : $pe->rest_seconds;
                 $targets = $phase1 ? array_fill(0, $sets, $pe->rep_min) : $pe->target_reps;
+                $weight = $pe->working_weight_kg;
+                if ($isDeload && $m !== MeasureType::Cardio) { // DEL-02
+                    [$sets, $weight] = $this->deload->adjust($sets, $weight, $pe->step_kg, $pe->min_kg);
+                    $targets = array_slice($targets, 0, $sets);
+                }
                 $session->exercises()->create([
                     'user_id' => $user->id, 'program_exercise_id' => $pe->id, 'exercise_id' => $pe->exercise_id, 'movement_slot_id' => $pe->movement_slot_id,
                     'position' => ++$position, 'measure_type' => $pe->measure_type, 'sets_planned' => $sets,
-                    'rep_min' => $pe->rep_min, 'rep_max' => $pe->rep_max, 'target_weight_kg' => $pe->working_weight_kg, 'target_reps' => $targets,
+                    'rep_min' => $pe->rep_min, 'rep_max' => $pe->rep_max, 'target_weight_kg' => $weight, 'target_reps' => $targets,
                     'rest_seconds' => $rest, 'warmup_sets' => $p->warmupSets, 'needs_calibration' => $pe->needsCalibration(),
                 ]);
                 $planned += $sets;
