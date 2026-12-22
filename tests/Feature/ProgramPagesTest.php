@@ -78,11 +78,11 @@ test('atur step', function () {
     expect($pe->fresh()->step_kg)->toBe(2.5);
 });
 
-test('onboarding 4 layar: data diri, tujuan, jadwal, tempat latihan', function () {
+test('onboarding satu pertanyaan per layar: urutan langkah, tanpa langkah gerakan dihindari', function () {
     $fresh = User::factory()->create();
     $this->actingAs($fresh)->post('/disclaimer');
     $this->actingAs($fresh->fresh())->get('/onboarding')->assertOk()
-        ->assertSeeInOrder(['About you', 'Goal', 'Schedule', 'Where you train'])
+        ->assertSeeInOrder(['How much training experience', 'What should we call you?', 'How old are you', 'How tall are you?', 'What is your current weight?', 'What is your main goal?', 'Any areas you want to focus on?', 'When can you train?', 'How long is each session?', 'Where do you train?'])
         ->assertSee('Regular gym')->assertSee('BMI is only a rough estimate')->assertDontSee('want to avoid');
     $this->get('/profile')->assertSee('Nothing to avoid');
 });

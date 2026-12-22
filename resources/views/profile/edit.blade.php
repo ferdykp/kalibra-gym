@@ -28,6 +28,21 @@
                     <button class="btn-ghost w-full">{{ __('profile.save') }}</button>
                 </form>
 
+                {{-- Area fokus (FOC-03) --}}
+                <form method="POST" action="{{ route('profile.focus') }}" class="card card-pad space-y-3" x-data="{ focus: @js((array) ($profile?->focus_areas ?? [])), max: {{ (int) config('training.focus.max_regions') }} }">
+                    @csrf @method('PATCH')
+                    <h3 class="font-semibold">{{ __('profile.focus') }}</h3>
+                    <p class="text-sm text-gray-400">{{ __('profile.focus_hint') }}</p>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach (__('onboarding.focus_areas') as $key => $label)
+                            <button type="button" class="chip" :class="focus.includes('{{ $key }}') && 'chip-active'" :aria-pressed="focus.includes('{{ $key }}')"
+                                    @click="focus.includes('{{ $key }}') ? focus.splice(focus.indexOf('{{ $key }}'), 1) : (focus.length < max && focus.push('{{ $key }}'))">{{ $label }}</button>
+                        @endforeach
+                    </div>
+                    <template x-for="f in focus" :key="f"><input type="hidden" name="focus[]" :value="f"></template>
+                    <button class="btn-ghost w-full">{{ __('profile.save') }}</button>
+                </form>
+
                 {{-- Jadwal --}}
                 <form method="POST" action="{{ route('profile.schedule') }}" class="card card-pad space-y-3 lg:row-span-2">
                     @csrf @method('PATCH')

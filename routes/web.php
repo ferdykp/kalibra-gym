@@ -23,6 +23,7 @@ Route::middleware(['auth', 'onboarded'])->group(function () {
     Route::get('home', HomeController::class)->name('dashboard');
     Route::get('program', [ProgramController::class, 'index'])->name('program');
     Route::get('program/summary', [ProgramController::class, 'summary'])->name('program.summary');
+    Route::post('program/known-weights', [ProgramController::class, 'knownWeights'])->name('program.known-weights');
     Route::get('graduate', [ProgramController::class, 'graduate'])->name('program.graduate');
     Route::post('graduate', [ProgramController::class, 'graduateSeen'])->name('program.graduate.seen');
     Route::post('graduate/level-up', [ProgramController::class, 'levelUp'])->name('program.level-up');
@@ -64,6 +65,7 @@ Route::middleware(['auth', 'onboarded'])->prefix('library')->name('library')->gr
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileSettingsController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile/goal', [ProfileSettingsController::class, 'goal'])->name('profile.goal');
+    Route::patch('/profile/focus', [ProfileSettingsController::class, 'focus'])->name('profile.focus');
     Route::patch('/profile/schedule', [ProfileSettingsController::class, 'schedule'])->name('profile.schedule');
     Route::patch('/profile/equipment', [ProfileSettingsController::class, 'equipment'])->name('profile.equipment');
     Route::post('/profile/equipment/apply', [ProfileSettingsController::class, 'applyEquipment'])->name('profile.equipment.apply');

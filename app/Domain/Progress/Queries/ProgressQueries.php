@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Progress\Queries;
 
+use App\Domain\Training\Rules\OneRepMax;
+use App\Domain\Training\Rules\WeightRounder;
 use App\Models\Program;
 use App\Models\SessionExercise;
 use App\Models\SetLog;
@@ -142,10 +144,10 @@ final class ProgressQueries
             })->sortByDesc('weight')->values()->all();
     }
 
-    /** PRG-10: estimasi 1RM Epley, dibulatkan 0,5 kg. */
+    /** PRG-10: estimasi 1RM Epley, dibulatkan 0,5 kg untuk tampilan. */
     public static function epley(float $weight, int $reps): float
     {
-        return $reps <= 1 ? $weight : round($weight * (1 + $reps / 30) * 2) / 2;
+        return round((new OneRepMax(new WeightRounder))->epley($weight, $reps) * 2) / 2;
     }
 
     /**

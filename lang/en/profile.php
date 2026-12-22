@@ -56,4 +56,6 @@ return [
     'split_auto' => 'Recommended for my level',
     'splits' => ['full_body' => 'Full body', 'upper_lower' => 'Upper / Lower', 'ppl' => 'Push / Pull / Legs'],
     'split_hint' => 'Upper/Lower needs 4+ days, Push/Pull/Legs needs 3+ days, both for intermediate or advanced. Otherwise the recommended split is used.',
+    'focus' => 'Focus areas',
+    'focus_hint' => 'Pick up to 3. Exercises that train these areas get one extra set from phase 2. Leave empty for a balanced program.',
 ];

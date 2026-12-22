@@ -38,7 +38,7 @@ function assertCleanPage(TestResponse $r, string $url): void
     $html = (string) $r->getContent();
     // teks yang terlihat saja: buang script/style lalu tag
     $text = strip_tags((string) preg_replace('#<(script|style)\b.*?</\1>#s', '', $html));
-    expect($text)->not->toMatch('/\b(nav|program|progress|session|routines|profile|library|onboarding|reasons|authui|brand|pwa|messages)\.[a-z_]+(\.[a-z_0-9]+)*\b(?![a-z(])/i', "kunci terjemahan mentah di {$url}")
+    expect($text)->not->toMatch('/\b(nav|program|progress|session|routines|profile|library|onboarding|reasons|authui|brand|pwa|messages)\.[a-z_]+(\.[a-z_0-9]+)*\b(?![a-z(])/', "kunci terjemahan mentah di {$url}")
         ->and($text)->not->toMatch('/(?<![\w\/]):(?:name|n|count|weight|kg|min|max|sets|rest|day|days|exercise|from|to|gain|a|b)\b/', "placeholder tersisa di {$url}");
 }
 

@@ -12,6 +12,7 @@ use App\Domain\Program\Actions\UpdateSchedule;
 use App\Domain\Program\InsufficientEquipment;
 use App\Domain\Program\Queries\CandidateCatalog;
 use App\Domain\Training\Rules\ExperiencePlan;
+use App\Domain\Training\Rules\FocusPolicy;
 use App\Http\Controllers\Controller;
 use App\Models\Adjustment;
 use App\Models\Equipment;
@@ -57,6 +58,31 @@ final class ProfileSettingsController extends Controller
                 Adjustment::create([
                     'user_id' => $user->id, 'program_id' => $program->id, 'rule_id' => 'GOAL', 'reason_code' => 'goal_changed',
                     'before' => ['goal' => $before], 'after' => ['goal' => $data['goal']], 'message_params' => [], 'created_at' => now(),
+                ]);
+            });
+        }
+
+        return $this->done();
+    }
+
+    /** FOC-03: ganti area fokus → program diselaraskan (set ekstra) mulai sesi berikutnya. */
+    public function focus(Request $request, ReconcileProgram $reconcile, FocusPolicy $policy): RedirectResponse
+    {
+        $data = $request->validate([
+            'focus' => ['nullable', 'array', 'max:'.config('training.focus.max_regions')], 'focus.*' => ['string', Rule::in(array_keys(config('training.focus.regions')))],
+        ]);
+        $user = $request->user();
+        $focus = $policy->sanitize($data['focus'] ?? []);
+        $profile = $user->profile()->firstOrFail();
+        $before = (array) ($profile->focus_areas ?? []);
+        $profile->update(['focus_areas' => $focus ?: null]);
+        $program = $user->activeProgram;
+        if ($program !== null && $before !== $focus) {
+            DB::transaction(function () use ($program, $reconcile, $user, $before, $focus) {
+                $reconcile->handle($program->setRelation('user', $user->fresh()));
+                Adjustment::create([
+                    'user_id' => $user->id, 'program_id' => $program->id, 'rule_id' => 'FOC-03', 'reason_code' => 'focus_changed',
+                    'before' => ['focus' => $before], 'after' => ['focus' => $focus], 'message_params' => [], 'created_at' => now(),
                 ]);
             });
         }

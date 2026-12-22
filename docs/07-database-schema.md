@@ -363,3 +363,4 @@ Volume per pengguna kecil (< 50 sesi × < 30 set dalam 12 minggu), jadi tidak pe
 > - `routines`: `user_id` FK cascade, `name` varchar(60), timestamps. `routine_exercises`: `routine_id` FK cascade, `exercise_id` FK, `position` tinyint, `sets` tinyint, `reps` smallint, `rest_seconds` smallint. CUS-01.
 > - `workout_sessions.kind` varchar(10) default `program` (`program` | `free`), `workout_sessions.routine_id` FK null (nullOnDelete), `workout_sessions.sequence_no` kini nullable (NULL untuk sesi bebas; unique(`program_id`, `sequence_no`) tetap berlaku untuk sesi program). Sesi bebas memakai `session_type = F`. CUS-01..05.
 > - `user_profiles.split_preference` varchar(12) null. SPL-01.
+> - `user_profiles.focus_areas` json null (list area fokus). FOC-01.

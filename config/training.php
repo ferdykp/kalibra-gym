@@ -29,6 +29,18 @@ return [
     // PRG-10 (docs/02 §3.11): estimasi 1RM (Epley) hanya dari set kerja dengan repetisi ≤ batas ini.
     'progress' => ['e1rm_max_reps' => 10],
 
+    // FOC-01..03 (docs/02 §3.14): area fokus → kode otot sumber (free-exercise-db); gerakan yang otot utamanya cocok mendapat set ekstra.
+    'focus' => [
+        'regions' => [
+            'chest' => ['chest'], 'back' => ['lats', 'middle back', 'lower back', 'traps'], 'shoulders' => ['shoulders'],
+            'arms' => ['biceps', 'triceps', 'forearms'], 'abs' => ['abdominals'], 'glutes' => ['glutes'],
+            'legs' => ['quadriceps', 'hamstrings', 'calves', 'adductors', 'abductors'],
+        ],
+        'max_regions' => 3,
+        'extra_sets' => 1,
+        'max_sets' => 5,
+    ],
+
     // CUS-01 (docs/02 §3.12): batas rutinitas buatan pengguna.
     'routines' => ['max_per_user' => 20, 'max_exercises' => 15, 'default_sets' => 3, 'default_reps' => 10, 'default_rest' => 90],
 
