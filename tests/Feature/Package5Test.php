@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Domain\Profile\Actions\CompleteOnboarding;
 use App\Domain\Profile\Data\OnboardingData;
+use App\Domain\Progress\Queries\ProgressQueries;
 use App\Models\Achievement;
 use App\Models\Equipment;
 use App\Models\Program;
@@ -53,7 +54,7 @@ test('pencapaian: sesi pertama diberikan saat evaluasi dan muncul di ringkasan; 
 
 test('volume mingguan dan rentang grafik exercise', function () {
     p5Session($this);
-    $vol = app(App\Domain\Progress\Queries\ProgressQueries::class)->weeklyVolume($this->user);
+    $vol = app(ProgressQueries::class)->weeklyVolume($this->user);
     expect($vol)->toHaveCount(12)->and(end($vol)['volume'])->toBeGreaterThan(0);
     $this->get('/progres/exercise/leg-press?range=4')->assertOk()->assertSee('4 minggu')->assertSee('sesi', false);
     $this->get('/progres/exercise/leg-press')->assertSee(WorkoutSession::value('uuid')); // titik grafik bisa dibuka ke sesinya
