@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy GymPemula (06 §10). Jalankan di server dari root aplikasi: ./deploy/deploy.sh
+# Deploy Kalibra (06 §10). Jalankan di server dari root aplikasi: ./deploy/deploy.sh
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

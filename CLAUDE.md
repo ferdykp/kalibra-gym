@@ -1,8 +1,8 @@
-# CLAUDE.md — GymPemula
+# CLAUDE.md — Kalibra
 
 ## Produk
 
-GymPemula adalah web app (PWA) pendamping 12 minggu pertama di gym untuk pemula total, berbahasa Indonesia. Aplikasi membuat program full body otomatis, mengkalibrasi beban awal, mencatat latihan (juga saat offline), dan menyesuaikan target dari data latihan dengan aturan yang jelas. Tidak ada AI di V1.
+Kalibra adalah web app (PWA) pendamping 12 minggu pertama di gym untuk pemula total, berbahasa Indonesia. Aplikasi membuat program full body otomatis, mengkalibrasi beban awal, mencatat latihan (juga saat offline), dan menyesuaikan target dari data latihan dengan aturan yang jelas. Tidak ada AI di V1.
 
 ## Dokumen (baca sebelum mengerjakan task)
 

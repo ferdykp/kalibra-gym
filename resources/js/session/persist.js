@@ -11,7 +11,7 @@ export function memoryStore() {
     };
 }
 
-export function idbStore(name = 'gympemula', idb = globalThis.indexedDB) {
+export function idbStore(name = 'kalibra', idb = globalThis.indexedDB) {
     let dbp = null;
     const open = () =>
         (dbp ??= new Promise((resolve, reject) => {

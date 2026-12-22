@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="hideNav">1</x-slot>
     <div class="mx-auto max-w-md pb-10">
-        <p class="eyebrow">GymPemula</p>
+        <p class="eyebrow">Kalibra</p>
         <h1 class="mt-2 text-3xl font-extrabold leading-tight">{{ __('onboarding.summary_title') }}</h1>
         @if ($capped)<p class="card card-pad mt-4 text-sm text-gray-300">{{ __('onboarding.frequency_capped', ['requested' => $capped]) }}</p>@endif
         <p class="mt-4 leading-relaxed text-gray-300">{{ __('onboarding.summary_phase1') }}</p>

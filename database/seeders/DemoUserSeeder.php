@@ -18,7 +18,7 @@ final class DemoUserSeeder extends Seeder
         if (app()->environment(['production', 'testing'])) {
             return;
         }
-        $user = User::firstOrCreate(['email' => 'demo@gympemula.test'], ['name' => 'Demo', 'password' => 'password', 'email_verified_at' => now()]);
+        $user = User::firstOrCreate(['email' => 'demo@kalibra.test'], ['name' => 'Demo', 'password' => 'password', 'email_verified_at' => now()]);
         if ($user->profile?->onboarded_at !== null) {
             return;
         }

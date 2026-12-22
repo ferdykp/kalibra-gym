@@ -1,11 +1,11 @@
 # 01 — Product Discovery
 
 Status: disepakati · 22 Desember 2026
-Nama kerja produk: **GymPemula** (nama sementara)
+Nama kerja produk: **Kalibra** (nama final)
 
 ## 1. Ringkasan keputusan
 
-GymPemula adalah web app (PWA) pendamping 12 minggu pertama di gym untuk pemula total. Aplikasi memberi panduan langkah demi langkah, dan programnya menyesuaikan otomatis dari data latihan.
+Kalibra adalah web app (PWA) pendamping 12 minggu pertama di gym untuk pemula total. Aplikasi memberi panduan langkah demi langkah, dan programnya menyesuaikan otomatis dari data latihan.
 
 | Aspek | Keputusan |
 | --- | --- |
@@ -40,7 +40,7 @@ Konsekuensi: personalisasi program yang rumit bernilai rendah di 8–12 minggu p
 
 Hevy, Strong, Fitbod, JEFIT, dan Alpha Progression sudah punya pencatatan set, timer, riwayat, library, program otomatis (Hevy Trainer, Fitbod, Alpha Progression), dan saran kenaikan beban. Fitur ini wajib ada tapi **bukan pembeda**.
 
-| Aspek | Kompetitor | GymPemula |
+| Aspek | Kompetitor | Kalibra |
 | --- | --- | --- |
 | Cara berpikir | Alat: pengguna memutuskan | Pendamping: aplikasi memandu langkah demi langkah |
 | Hari pertama | Langsung diberi program / diminta membuat routine | Orientasi: kenal mesin, belajar teknik, beban ringan |

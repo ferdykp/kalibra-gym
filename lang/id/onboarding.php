@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'disclaimer_title' => 'Sebelum mulai',
-    'disclaimer' => 'GymPemula membantu kamu berlatih dengan lebih terarah, tapi bukan pengganti pelatih atau tenaga medis. Kalau kamu punya kondisi kesehatan atau cedera, konsultasikan dengan dokter sebelum mulai.',
+    'disclaimer' => 'Kalibra membantu kamu berlatih dengan lebih terarah, tapi bukan pengganti pelatih atau tenaga medis. Kalau kamu punya kondisi kesehatan atau cedera, konsultasikan dengan dokter sebelum mulai.',
     'disclaimer_ok' => 'Saya mengerti',
     'step' => 'Langkah :n dari :total',
     'next' => 'Lanjut',

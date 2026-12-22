@@ -512,4 +512,4 @@ Aturan menulis:
 
 ## 7. Atribusi
 
-Halaman detail exercise dan halaman "Tentang" menampilkan: "Data dan gambar exercise dari free-exercise-db (public domain). Panduan Pemula ditulis oleh GymPemula." Status lisensi gambar dicek ulang sebelum komersialisasi.
+Halaman detail exercise dan halaman "Tentang" menampilkan: "Data dan gambar exercise dari free-exercise-db (public domain). Panduan Pemula ditulis oleh Kalibra." Status lisensi gambar dicek ulang sebelum komersialisasi.

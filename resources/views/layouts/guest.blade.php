@@ -14,14 +14,14 @@
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-        <meta name="apple-mobile-web-app-title" content="GymPemula">
+        <meta name="apple-mobile-web-app-title" content="Kalibra">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans">
         <div class="min-h-screen flex flex-col items-center justify-center px-5 py-10">
             <a href="/" class="flex flex-col items-center gap-3">
                 <x-application-logo class="h-16 w-16 shadow-glow rounded-2xl" />
-                <span class="text-2xl font-extrabold tracking-tight">Gym<span class="text-brand-400">Pemula</span></span>
+                <span class="text-2xl font-extrabold tracking-tight">Kali<span class="text-brand-400">bra</span></span>
             </a>
 
             <div class="card card-pad mt-8 w-full max-w-md">

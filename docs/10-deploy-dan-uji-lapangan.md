@@ -8,7 +8,7 @@ Catatan operasional untuk T8.5 dan T9.3. Berkas pendukung ada di `deploy/`.
 2. Salin `.env.example` → `.env`, isi: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://<domain>`, `APP_REGISTRATION_OPEN=false`, kredensial MySQL, `SESSION_SECURE_COOKIE=true`, `SESSION_SAME_SITE=lax`, `SANCTUM_STATEFUL_DOMAINS=<domain>`, `QUEUE_CONNECTION=database`, `LOG_CHANNEL=daily`, `LOG_DAILY_DAYS=14`, mailer sungguhan untuk reset password.
 3. `php artisan migrate --force && php artisan db:seed --force` (DemoUserSeeder otomatis dilewati di production), lalu `php artisan gym:import-exercises --images=active`.
 4. Deploy berikutnya: `deploy/deploy.sh`.
-5. Supervisor: `deploy/supervisor-gympemula-worker.conf`; cron: `deploy/crontab`.
+5. Supervisor: `deploy/supervisor-kalibra-worker.conf`; cron: `deploy/crontab`.
 6. Backup: `deploy/backup.sh` (02:00, simpan 14 hari + rclone offsite). Uji restore sebulan sekali: `deploy/restore-test.sh`.
 7. Pantau `/up` dengan uptime monitor eksternal. Staging: salinan dengan data uji di balik Cloudflare Access.
 

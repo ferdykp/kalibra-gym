@@ -159,7 +159,7 @@ Satu halaman aplikasi (tanpa reload) dengan sub-layar:
 | `offer.bodyweight_upgrade` | {exercise} sudah terasa ringan. Mau naik ke {alt}? |
 | `graduate.title` | Kamu menyelesaikan 12 minggu pertama! |
 | `doms.tip` | Pegal 1–3 hari setelah latihan itu normal, apalagi di minggu awal. Biasanya berkurang setelah beberapa sesi. |
-| `disclaimer` | GymPemula membantu kamu berlatih dengan lebih terarah, tapi bukan pengganti pelatih atau tenaga medis. Kalau kamu punya kondisi kesehatan atau cedera, konsultasikan dengan dokter sebelum mulai. |
+| `disclaimer` | Kalibra membantu kamu berlatih dengan lebih terarah, tapi bukan pengganti pelatih atau tenaga medis. Kalau kamu punya kondisi kesehatan atau cedera, konsultasikan dengan dokter sebelum mulai. |
 
 Pesan per `reason_code` ada di `02-workout-logic.md` bagian 8; semua teks disimpan di `lang/id/*.php`.
 

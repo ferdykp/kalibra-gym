@@ -203,7 +203,7 @@ Middleware `onboarded` mengarahkan pengguna yang belum selesai onboarding ke `/m
 
 | Environment | Domain | Catatan |
 | --- | --- | --- |
-| `local` | `gympemula.test` | SQLite/MySQL lokal, mail `log` |
+| `local` | `kalibra.test` | SQLite/MySQL lokal, mail `log` |
 | `staging` | `staging.<domain>` | Data uji, dilindungi Cloudflare Access |
 | `production` | `<domain>` | Registrasi ditutup di awal |
 

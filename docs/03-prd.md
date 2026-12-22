@@ -5,7 +5,7 @@ Bergantung pada: `01-product-discovery.md`, `02-workout-logic.md`
 
 ## 1. Tujuan V1
 
-Pemilik proyek, sebagai pemula total, bisa menjalani 12 minggu pertama di gym hanya dengan GymPemula: tahu apa yang dilakukan di setiap sesi, memakai beban yang aman, dan melihat kemajuannya.
+Pemilik proyek, sebagai pemula total, bisa menjalani 12 minggu pertama di gym hanya dengan Kalibra: tahu apa yang dilakukan di setiap sesi, memakai beban yang aman, dan melihat kemajuannya.
 
 ### Ukuran keberhasilan (pemakaian pribadi, 12 minggu)
 

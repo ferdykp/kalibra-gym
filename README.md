@@ -1,4 +1,4 @@
-# GymPemula
+# Kalibra
 
 Pendamping 12 minggu pertama di gym untuk pemula. Web app (PWA) Laravel.
 
@@ -40,4 +40,4 @@ Setelah selesai, jalankan semua test dan laporkan sesuai format di CLAUDE.md.
 
 ## Atribusi
 
-Data dan gambar exercise: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense / public domain). Panduan Pemula ditulis untuk GymPemula.
+Data dan gambar exercise: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense / public domain). Panduan Pemula ditulis untuk Kalibra.
