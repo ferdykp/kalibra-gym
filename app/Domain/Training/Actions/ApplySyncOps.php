@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
  */
 final class ApplySyncOps
 {
-    public function __construct(private FinishSession $finish, private SwapExercise $swap, private EvaluateSession $evaluate) {}
+    public function __construct(private FinishSession $finish, private SwapExercise $swap, private EvaluateSession $evaluate, private CancelSession $cancel) {}
 
     /**
      * @param  list<array{op_id: string, type: string, at: string, payload?: array<string, mixed>}>  $ops
@@ -57,8 +57,12 @@ final class ApplySyncOps
             'preference_set' => $this->preferenceSet($session, $p),
             'cardio_logged' => $this->cardioLogged($session, $p),
             'session_finished' => $this->sessionFinished($session, $p, $at),
+            'session_cancelled' => $this->sessionCancelled($session),
             default => throw ValidationException::withMessages(['type' => "Tipe op tidak dikenal: {$op['type']}"]),
         };
+        if ($op['type'] === 'session_cancelled') { // sesi sudah terhapus: tidak ada catatan op yang bisa disimpan
+            return ['op_id' => $op['op_id'], 'result' => 'applied', 'cancelled' => true];
+        }
         $result = ($extra['skipped'] ?? false) ? 'skipped' : 'applied';
         unset($extra['skipped']);
         DB::table('session_sync_ops')->insert(['op_id' => $op['op_id'], 'workout_session_id' => $session->id, 'type' => $op['type'], 'result' => $result, 'processed_at' => now()]);
@@ -197,6 +201,14 @@ final class ApplySyncOps
             ?? throw ValidationException::withMessages(['exercise_id' => 'Cardio tidak ada di sesi ini']);
         $minutes = (int) Validator::make($p, ['minutes' => 'required|integer|between:0,300'])->validate()['minutes'];
         $se->update(['cardio_minutes' => $minutes, 'status' => 'done']);
+
+        return [];
+    }
+
+    /** @return array<string, mixed> */
+    private function sessionCancelled(WorkoutSession $session): array
+    {
+        $this->cancel->handle($session);
 
         return [];
     }

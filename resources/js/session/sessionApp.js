@@ -21,6 +21,7 @@ export function createSessionApp(cfg, deps = {}) {
         homeUrl: cfg.homeUrl,
         loading: true,
         error: null,
+        cancelled: false,
         snap: null,
         idx: 0,
         warmupDone: false,
@@ -115,6 +116,7 @@ export function createSessionApp(cfg, deps = {}) {
         },
 
         async save() {
+            if (this.cancelled) return;
             await store.put({
                 uuid: this.uuid, snapshot: JSON.parse(JSON.stringify(this.snap)), ops: this._queue.toJSON(), idx: this.idx,
                 warmupDone: this.warmupDone, rest: this.rest, calib: this.calib, summary: this.summary, updatedAt: now(),
@@ -148,6 +150,9 @@ export function createSessionApp(cfg, deps = {}) {
         get isLastExercise() { return this.exercises.slice(this.idx + 1).every((e) => !isOpen(e)); },
         get isWeighted() { return !!this.ex && isWeighted(this.ex); },
         get unlogged() { return unloggedSets(this.exercises); },
+        get loggedSetCount() { return this.exercises.reduce((n, e) => n + e.sets.length, 0); },
+        /** Batal hanya boleh kalau belum ada data sama sekali (sama dengan aturan CancelSession di server). */
+        get canCancel() { return this.exercises.every((e) => e.sets.length === 0 && e.status === 'pending' && e.calibrated_weight_kg == null); },
         get warmupHint() {
             return this.ex ? warmupWeight(this.ex, (w) => roundDown(w, this.ex.step_kg ?? 1, this.ex.min_kg ?? 0)) : null;
         },
@@ -183,6 +188,7 @@ export function createSessionApp(cfg, deps = {}) {
                 }
                 return last;
             } catch (e) {
+                if (e.status === 404) this._gone = true; // sesi sudah dihapus di server (dibatalkan)
                 this.failures++;
                 if (e.status === 401 || e.status === 403) this.error = this.t.load_failed;
                 else this.scheduleSync(backoffDelay(this.failures));
@@ -378,6 +384,30 @@ export function createSessionApp(cfg, deps = {}) {
             this.enqueue('cardio_logged', { exercise_id: this.ex.exercise.id, minutes: Number(minutes) });
             this.ex.cardio_minutes = Number(minutes);
             this.nextExercise();
+        },
+
+        // ---------- akhiri / batalkan ----------
+        openEnd() { this.sheet = 'end'; },
+        /** "Akhiri dan simpan": menutup sesi dengan data yang sudah ada. */
+        endAndSave() { this.sheet = null; this.requestFinish(); },
+        /** "Batalkan sesi": menghapus sesi tanpa jejak. Butuh koneksi karena server yang menghapus. */
+        async cancelSession() {
+            if (!this.canCancel) return this.notify(this.t.cancel_blocked);
+            if (!this.online) return this.notify(this.t.cancel_offline);
+            this.sheet = null;
+            const op = this.enqueue('session_cancelled', {});
+            const last = await this.flushNow();
+            const done = this._gone || last?.results?.some((r) => r.op_id === op.op_id && r.result === 'applied');
+            if (!done) {
+                this._queue.ack([op.op_id]); // gagal: jangan biarkan op batal tertinggal di antrean
+                this.pendingOps = this._queue.size;
+                await this.save();
+                return this.notify(this.t.cancel_failed);
+            }
+            await store.delete(this.uuid);
+            this.cancelled = true;
+            clearTimeout(this._syncTimer);
+            (deps.navigate ?? ((u) => window.location.assign(u)))(this.homeUrl);
         },
 
         // ---------- selesai ----------

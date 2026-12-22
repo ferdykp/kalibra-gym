@@ -169,3 +169,51 @@ test('halaman sesi hanya untuk pemilik', function () {
     $this->get('/sesi/'.$snap['session']['uuid'])->assertOk();
     $this->actingAs(makeUser())->get('/sesi/'.$snap['session']['uuid'])->assertForbidden();
 });
+
+test('batalkan sesi baru: sesi dihapus, urutan A/B tidak bergeser, bisa mulai lagi', function () {
+    $snap = startApi($this);
+    $uuid = $snap['session']['uuid'];
+    $res = $this->postJson("/api/sessions/{$uuid}/sync", ['ops' => [op('session_cancelled')]])->assertOk()->json();
+
+    expect($res['session']['status'])->toBe('cancelled')->and($res['results'][0]['result'])->toBe('applied');
+    expect(WorkoutSession::where('uuid', $uuid)->exists())->toBeFalse()->and(SessionExercise::count())->toBe(0);
+    expect($this->program->fresh()->next_sequence_no)->toBe(1)->and($this->program->fresh()->counted_sessions)->toBe(0);
+
+    // kirim ulang op yang sama (klien belum tahu) → 404, bukan error server
+    $this->postJson("/api/sessions/{$uuid}/sync", ['ops' => [op('session_cancelled')]])->assertNotFound();
+    expect(startApi($this)['session']['type'])->toBe('A');
+});
+
+test('batalkan sesi ditolak kalau sudah ada set, kalibrasi, atau exercise dilewati', function () {
+    foreach ([
+        fn ($e) => workSet($e[0]['id'], 1, 20, 10),
+        fn ($e) => op('calibration_completed', ['session_exercise_id' => $e[0]['id'], 'working_weight_kg' => 20.0]),
+        fn ($e) => op('exercise_skipped', ['session_exercise_id' => $e[0]['id'], 'reason' => 'user']),
+    ] as $make) {
+        $snap = startApi($this);
+        $uuid = $snap['session']['uuid'];
+        $this->postJson("/api/sessions/{$uuid}/sync", ['ops' => [$make($snap['exercises'])]])->assertOk();
+        $this->postJson("/api/sessions/{$uuid}/sync", ['ops' => [op('session_cancelled')]])->assertStatus(422);
+        expect(WorkoutSession::where('uuid', $uuid)->exists())->toBeTrue();
+        $this->postJson("/api/sessions/{$uuid}/sync", ['ops' => [op('session_finished')]])->assertOk(); // tutup supaya bisa mulai lagi
+    }
+});
+
+test('batalkan sesi milik pengguna lain ditolak 403 dan sesi selesai tidak bisa dibatalkan', function () {
+    $snap = startApi($this);
+    $uuid = $snap['session']['uuid'];
+    $this->actingAs(makeUser())->postJson("/api/sessions/{$uuid}/sync", ['ops' => [op('session_cancelled')]])->assertForbidden();
+    expect(WorkoutSession::where('uuid', $uuid)->exists())->toBeTrue();
+
+    $this->actingAs($this->user)->postJson("/api/sessions/{$uuid}/sync", ['ops' => [op('session_finished')]])->assertOk();
+    $this->postJson("/api/sessions/{$uuid}/sync", ['ops' => [op('session_cancelled')]])->assertStatus(422);
+    expect(WorkoutSession::where('uuid', $uuid)->exists())->toBeTrue();
+});
+
+test('akhiri latihan lebih awal menyimpan data dan memajukan urutan', function () {
+    $snap = startApi($this);
+    $e = $snap['exercises'][0];
+    $res = $this->postJson("/api/sessions/{$snap['session']['uuid']}/sync", ['ops' => [workSet($e['id'], 1, 20, 10), op('session_finished')]])->assertOk()->json();
+    expect($res['session']['status'])->toBe('finished')->and($res['summary']['counted'])->toBeFalse();
+    expect($this->program->fresh()->next_sequence_no)->toBe(2);
+});

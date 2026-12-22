@@ -22,6 +22,7 @@
                     </li>
                 </template>
             </ol>
+            <button type="button" class="btn-ghost mb-4 w-full" x-show="snap && !finished" @click="openEnd()">{{ __('session.end_open') }}</button>
             <div class="text-xs leading-relaxed text-gray-500" aria-live="polite">
                 <p x-show="!online" class="font-semibold text-warn-300" x-text="t.offline"></p>
                 <p x-show="pendingOps > 0" x-text="t.pending.replace(':n', pendingOps)"></p>
@@ -37,6 +38,7 @@
                     <p class="truncate text-sm font-semibold" x-show="screen === 'exercise' || screen === 'calibration' || screen === 'cardio'" x-text="t.exercise_of.replace(':a', idx + 1).replace(':b', total)"></p>
                     <p class="num text-xs text-gray-400" x-show="snap" x-text="elapsed"></p>
                 </div>
+                <button type="button" class="chip !min-h-[34px] !px-3 text-xs" x-show="snap && !finished" @click="openEnd()">{{ __('session.end_open') }}</button>
                 <div class="text-right text-[11px] leading-tight text-gray-400" aria-live="polite">
                     <p x-show="!online" class="font-semibold text-warn-300" x-text="t.offline"></p>
                     <p x-show="pendingOps > 0" x-text="t.pending.replace(':n', pendingOps)"></p>
@@ -301,6 +303,31 @@
                     </template>
                     <p x-show="ex && !ex.exercise.guide" class="text-gray-300" x-text="t.guide_none"></p>
                     <button class="btn-ghost w-full" @click="sheet = null" x-text="t.close"></button>
+                </div>
+
+                <div x-show="sheet === 'end'" x-cloak class="space-y-4">
+                    <div>
+                        <p class="display text-3xl" x-text="t.end_title"></p>
+                        <p class="mt-1 text-sm text-gray-400" x-text="loggedSetCount ? t.end_logged.replace(':n', loggedSetCount) : t.end_none"></p>
+                    </div>
+                    <div>
+                        <button class="w-full" :class="canCancel && !loggedSetCount ? 'btn-ghost' : 'btn-primary'" @click="endAndSave()" x-text="t.end_save"></button>
+                        <p class="mt-1.5 text-xs text-gray-500" x-text="t.end_save_hint"></p>
+                    </div>
+                    <div x-show="canCancel">
+                        <button class="w-full" :class="loggedSetCount ? 'btn-ghost' : 'btn-primary'" @click="sheet = 'cancel_confirm'" x-text="t.end_cancel"></button>
+                        <p class="mt-1.5 text-xs text-gray-500" x-text="t.end_cancel_hint"></p>
+                    </div>
+                    <button class="btn-quiet w-full" @click="sheet = null" x-text="t.end_back"></button>
+                </div>
+
+                <div x-show="sheet === 'cancel_confirm'" x-cloak class="space-y-4">
+                    <p class="display text-3xl" x-text="t.end_cancel_confirm_title"></p>
+                    <p class="text-gray-300" x-text="t.end_cancel_confirm_body"></p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="btn-ghost" @click="sheet = 'end'" x-text="t.end_back"></button>
+                        <button class="btn bg-warn-500/20 text-warn-200 border border-warn-400/50" @click="cancelSession()" x-text="t.end_cancel_yes"></button>
+                    </div>
                 </div>
 
                 <div x-show="sheet === 'confirm_finish'" x-cloak class="space-y-4">

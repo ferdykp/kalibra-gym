@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { memoryStore } from './persist.js';
 import { createSessionApp } from './sessionApp.js';
 
-const t = { cal_try: 'Percobaan :n', rest_next: 'Berikutnya: set :n — :weight kg × :reps', load_failed: 'x', swap_offline: 'offline', summary_interim_title: 'Sesi selesai' };
+const t = { cancel_offline: 'offline', cancel_blocked: 'blocked', cancel_failed: 'gagal', cal_try: 'Percobaan :n', rest_next: 'Berikutnya: set :n — :weight kg × :reps', load_failed: 'x', swap_offline: 'offline', summary_interim_title: 'Sesi selesai' };
 
 const snapshot = () => ({
     session: { uuid: 'u1', status: 'in_progress', type: 'A', phase: 1, started_at: new Date(0).toISOString() },
@@ -21,6 +21,61 @@ async function make(over = {}) {
     await app.init();
     return { app, sent, advance: (ms) => (clock += ms) };
 }
+
+describe('akhiri dan batalkan sesi', () => {
+    it('batal diizinkan hanya sebelum ada data', async () => {
+        const { app } = await make();
+        expect(app.canCancel).toBe(true);
+        app.finishWarmup();
+        app.calibManual();
+        app.calibManualSave();
+        expect(app.canCancel).toBe(false); // sudah ada beban kalibrasi
+    });
+
+    it('batalkan sesi: kirim op, hapus data lokal, kembali ke Beranda', async () => {
+        const store = memoryStore();
+        const sent = [];
+        const api = { getSession: async () => snapshot(), sync: async (_u, ops) => { sent.push(...ops); return { results: ops.map((o) => ({ op_id: o.op_id, result: 'applied' })), session: { status: 'cancelled', evaluated: false }, summary: null }; } };
+        let went = null;
+        const app = createSessionApp({ uuid: 'u1', homeUrl: '/beranda', t: { ...t, cancel_blocked: 'x', cancel_offline: 'x', cancel_failed: 'x' }, noTimers: true }, { api, store, now: () => 1_000_000, online: true, navigate: (u) => (went = u) });
+        await app.init();
+        await app.cancelSession();
+        expect(sent.map((o) => o.type)).toEqual(['session_cancelled']);
+        expect(went).toBe('/beranda');
+        expect(await store.get('u1')).toBeNull();
+    });
+
+    it('batal ditolak offline dan saat sudah ada set', async () => {
+        const { app } = await make();
+        app.online = false;
+        await app.cancelSession();
+        expect(app.toast).toBe('offline');
+        expect(app.pendingOps).toBe(0);
+        app.online = true;
+        app.ex.sets.push({ uuid: 'x', kind: 'working', set_no: 1, reps: 10 });
+        await app.cancelSession();
+        expect(app.canCancel).toBe(false);
+    });
+
+    it('sesi sudah hilang di server (404) dianggap batal selesai', async () => {
+        const store = memoryStore();
+        const api = { getSession: async () => snapshot(), sync: async () => { const e = new Error('HTTP 404'); e.status = 404; throw e; } };
+        let went = null;
+        const app = createSessionApp({ uuid: 'u1', homeUrl: '/beranda', t, noTimers: true }, { api, store, now: () => 1_000_000, online: true, navigate: (u) => (went = u) });
+        await app.init();
+        await app.cancelSession();
+        expect(went).toBe('/beranda');
+    });
+
+    it('akhiri dan simpan: menutup sheet lalu menyelesaikan sesi (konfirmasi bila ada set belum dicatat)', async () => {
+        const { app } = await make();
+        app.finishWarmup();
+        app.openEnd();
+        expect(app.sheet).toBe('end');
+        app.endAndSave();
+        expect(app.sheet).toBe('confirm_finish');
+    });
+});
 
 describe('sessionApp', () => {
     it('mulai dari pemanasan, lalu kalibrasi untuk exercise tanpa beban', async () => {

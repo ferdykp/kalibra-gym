@@ -41,6 +41,9 @@ final class SessionController extends Controller
             'ops.*.payload' => 'nullable|array',
         ]);
         $results = $apply->handle($session, $data['ops']);
+        if (! WorkoutSession::whereKey($session->id)->exists()) { // dibatalkan
+            return response()->json(['results' => $results, 'session' => ['status' => 'cancelled', 'evaluated' => false], 'summary' => null]);
+        }
         $session->refresh();
 
         return response()->json([
