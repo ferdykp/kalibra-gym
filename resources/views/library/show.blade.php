@@ -10,6 +10,10 @@
     <div x-data="{ term: null }" @term.window="term = $event.detail" @keydown.escape.window="term = null" class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
         {{-- Media + meta --}}
         <div class="space-y-6 lg:sticky lg:top-32 lg:self-start">
+            @php $urls = $exercise->images->map(fn ($i) => $i->url())->filter()->values()->all(); @endphp
+            @if (count($urls) >= 2)
+                <div><p class="eyebrow mb-2">{{ __('library.animate') }}</p><x-exercise-motion :images="$urls" :alt="$exercise->displayName()" class="card" /></div>
+            @endif
             <div class="grid grid-cols-2 gap-3">
                 @foreach ([0 => 'start', 1 => 'end'] as $pos => $key)
                     @php $img = $exercise->images->firstWhere('position', $pos)?->url(); @endphp

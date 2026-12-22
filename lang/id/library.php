@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 return [
     'title' => 'Library',
-    'search' => 'Cari exercise…',
+    'search' => 'Cari nama atau otot, mis. dada…',
+    'mine' => 'Bisa dengan alatku',
+    'animate' => 'Gerakan',
     'guide_badge' => 'Panduan Pemula',
     'guide_only' => 'Panduan Pemula saja',
     'muscle' => 'Otot',

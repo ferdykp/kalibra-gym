@@ -29,8 +29,9 @@
                                         @endif
                                         <span class="text-gray-500">{{ $e->measure_type === 'weight_reps' ? '· ' : '' }}{{ __('program.rest', ['s' => $e->rest_seconds]) }}</span>
                                     </p>
+                                    @if (! empty($notes[$e->exercise_id]))<p class="mt-1 truncate text-xs text-brand-100/80">✎ {{ $notes[$e->exercise_id] }}</p>@endif
                                 </div>
-                                <button type="button" class="chip h-11 w-11 justify-center px-0" aria-label="{{ __('program.menu') }}" @click="item = @js(['id' => $e->id, 'name' => $e->exercise->displayName(), 'weighted' => $e->measure_type === 'weight_reps', 'step' => $e->step_kg]); alt = @js($row['alternatives']); sheet = 'menu'">⋯</button>
+                                <button type="button" class="chip h-11 w-11 justify-center px-0" aria-label="{{ __('program.menu') }}" @click="item = @js(['id' => $e->id, 'name' => $e->exercise->displayName(), 'weighted' => $e->measure_type === 'weight_reps', 'step' => $e->step_kg, 'note' => $notes[$e->exercise_id] ?? '', 'progress' => route('progress.exercise', $e->exercise)]); alt = @js($row['alternatives']); sheet = 'menu'">⋯</button>
                             </li>
                         @endforeach
                     </ul>
@@ -68,6 +69,8 @@
                     <button type="button" class="btn-ghost justify-start" @click="sheet = 'swap'">{{ __('program.swap') }}</button>
                     <button type="button" class="btn-ghost justify-start" x-show="item?.weighted" @click="sheet = 'step'">{{ __('program.step') }}</button>
                     <button type="button" class="btn-ghost justify-start" @click="sheet = 'history'">{{ __('program.history') }}</button>
+                    <button type="button" class="btn-ghost justify-start" @click="sheet = 'note'">{{ __('program.note') }}</button>
+                    <a :href="item?.progress" class="btn-ghost justify-start">{{ __('program.progress_link') }}</a>
                     <button type="button" class="btn-quiet" @click="sheet = null">{{ __('program.close') }}</button>
                 </div>
 
@@ -93,6 +96,13 @@
                     @csrf
                     <p class="text-sm text-gray-400">{{ __('program.step_hint') }}</p>
                     <input type="number" name="step_kg" step="0.5" min="0.5" max="25" :value="item?.step" class="field mt-3" inputmode="decimal">
+                    <button class="btn-primary mt-4 w-full">{{ __('program.save') }}</button>
+                </form>
+
+                <form x-show="sheet === 'note'" x-cloak method="POST" :action="`{{ url('program/exercises') }}/${item?.id}/note`" class="mt-4">
+                    @csrf
+                    <p class="text-sm text-gray-400">{{ __('program.note_hint') }}</p>
+                    <textarea name="note" maxlength="280" rows="3" class="field mt-3 min-h-[96px] py-3" x-text="item?.note"></textarea>
                     <button class="btn-primary mt-4 w-full">{{ __('program.save') }}</button>
                 </form>
 

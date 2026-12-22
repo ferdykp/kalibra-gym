@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Equipment;
 use App\Models\User;
 use Database\Seeders\BeginnerGuideSeeder;
 use Database\Seeders\EquipmentSeeder;
@@ -28,7 +29,7 @@ test('library menampilkan 30 per halaman dengan panduan lebih dulu', function ()
 
 test('pencarian dan filter panduan saja', function () {
     $this->get('/library?q=leg+press')->assertOk()->assertSee('Leg press');
-    expect($this->get('/library?guide=1')->viewData('exercises')->total())->toBe(10);
+    expect($this->get('/library?guide=1')->viewData('exercises')->total())->toBe(43);
     $this->get('/library?q=zzzzzz')->assertSee('Tidak ada yang cocok');
 });
 
@@ -47,4 +48,18 @@ test('kamus menampilkan semua istilah', function () {
 test('library butuh login', function () {
     auth()->logout();
     $this->get('/library')->assertRedirect('/login');
+});
+
+test('cari dengan nama otot berbahasa Indonesia', function () {
+    $dada = $this->get('/library?q=dada')->assertOk()->viewData('exercises');
+    expect($dada->total())->toBeGreaterThan(20)->and($dada->getCollection()->pluck('name_en')->implode(' '))->toMatch('/Press|Fly|Push/i');
+    expect($this->get('/library?q=pantat')->viewData('exercises')->total())->toBeGreaterThan(5);
+    $this->get('/library?q=leg+press')->assertSee('Leg press');
+});
+
+test('filter "Bisa dengan alatku" hanya menampilkan kategori yang dimiliki', function () {
+    $user = auth()->user();
+    $user->equipment()->sync(Equipment::whereIn('code', ['dumbbells'])->pluck('id'));
+    $cats = $this->get('/library?mine=1')->viewData('exercises')->getCollection()->pluck('equipment_category')->unique()->values()->all();
+    expect($cats)->each->toBeIn(['Tanpa alat', 'Dumbbell']);
 });

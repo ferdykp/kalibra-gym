@@ -217,3 +217,33 @@ test('akhiri latihan lebih awal menyimpan data dan memajukan urutan', function (
     expect($res['session']['status'])->toBe('finished')->and($res['summary']['counted'])->toBeFalse();
     expect($this->program->fresh()->next_sequence_no)->toBe(2);
 });
+
+test('catatan exercise lewat sync dan halaman Program; muncul di snapshot sesi', function () {
+    $snap = startApi($this);
+    $exId = $snap['exercises'][0]['exercise']['id'];
+    $this->postJson("/api/sessions/{$snap['session']['uuid']}/sync", ['ops' => [op('note_set', ['exercise_id' => $exId, 'note' => 'Kursi posisi 4'])]])->assertOk();
+    expect($this->getJson("/api/sessions/{$snap['session']['uuid']}")->json('exercises.0.note'))->toBe('Kursi posisi 4');
+
+    $pe = $this->program->exercises()->where('exercise_id', $exId)->first();
+    $this->post("/program/exercises/{$pe->id}/note", ['note' => ''])->assertRedirect('/program');
+    expect($this->user->exerciseNotes()->count())->toBe(0);
+    $this->post("/program/exercises/{$pe->id}/note", ['note' => 'Pegangan lebar'])->assertRedirect('/program');
+    $this->get('/program')->assertSee('Pegangan lebar');
+    $this->actingAs(makeUser())->post("/program/exercises/{$pe->id}/note", ['note' => 'x'])->assertForbidden();
+});
+
+test('ringkasan berisi sesi berikutnya dan perbandingan dengan sesi sebelumnya', function () {
+    $run = function (float $kg, int $reps) {
+        $snap = startApi($this);
+        $e = collect($snap['exercises'])->firstWhere('exercise.name', 'Plank') ?? $snap['exercises'][4];
+        $ops = [workSet($e['id'], 1, 0, $reps), workSet($e['id'], 2, 0, $reps), op('session_finished')];
+
+        return $this->postJson("/api/sessions/{$snap['session']['uuid']}/sync", ['ops' => $ops])->assertOk()->json('summary');
+    };
+    $run(0, 20);
+    WorkoutSession::query()->update(['started_at' => now()->subDays(2)]);
+    $this->program->refresh()->update(['next_sequence_no' => 3]);
+    $sum = $run(0, 30);
+    expect($sum['next']['name'])->toBe('Full Body 2')
+        ->and(collect($sum['comparisons'])->firstWhere('name', 'Plank')['reps_delta'])->toBe(20);
+});

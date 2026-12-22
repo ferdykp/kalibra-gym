@@ -57,7 +57,17 @@ class Exercise extends Model
     }
 
     /** FULLTEXT di MySQL, LIKE di driver lain (SQLite untuk test/lokal). */
+    /** Sinonim sehari-hari → kode otot sumber (pencarian berbahasa Indonesia). */
+    public const MUSCLE_SYNONYMS = [
+        'pantat' => ['glutes'], 'bokong' => ['glutes'], 'abs' => ['abdominals'], 'sixpack' => ['abdominals'], 'perut' => ['abdominals'],
+        'dada' => ['chest'], 'bahu' => ['shoulders'], 'pundak' => ['shoulders', 'traps'], 'punggung' => ['lats', 'middle back', 'lower back', 'traps'],
+        'sayap' => ['lats'], 'kaki' => ['quadriceps', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors'], 'paha' => ['quadriceps', 'hamstrings', 'adductors', 'abductors'],
+        'betis' => ['calves'], 'lengan' => ['biceps', 'triceps', 'forearms'], 'bisep' => ['biceps'], 'trisep' => ['triceps'], 'tangan' => ['biceps', 'triceps', 'forearms'],
+    ];
+
     /**
+     * Cari nama (Indonesia/Inggris) atau otot ("dada", "paha", "perut"). FULLTEXT di MySQL, LIKE di driver lain.
+     *
      * @param  Builder<Exercise>  $q
      * @return Builder<Exercise>
      */
@@ -67,11 +77,17 @@ class Exercise extends Model
         if ($term === '') {
             return $q;
         }
-        if (DB::getDriverName() === 'mysql') {
-            return $q->whereRaw('MATCH(name_en, name_id) AGAINST (? IN BOOLEAN MODE)', [$term.'*']);
-        }
         $like = '%'.addcslashes($term, '%_\\').'%';
+        $codes = self::MUSCLE_SYNONYMS[mb_strtolower($term)] ?? [];
 
-        return $q->where(fn (Builder $w) => $w->where('name_en', 'like', $like)->orWhere('name_id', 'like', $like));
+        return $q->where(function (Builder $w) use ($term, $like, $codes) {
+            if (DB::getDriverName() === 'mysql') {
+                $w->whereRaw('MATCH(name_en, name_id) AGAINST (? IN BOOLEAN MODE)', [$term.'*']);
+            } else {
+                $w->where('name_en', 'like', $like)->orWhere('name_id', 'like', $like);
+            }
+            $w->orWhereHas('muscles', fn (Builder $m) => $m->where('exercise_muscle.role', 'primary')
+                ->where(fn (Builder $mm) => $mm->where('muscles.name_id', 'like', $like)->orWhere('muscles.group', 'like', $like)->orWhereIn('muscles.code', $codes)));
+        });
     }
 }

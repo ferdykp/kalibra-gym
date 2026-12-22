@@ -27,6 +27,7 @@ Route::middleware(['auth', 'onboarded'])->group(function () {
     Route::post('program/fase-dibaca', [ProgramController::class, 'phaseSeen'])->name('program.phase.seen');
     Route::post('program/exercises/{programExercise}/swap', [ProgramController::class, 'swap'])->name('program.swap');
     Route::post('program/exercises/{programExercise}/step', [ProgramController::class, 'step'])->name('program.step');
+    Route::post('program/exercises/{programExercise}/note', [ProgramController::class, 'note'])->name('program.note');
     Route::post('offers/{offer}/respond', [OfferController::class, 'respond'])->name('offers.respond');
     Route::post('sesi/mulai', [SessionController::class, 'start'])->middleware('throttle:session-start')->name('session.start');
     Route::get('sesi/{session}', [SessionController::class, 'show'])->name('session.show');

@@ -32,6 +32,10 @@
                     <select name="level" class="field mt-1.5 normal-case tracking-normal"><option value="">{{ __('library.all') }}</option>@foreach (__('library.levels') as $k => $label)<option value="{{ $k }}" @selected((int) ($filters['level'] ?? 0) === $k)>{{ $label }}</option>@endforeach</select>
                 </label>
                 <label class="flex min-h-[44px] cursor-pointer items-center gap-3 text-sm">
+                    <input type="checkbox" name="mine" value="1" @checked(! empty($filters['mine'])) class="h-5 w-5 rounded-md border-white/20 bg-white/5 text-brand-400 focus:ring-brand-300">
+                    {{ __('library.mine') }}
+                </label>
+                <label class="flex min-h-[44px] cursor-pointer items-center gap-3 text-sm">
                     <input type="checkbox" name="guide" value="1" @checked(! empty($filters['guide'])) class="h-5 w-5 rounded-md border-white/20 bg-white/5 text-brand-400 focus:ring-brand-300">
                     {{ __('library.guide_only') }}
                 </label>

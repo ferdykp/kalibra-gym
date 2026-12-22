@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { memoryStore } from './persist.js';
 import { createSessionApp } from './sessionApp.js';
 
-const t = { cancel_offline: 'offline', cancel_blocked: 'blocked', cancel_failed: 'gagal', cal_try: 'Percobaan :n', rest_next: 'Berikutnya: set :n — :weight kg × :reps', load_failed: 'x', swap_offline: 'offline', summary_interim_title: 'Sesi selesai' };
+const t = { deferred: 'dipindah', plates_side: 'Per sisi: :plates kg', plates_bar: 'batang', plates_rest: '(+:kg)', cancel_offline: 'offline', cancel_blocked: 'blocked', cancel_failed: 'gagal', cal_try: 'Percobaan :n', rest_next: 'Berikutnya: set :n — :weight kg × :reps', load_failed: 'x', swap_offline: 'offline', summary_interim_title: 'Sesi selesai' };
 
 const snapshot = () => ({
     session: { uuid: 'u1', status: 'in_progress', type: 'A', phase: 1, started_at: new Date(0).toISOString() },
@@ -218,5 +218,63 @@ describe('tur sesi pertama', () => {
         const app = createSessionApp({ uuid: 'u1', t, noTimers: true }, { api: { getSession: async () => snap, sync: async () => ({ results: [] }) }, store: memoryStore(), now: () => 1, online: true });
         await app.init();
         expect(app.screen).toBe('warmup');
+    });
+});
+
+describe('gym nyata', () => {
+    async function ready() {
+        const r = await make();
+        r.app.finishWarmup();
+        r.app.calibManual();
+        r.app.calibManualSave();
+        r.app.calibContinue();
+        return r;
+    }
+
+    it('kerjakan nanti: exercise pindah ke akhir urutan', async () => {
+        const { app } = await ready();
+        const first = app.ex.exercise.name;
+        app.deferExercise();
+        expect(app.ex.exercise.name).not.toBe(first);
+        expect(app.exercises.at(-1).exercise.name).toBe(first);
+    });
+
+    it('lompat lewat daftar hanya ke exercise yang belum selesai', async () => {
+        const { app } = await ready();
+        app.goTo(1);
+        expect(app.idx).toBe(1);
+        app.exercises[0].status = 'done';
+        app.goTo(0);
+        expect(app.idx).toBe(1);
+    });
+
+    it('catatan tersimpan lokal dan dikirim sebagai op note_set', async () => {
+        const { app, sent } = await ready();
+        app.openNote();
+        app.noteDraft = 'Kursi posisi 4';
+        app.saveNote();
+        expect(app.ex.note).toBe('Kursi posisi 4');
+        await app.flushNow();
+        expect(sent.at(-1)).toMatchObject({ type: 'note_set', payload: { note: 'Kursi posisi 4' } });
+    });
+
+    it('tombol tahan menambah berulang lalu berhenti', async () => {
+        const { app } = await ready();
+        vi.useFakeTimers();
+        const start = app.draft.reps;
+        app.hold(() => app.adjustReps(1));
+        vi.advanceTimersByTime(400 + 90 * 3);
+        app.release();
+        vi.advanceTimersByTime(1000);
+        expect(app.draft.reps).toBe(start + 4);
+        vi.useRealTimers();
+    });
+
+    it('piringan barbell tampil hanya untuk barbell', async () => {
+        const { app } = await ready();
+        expect(app.plateText).toBe('');
+        app.ex.load_type = 'barbell';
+        app.draft.weight = 42.5;
+        expect(app.plateText).toContain('10');
     });
 });

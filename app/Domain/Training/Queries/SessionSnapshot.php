@@ -5,23 +5,30 @@ declare(strict_types=1);
 namespace App\Domain\Training\Queries;
 
 use App\Domain\Program\Actions\SwapExercise;
+use App\Domain\Program\Queries\WeekSchedule;
 use App\Models\Adjustment;
 use App\Models\Exercise;
 use App\Models\Program;
 use App\Models\SessionExercise;
 use App\Models\SlotCandidate;
 use App\Models\WorkoutSession;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 
 /** Snapshot JSON untuk klien Sesi Aktif (06 §5.1) dan ringkasan sesi (US-23). */
 final class SessionSnapshot
 {
-    public function __construct(private SwapExercise $swap) {}
+    /** @var array<int, string> */
+    private array $notes = [];
+
+    public function __construct(private SwapExercise $swap, private WeekSchedule $schedule) {}
 
     /** @return array<string, mixed> */
     public function toArray(WorkoutSession $s): array
     {
         $s->load(['exercises.exercise.images', 'exercises.exercise.guide', 'exercises.sets', 'exercises.programExercise']);
         $program = $s->program()->with('user')->firstOrFail();
+        $this->notes = $program->user->exerciseNotes()->pluck('note', 'exercise_id')->all();
 
         return [
             'session' => [
@@ -61,7 +68,7 @@ final class SessionSnapshot
             'sets_planned' => $e->sets_planned, 'rep_min' => $e->rep_min, 'rep_max' => $e->rep_max, 'target_weight_kg' => $e->target_weight_kg,
             'target_reps' => $e->target_reps, 'rest_seconds' => $e->rest_seconds, 'warmup_sets' => $e->warmup_sets,
             'needs_calibration' => $e->needs_calibration, 'calibrated_weight_kg' => $e->calibrated_weight_kg, 'cardio_minutes' => $e->cardio_minutes,
-            'is_pr' => $e->is_pr, 'performed_weight_kg' => $e->performed_weight_kg,
+            'is_pr' => $e->is_pr, 'performed_weight_kg' => $e->performed_weight_kg, 'note' => $this->notes[$e->exercise_id] ?? null,
             'sets' => $e->sets->map(fn ($l) => [
                 'uuid' => $l->uuid, 'set_no' => $l->set_no, 'kind' => $l->kind, 'weight_kg' => $l->weight_kg, 'reps' => $l->reps, 'reserve' => $l->reserve,
                 'technique_flag' => $l->technique_flag, 'discomfort' => $l->discomfort,
@@ -96,11 +103,50 @@ final class SessionSnapshot
             'prs' => $s->exercises()->where('is_pr', true)->get()->map(fn ($e) => ['name' => $names[$e->exercise_id]->displayName(), 'weight_kg' => $e->performed_weight_kg])->all(),
             'doms_tip' => $program->counted_sessions <= 2 ? __('reasons.doms_tip') : null,
             'phase_advanced' => $program->graduated_at === null ? null : ['graduated' => true],
+            'next' => $this->next($program),
+            'comparisons' => $this->comparisons($s, $names),
         ];
     }
 
     private function kg(?float $w): string
     {
         return $w === null ? '' : rtrim(rtrim(number_format($w, 2, ',', ''), '0'), ',');
+    }
+
+    /** @return array{name: string, focus: string, day: string} */
+    private function next(Program $program): array
+    {
+        $type = $program->next_sequence_no % 2 === 1 ? 'A' : 'B';
+        $day = $this->schedule->nextDay($program->user, $program, CarbonImmutable::now()->addDay());
+
+        return ['name' => workout_name($type), 'focus' => workout_focus($type), 'day' => __('program.weekdays')[$day->isoWeekday()].', '.$day->translatedFormat('j M')];
+    }
+
+    /**
+     * Perbandingan dengan sesi sebelumnya untuk exercise yang sama.
+     *
+     * @param  Collection<int, Exercise>  $names
+     * @return list<array{name: string, weight_delta: ?float, reps_delta: int, weight: ?float}>
+     */
+    private function comparisons(WorkoutSession $s, $names): array
+    {
+        $out = [];
+        foreach ($s->exercises()->whereNotNull('performed_reps')->get() as $e) {
+            $prev = SessionExercise::with('session')->where('user_id', $s->user_id)->where('exercise_id', $e->exercise_id)->whereNotNull('performed_reps')
+                ->where('workout_session_id', '!=', $s->id)
+                ->whereHas('session', fn ($q) => $q->where('started_at', '<', $s->started_at))
+                ->get()->sortByDesc(fn (SessionExercise $x) => $x->session->started_at)->first();
+            if ($prev === null) {
+                continue;
+            }
+            $out[] = [
+                'name' => isset($names[$e->exercise_id]) ? $names[$e->exercise_id]->displayName() : '',
+                'weight' => $e->performed_weight_kg,
+                'weight_delta' => $e->performed_weight_kg !== null && $prev->performed_weight_kg !== null ? round($e->performed_weight_kg - $prev->performed_weight_kg, 2) : null,
+                'reps_delta' => array_sum($e->performed_reps ?? []) - array_sum($prev->performed_reps ?? []),
+            ];
+        }
+
+        return $out;
     }
 }

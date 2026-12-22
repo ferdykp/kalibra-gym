@@ -513,3 +513,7 @@ Aturan menulis:
 ## 7. Atribusi
 
 Halaman detail exercise dan halaman "Tentang" menampilkan: "Data dan gambar exercise dari free-exercise-db (public domain). Panduan Pemula ditulis oleh Kalibra." Status lisensi gambar dicek ulang sebelum komersialisasi.
+
+## Catatan konten (Desember 2026)
+
+Panduan Pemula kini lengkap untuk **semua 43 kandidat** di `slot_candidates.json` (kolom "Panduan V1" pada tabel §3 yang bertanda `todo` sudah ditulis, mengikuti template §4 dan aturan menulis: bahasa sederhana, konservatif, tanpa saran medis). Gerakan cardio memakai template yang sama (napas dan tanda berhenti menekankan nyeri dada, pusing, atau sesak). Semua gambar free-exercise-db (1.746 file) sudah diunduh; `gym:import-exercises` menautkan gambar yang sudah ada di disk tanpa mengunduh ulang.

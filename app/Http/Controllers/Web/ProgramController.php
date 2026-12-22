@@ -52,7 +52,7 @@ final class ProgramController extends Controller
             ]);
         }
 
-        return view('program.index', ['program' => $program, 'sessions' => $sessions, 'cardio' => $overview->cardio($program), 'journey' => $overview->journey($program), 'histories' => $this->histories($program)]);
+        return view('program.index', ['notes' => $request->user()->exerciseNotes()->pluck('note', 'exercise_id')->all(), 'program' => $program, 'sessions' => $sessions, 'cardio' => $overview->cardio($program), 'journey' => $overview->journey($program), 'histories' => $this->histories($program)]);
     }
 
     public function swap(Request $request, ProgramExercise $programExercise, SwapExercise $action): RedirectResponse
@@ -124,5 +124,16 @@ final class ProgramController extends Controller
         $program?->update(['phase_announced' => $program->current_phase]);
 
         return redirect()->route('dashboard');
+    }
+
+    /** Catatan pribadi exercise (mis. setelan kursi). Kosong = hapus. */
+    public function note(Request $request, ProgramExercise $programExercise): RedirectResponse
+    {
+        Gate::authorize('update', $programExercise);
+        $note = trim((string) $request->validate(['note' => 'nullable|string|max:280'])['note']);
+        $q = $request->user()->exerciseNotes();
+        $note === '' ? $q->where('exercise_id', $programExercise->exercise_id)->delete() : $q->updateOrCreate(['exercise_id' => $programExercise->exercise_id], ['note' => $note]);
+
+        return redirect()->route('program')->with('status', __('program.note_saved'));
     }
 }

@@ -38,7 +38,7 @@
     "start_kg": 4,
     "min_kg": 2,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A1",
@@ -54,7 +54,7 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A1",
@@ -77,7 +77,7 @@
     "start_kg": 20,
     "min_kg": 20,
     "needs_supervision": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A2",
@@ -120,7 +120,7 @@
     "start_kg": 4,
     "min_kg": 2,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A2",
@@ -136,7 +136,7 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A2",
@@ -152,7 +152,7 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A2",
@@ -175,7 +175,7 @@
     "start_kg": 20,
     "min_kg": 20,
     "needs_supervision": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A3",
@@ -215,7 +215,7 @@
     "start_kg": 10,
     "min_kg": 5,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A3",
@@ -238,7 +238,7 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A4",
@@ -270,7 +270,7 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A4",
@@ -293,7 +293,7 @@
     "start_kg": 20,
     "min_kg": 20,
     "needs_supervision": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A5",
@@ -325,7 +325,7 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A6",
@@ -345,7 +345,7 @@
     "start_kg": 2,
     "min_kg": 1,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A6",
@@ -365,7 +365,7 @@
     "start_kg": 2.5,
     "min_kg": 2.5,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "A6",
@@ -385,7 +385,7 @@
     "start_kg": 4,
     "min_kg": 1,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B1",
@@ -425,7 +425,7 @@
     "start_kg": 4,
     "min_kg": 2,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B1",
@@ -445,7 +445,7 @@
     "start_kg": 20,
     "min_kg": 20,
     "needs_supervision": true,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B2",
@@ -488,7 +488,7 @@
     "start_kg": 5,
     "min_kg": 2.5,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B2",
@@ -511,7 +511,7 @@
     "start_kg": 4,
     "min_kg": 1,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B3",
@@ -551,7 +551,7 @@
     "start_kg": 10,
     "min_kg": 5,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B3",
@@ -574,7 +574,7 @@
     "start_kg": 4,
     "min_kg": 2,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B3",
@@ -597,7 +597,7 @@
     "start_kg": 6,
     "min_kg": 2,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B4",
@@ -637,7 +637,7 @@
     "start_kg": 10,
     "min_kg": 5,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B4",
@@ -657,7 +657,7 @@
     "start_kg": 2,
     "min_kg": 1,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B4",
@@ -677,7 +677,7 @@
     "start_kg": 2,
     "min_kg": 1,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B5",
@@ -713,7 +713,7 @@
     "start_kg": 2.5,
     "min_kg": 2.5,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B6",
@@ -733,7 +733,7 @@
     "start_kg": 5,
     "min_kg": 2.5,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B6",
@@ -753,7 +753,7 @@
     "start_kg": 5,
     "min_kg": 5,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "B6",
@@ -773,7 +773,7 @@
     "start_kg": 4,
     "min_kg": 1,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "CARDIO",
@@ -793,7 +793,7 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "CARDIO",
@@ -813,7 +813,7 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "CARDIO",
@@ -833,7 +833,7 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   },
   {
     "slot": "CARDIO",
@@ -853,6 +853,6 @@
     "start_kg": null,
     "min_kg": null,
     "needs_supervision": false,
-    "has_guide": false
+    "has_guide": true
   }
 ]

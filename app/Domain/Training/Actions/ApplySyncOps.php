@@ -56,6 +56,7 @@ final class ApplySyncOps
             'exercise_skipped' => $this->exerciseSkipped($session, $p),
             'preference_set' => $this->preferenceSet($session, $p),
             'cardio_logged' => $this->cardioLogged($session, $p),
+            'note_set' => $this->noteSet($session, $p),
             'session_finished' => $this->sessionFinished($session, $p, $at),
             'session_cancelled' => $this->sessionCancelled($session),
             default => throw ValidationException::withMessages(['type' => "Tipe op tidak dikenal: {$op['type']}"]),
@@ -201,6 +202,18 @@ final class ApplySyncOps
             ?? throw ValidationException::withMessages(['exercise_id' => 'Cardio tidak ada di sesi ini']);
         $minutes = (int) Validator::make($p, ['minutes' => 'required|integer|between:0,300'])->validate()['minutes'];
         $se->update(['cardio_minutes' => $minutes, 'status' => 'done']);
+
+        return [];
+    }
+
+    /** @param array<string, mixed> $p
+     * @return array<string, mixed> */
+    private function noteSet(WorkoutSession $session, array $p): array
+    {
+        $v = Validator::make($p, ['exercise_id' => 'required|integer|exists:exercises,id', 'note' => 'nullable|string|max:280'])->validate();
+        $note = trim((string) ($v['note'] ?? ''));
+        $q = $session->user->exerciseNotes();
+        $note === '' ? $q->where('exercise_id', $v['exercise_id'])->delete() : $q->updateOrCreate(['exercise_id' => $v['exercise_id']], ['note' => $note]);
 
         return [];
     }

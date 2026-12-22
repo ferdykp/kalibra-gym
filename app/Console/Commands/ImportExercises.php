@@ -6,10 +6,12 @@ namespace App\Console\Commands;
 
 use App\Jobs\DownloadExerciseImages;
 use App\Models\Exercise;
+use App\Models\ExerciseImage;
 use App\Models\ExerciseSource;
 use App\Models\Muscle;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 final class ImportExercises extends Command
@@ -91,6 +93,9 @@ final class ImportExercises extends Command
                 ->whereNotIn('source_ref', array_column($items, 'id'))->where('is_active', true)->update(['is_active' => false]);
         });
 
+        // Gambar yang sudah pernah diunduh (mis. setelah migrate:fresh) langsung ditautkan tanpa mengunduh ulang.
+        $stats['images'] += $this->linkExisting($source->id);
+
         if ($mode !== 'none') {
             $query = Exercise::where('exercise_source_id', $source->id)->where('is_active', true);
             if ($mode === 'active') {
@@ -128,5 +133,24 @@ final class ImportExercises extends Command
         }
 
         return $slug;
+    }
+
+    private function linkExisting(int $sourceId): int
+    {
+        $disk = Storage::disk('public');
+        $linked = 0;
+        ExerciseImage::whereNull('path')
+            ->whereHas('exercise', fn ($q) => $q->where('exercise_source_id', $sourceId))
+            ->with('exercise:id,source_ref')->chunkById(500, function ($images) use ($disk, &$linked) {
+                foreach ($images as $image) {
+                    $target = "exercises/{$image->exercise->source_ref}/{$image->position}.jpg";
+                    if ($disk->exists($target)) {
+                        $image->update(['path' => $target]);
+                        $linked++;
+                    }
+                }
+            });
+
+        return $linked;
     }
 }

@@ -266,5 +266,824 @@
       "Nyeri di punggung bawah."
     ],
     "breathing": "Bernapas pendek dan teratur. Jangan menahan napas."
+  },
+  {
+    "source_id": "Goblet_Squat",
+    "purpose": "Melatih paha depan, bokong, dan otot inti dengan beban di depan dada, sehingga badan lebih mudah tetap tegak dibanding squat dengan barbell.",
+    "setup": [
+      "Pegang satu dumbbell vertikal di depan dada dengan dua tangan, siku menghadap ke bawah.",
+      "Berdiri dengan kaki sedikit lebih lebar dari bahu, ujung kaki agak menghadap keluar.",
+      "Tegakkan dada dan kencangkan perut sebelum mulai."
+    ],
+    "steps": [
+      "Turunkan pinggul ke belakang dan ke bawah seperti akan duduk, selama sekitar 2 detik.",
+      "Turun sedalam yang nyaman sambil tumit tetap menempel di lantai dan punggung tetap lurus.",
+      "Dorong lantai lewat seluruh telapak kaki untuk kembali berdiri.",
+      "Luruskan pinggul di atas tanpa mengunci lutut, lalu ulangi."
+    ],
+    "feel": "Paha depan dan bokong terasa bekerja. Punggung bawah tidak boleh terasa tertekan.",
+    "mistakes": [
+      "Tumit terangkat dari lantai.",
+      "Lutut masuk ke dalam saat naik.",
+      "Punggung membungkuk dan dumbbell menjauh dari dada.",
+      "Turun terlalu cepat lalu memantul di bawah."
+    ],
+    "stop": [
+      "Nyeri tajam di lutut, pinggul, atau punggung bawah.",
+      "Pusing atau sesak yang tidak biasa."
+    ],
+    "breathing": "Tarik napas saat turun, hembuskan saat berdiri."
+  },
+  {
+    "source_id": "Bodyweight_Squat",
+    "purpose": "Belajar pola squat dengan berat badan sendiri, dasar untuk hampir semua gerakan kaki.",
+    "setup": [
+      "Berdiri dengan kaki selebar bahu, ujung kaki sedikit menghadap keluar.",
+      "Rentangkan tangan ke depan setinggi bahu untuk membantu keseimbangan."
+    ],
+    "steps": [
+      "Dorong pinggul ke belakang dan tekuk lutut, turun pelan selama sekitar 2 detik.",
+      "Turun sampai paha kira-kira sejajar lantai atau sedalam yang masih nyaman.",
+      "Dorong lantai lewat seluruh telapak kaki untuk berdiri kembali.",
+      "Berdiri tegak tanpa mengunci lutut, lalu ulangi."
+    ],
+    "feel": "Paha depan dan bokong terasa bekerja.",
+    "mistakes": [
+      "Tumit terangkat.",
+      "Lutut masuk ke dalam.",
+      "Dada jatuh terlalu ke depan.",
+      "Hanya menekuk lutut tanpa mendorong pinggul ke belakang."
+    ],
+    "stop": [
+      "Nyeri tajam di lutut atau pinggul."
+    ],
+    "breathing": "Tarik napas saat turun, hembuskan saat naik."
+  },
+  {
+    "source_id": "Barbell_Squat",
+    "purpose": "Gerakan kaki utama dengan barbell di punggung atas untuk membangun kekuatan paha, bokong, dan otot inti.",
+    "setup": [
+      "Atur rak supaya barbell kira-kira setinggi dada atas, dan pasang pengaman di bawah posisi squat terdalammu.",
+      "Masuk ke bawah barbell, letakkan di punggung atas (bukan di leher), genggam sedikit lebih lebar dari bahu.",
+      "Angkat barbell dari rak, mundur 2–3 langkah, berdiri dengan kaki sedikit lebih lebar dari bahu."
+    ],
+    "steps": [
+      "Tarik napas, kencangkan perut, lalu turunkan pinggul ke belakang dan ke bawah selama sekitar 2 detik.",
+      "Turun sedalam yang nyaman sambil punggung tetap lurus dan tumit menempel.",
+      "Dorong lantai untuk berdiri, dada dan pinggul naik bersamaan.",
+      "Setelah set selesai, maju ke rak dan letakkan barbell dengan hati-hati."
+    ],
+    "feel": "Paha, bokong, dan otot inti bekerja. Punggung bawah tidak boleh terasa tertekan atau tertekuk.",
+    "mistakes": [
+      "Barbell di leher, bukan di punggung atas.",
+      "Lutut masuk ke dalam.",
+      "Punggung membulat di posisi bawah.",
+      "Latihan tanpa pengaman rak."
+    ],
+    "stop": [
+      "Nyeri tajam di lutut, pinggul, atau punggung.",
+      "Tidak bisa naik lagi: duduk di pengaman rak, jangan memaksa."
+    ],
+    "breathing": "Tarik napas dan tahan saat turun, hembuskan setelah melewati bagian tersulit saat naik."
+  },
+  {
+    "source_id": "Dumbbell_Bench_Press",
+    "purpose": "Melatih dada, bahu depan, dan lengan belakang dengan dumbbell yang memberi ruang gerak alami untuk bahu.",
+    "setup": [
+      "Duduk di ujung bangku dengan dumbbell di atas paha.",
+      "Berbaring sambil membawa dumbbell ke samping dada, kaki menapak di lantai.",
+      "Rapatkan tulang belikat ke belakang dan ke bawah."
+    ],
+    "steps": [
+      "Dorong dumbbell ke atas sampai lengan hampir lurus di atas dada.",
+      "Turunkan pelan selama sekitar 2 detik sampai dumbbell di samping dada, siku sekitar 45 derajat dari badan.",
+      "Dorong kembali ke atas tanpa membenturkan dumbbell.",
+      "Setelah selesai, bawa dumbbell ke dada lalu ke paha sambil duduk."
+    ],
+    "feel": "Dada dan lengan belakang terasa bekerja. Sendi bahu tidak boleh terasa tertekan.",
+    "mistakes": [
+      "Siku terbuka lebar 90 derajat.",
+      "Pinggul terangkat dari bangku.",
+      "Menjatuhkan dumbbell ke samping saat selesai.",
+      "Dumbbell turun terlalu cepat."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu atau siku."
+    ],
+    "breathing": "Tarik napas saat menurunkan, hembuskan saat mendorong."
+  },
+  {
+    "source_id": "Incline_Push-Up",
+    "purpose": "Versi push-up yang lebih ringan dengan tangan di bangku, untuk melatih dada, bahu, dan lengan belakang sambil belajar menjaga badan lurus.",
+    "setup": [
+      "Letakkan tangan di tepi bangku yang stabil, sedikit lebih lebar dari bahu.",
+      "Mundurkan kaki sampai badan lurus dari kepala ke tumit."
+    ],
+    "steps": [
+      "Kencangkan perut dan bokong.",
+      "Tekuk siku dan turunkan dada ke arah bangku selama sekitar 2 detik.",
+      "Dorong bangku sampai lengan hampir lurus.",
+      "Ulangi dengan badan tetap lurus."
+    ],
+    "feel": "Dada dan lengan belakang bekerja, perut ikut menahan badan tetap lurus.",
+    "mistakes": [
+      "Pinggul turun atau terangkat.",
+      "Siku terbuka lebar.",
+      "Kepala menunduk ke bawah."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu atau pergelangan tangan."
+    ],
+    "breathing": "Tarik napas saat turun, hembuskan saat mendorong."
+  },
+  {
+    "source_id": "Pushups",
+    "purpose": "Gerakan dorong klasik dengan berat badan untuk dada, bahu, lengan belakang, dan otot inti.",
+    "setup": [
+      "Letakkan tangan di lantai sedikit lebih lebar dari bahu.",
+      "Luruskan kaki ke belakang, badan lurus dari kepala ke tumit."
+    ],
+    "steps": [
+      "Kencangkan perut dan bokong.",
+      "Turunkan dada mendekati lantai selama sekitar 2 detik, siku sekitar 45 derajat dari badan.",
+      "Dorong lantai sampai lengan hampir lurus.",
+      "Kalau belum kuat, kembali ke versi tangan di bangku."
+    ],
+    "feel": "Dada dan lengan belakang bekerja. Punggung bawah tidak boleh melengkung.",
+    "mistakes": [
+      "Pinggul turun.",
+      "Hanya kepala yang turun, dada tidak.",
+      "Siku terbuka lebar."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu atau pergelangan tangan."
+    ],
+    "breathing": "Tarik napas saat turun, hembuskan saat mendorong."
+  },
+  {
+    "source_id": "Barbell_Bench_Press_-_Medium_Grip",
+    "purpose": "Gerakan dorong utama dengan barbell untuk membangun kekuatan dada, bahu depan, dan lengan belakang.",
+    "setup": [
+      "Berbaring di bangku dengan mata tepat di bawah barbell, kaki menapak di lantai.",
+      "Genggam barbell sedikit lebih lebar dari bahu.",
+      "Rapatkan tulang belikat dan pastikan pengaman rak terpasang atau ada pendamping (spotter)."
+    ],
+    "steps": [
+      "Angkat barbell dari rak sampai di atas dada dengan lengan lurus.",
+      "Turunkan pelan selama sekitar 2 detik ke dada bagian bawah.",
+      "Dorong kembali ke atas sampai lengan hampir lurus.",
+      "Setelah set selesai, kembalikan barbell ke rak sebelum melepaskan genggaman."
+    ],
+    "feel": "Dada dan lengan belakang bekerja. Bahu tidak boleh terasa tertekan.",
+    "mistakes": [
+      "Barbell dipantulkan di dada.",
+      "Pinggul terangkat dari bangku.",
+      "Pergelangan tangan tertekuk ke belakang.",
+      "Latihan berat tanpa pengaman atau pendamping."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu, siku, atau dada.",
+      "Barbell tidak bisa naik: minta bantuan pendamping atau turunkan ke pengaman."
+    ],
+    "breathing": "Tarik napas saat menurunkan, hembuskan saat mendorong."
+  },
+  {
+    "source_id": "Close-Grip_Front_Lat_Pulldown",
+    "purpose": "Variasi lat pulldown dengan pegangan sempit untuk punggung samping dan lengan depan.",
+    "setup": [
+      "Pasang pegangan sempit (V-bar) di kabel atas.",
+      "Atur bantalan paha supaya paha tertahan, lalu duduk.",
+      "Pegang pegangan dengan telapak saling berhadapan, lengan lurus ke atas."
+    ],
+    "steps": [
+      "Condongkan badan sedikit ke belakang dan dada terangkat.",
+      "Tarik pegangan ke dada atas sambil siku mengarah ke bawah, selama sekitar 1 detik.",
+      "Tahan sebentar, lalu lepaskan naik pelan selama sekitar 2 detik.",
+      "Ulangi tanpa mengayunkan badan."
+    ],
+    "feel": "Punggung samping dan lengan depan bekerja.",
+    "mistakes": [
+      "Mengayun badan untuk menarik.",
+      "Bahu naik ke telinga.",
+      "Membiarkan beban naik dengan cepat."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu atau siku."
+    ],
+    "breathing": "Hembuskan napas saat menarik, tarik napas saat melepas."
+  },
+  {
+    "source_id": "Band_Assisted_Pull-Up",
+    "purpose": "Belajar pull-up dengan bantuan band elastis untuk melatih punggung dan lengan.",
+    "setup": [
+      "Ikat band elastis di palang pull-up dengan kuat.",
+      "Injak atau letakkan lutut di lingkar band dengan bantuan bangku.",
+      "Genggam palang sedikit lebih lebar dari bahu, telapak menghadap depan."
+    ],
+    "steps": [
+      "Mulai dari lengan lurus, kencangkan perut.",
+      "Tarik badan ke atas sampai dagu mendekati palang, siku mengarah ke bawah.",
+      "Turun pelan selama sekitar 2 detik sampai lengan hampir lurus.",
+      "Lepaskan band dengan hati-hati setelah set selesai."
+    ],
+    "feel": "Punggung samping dan lengan depan bekerja.",
+    "mistakes": [
+      "Mengayun kaki untuk naik.",
+      "Turun dengan cepat.",
+      "Band tidak terikat dengan aman."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu atau siku.",
+      "Band terasa akan lepas."
+    ],
+    "breathing": "Hembuskan napas saat naik, tarik napas saat turun."
+  },
+  {
+    "source_id": "Single_Leg_Glute_Bridge",
+    "purpose": "Versi glute bridge satu kaki untuk melatih bokong dan paha belakang lebih kuat serta melatih keseimbangan pinggul.",
+    "setup": [
+      "Berbaring telentang, satu kaki menapak di lantai dengan lutut ditekuk.",
+      "Luruskan kaki lainnya ke atas atau tekuk dekat dada.",
+      "Letakkan tangan di samping badan."
+    ],
+    "steps": [
+      "Dorong lantai lewat tumit kaki yang menapak untuk mengangkat pinggul.",
+      "Angkat sampai badan lurus dari bahu ke lutut, pinggul tetap rata.",
+      "Tahan sebentar, turun pelan selama sekitar 2 detik.",
+      "Selesaikan semua repetisi, lalu ganti kaki."
+    ],
+    "feel": "Bokong dan paha belakang di sisi yang menapak bekerja.",
+    "mistakes": [
+      "Pinggul miring ke satu sisi.",
+      "Punggung bawah melengkung berlebihan di atas.",
+      "Mendorong lewat ujung jari kaki."
+    ],
+    "stop": [
+      "Kram di paha belakang: berhenti dan regangkan pelan.",
+      "Nyeri tajam di punggung bawah."
+    ],
+    "breathing": "Hembuskan napas saat naik, tarik napas saat turun."
+  },
+  {
+    "source_id": "Barbell_Hip_Thrust",
+    "purpose": "Melatih bokong dengan beban barbell di pinggul sambil punggung atas bersandar di bangku.",
+    "setup": [
+      "Duduk di lantai dengan punggung atas menempel di sisi bangku.",
+      "Gulirkan barbell berbantalan ke lipatan pinggul.",
+      "Tekuk lutut, telapak kaki menapak selebar pinggul."
+    ],
+    "steps": [
+      "Pegang barbell, dorong lantai lewat tumit untuk mengangkat pinggul.",
+      "Angkat sampai badan lurus dari bahu ke lutut, dagu sedikit menunduk.",
+      "Tahan sebentar, turun pelan selama sekitar 2 detik.",
+      "Ulangi dengan bangku tetap stabil."
+    ],
+    "feel": "Bokong bekerja kuat di posisi atas. Punggung bawah tidak boleh terasa tertekan.",
+    "mistakes": [
+      "Punggung bawah melengkung berlebihan di atas.",
+      "Tidak memakai bantalan di barbell.",
+      "Bangku bergeser saat mendorong."
+    ],
+    "stop": [
+      "Nyeri tajam di punggung bawah atau pinggul."
+    ],
+    "breathing": "Hembuskan napas saat mengangkat, tarik napas saat turun."
+  },
+  {
+    "source_id": "Dead_Bug",
+    "purpose": "Melatih otot inti supaya punggung bawah tetap stabil saat lengan dan kaki bergerak.",
+    "setup": [
+      "Berbaring telentang, angkat lengan lurus ke arah langit-langit.",
+      "Angkat kaki dengan lutut ditekuk 90 derajat di atas pinggul.",
+      "Tekan punggung bawah ke lantai."
+    ],
+    "steps": [
+      "Turunkan lengan kanan ke belakang kepala dan kaki kiri lurus mendekati lantai secara bersamaan.",
+      "Turunkan sejauh punggung bawah tetap menempel di lantai.",
+      "Kembali ke posisi awal, lalu ganti sisi.",
+      "Satu repetisi dihitung per sisi."
+    ],
+    "feel": "Perut bekerja menahan punggung bawah tetap rata.",
+    "mistakes": [
+      "Punggung bawah terangkat dari lantai.",
+      "Bergerak terlalu cepat.",
+      "Menahan napas."
+    ],
+    "stop": [
+      "Nyeri di punggung bawah."
+    ],
+    "breathing": "Hembuskan napas saat lengan dan kaki menjauh, tarik napas saat kembali."
+  },
+  {
+    "source_id": "Side_Lateral_Raise",
+    "purpose": "Melatih bahu samping dengan dumbbell ringan supaya bahu terlihat lebih lebar dan kuat.",
+    "setup": [
+      "Berdiri tegak dengan dumbbell di samping badan, telapak menghadap ke dalam.",
+      "Tekuk siku sedikit dan kencangkan perut."
+    ],
+    "steps": [
+      "Angkat lengan ke samping sampai kira-kira setinggi bahu, selama sekitar 1 detik.",
+      "Siku sedikit lebih tinggi dari pergelangan di posisi atas.",
+      "Turunkan pelan selama sekitar 2 detik.",
+      "Ulangi tanpa mengayunkan badan."
+    ],
+    "feel": "Bahu samping bekerja. Leher dan bahu atas tidak boleh tegang.",
+    "mistakes": [
+      "Mengayun badan untuk mengangkat.",
+      "Mengangkat jauh di atas bahu.",
+      "Bahu terangkat ke telinga.",
+      "Beban terlalu berat."
+    ],
+    "stop": [
+      "Nyeri tajam atau rasa terjepit di bahu."
+    ],
+    "breathing": "Hembuskan napas saat mengangkat, tarik napas saat menurunkan."
+  },
+  {
+    "source_id": "Cable_Seated_Lateral_Raise",
+    "purpose": "Lateral raise dengan kabel untuk bahu samping; tarikan kabel memberi tegangan yang lebih rata sepanjang gerakan.",
+    "setup": [
+      "Atur kabel di posisi paling bawah dengan pegangan tunggal.",
+      "Duduk di bangku menyamping dari mesin, pegang pegangan dengan tangan yang lebih jauh dari mesin.",
+      "Tegakkan badan dan tekuk siku sedikit."
+    ],
+    "steps": [
+      "Angkat lengan ke samping sampai kira-kira setinggi bahu.",
+      "Tahan sebentar, turunkan pelan selama sekitar 2 detik.",
+      "Selesaikan semua repetisi, lalu ganti tangan."
+    ],
+    "feel": "Bahu samping bekerja tanpa leher ikut tegang.",
+    "mistakes": [
+      "Badan condong menjauh dari mesin.",
+      "Mengangkat terlalu tinggi.",
+      "Bahu terangkat ke telinga."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu."
+    ],
+    "breathing": "Hembuskan napas saat mengangkat, tarik napas saat menurunkan."
+  },
+  {
+    "source_id": "Dumbbell_Bicep_Curl",
+    "purpose": "Melatih lengan depan (bisep) dengan dumbbell.",
+    "setup": [
+      "Berdiri tegak dengan dumbbell di samping badan, telapak menghadap depan.",
+      "Siku menempel di samping badan."
+    ],
+    "steps": [
+      "Tekuk siku dan angkat dumbbell ke arah bahu, selama sekitar 1 detik.",
+      "Tahan sebentar di atas tanpa menggerakkan siku ke depan.",
+      "Turunkan pelan selama sekitar 2 detik sampai lengan hampir lurus.",
+      "Ulangi tanpa mengayun."
+    ],
+    "feel": "Lengan depan bekerja.",
+    "mistakes": [
+      "Mengayun badan.",
+      "Siku bergerak ke depan.",
+      "Menjatuhkan dumbbell dengan cepat."
+    ],
+    "stop": [
+      "Nyeri tajam di siku atau pergelangan tangan."
+    ],
+    "breathing": "Hembuskan napas saat mengangkat, tarik napas saat menurunkan."
+  },
+  {
+    "source_id": "Stiff-Legged_Dumbbell_Deadlift",
+    "purpose": "Romanian deadlift dengan dumbbell untuk paha belakang dan bokong, sekaligus belajar gerakan engsel pinggul.",
+    "setup": [
+      "Berdiri dengan kaki selebar pinggul, dumbbell di depan paha.",
+      "Tekuk lutut sedikit dan kunci posisinya.",
+      "Rapatkan bahu ke belakang, punggung lurus."
+    ],
+    "steps": [
+      "Dorong pinggul ke belakang sambil dumbbell turun dekat ke kaki, selama sekitar 2 detik.",
+      "Turun sampai paha belakang terasa tertarik atau dumbbell sekitar tulang kering.",
+      "Dorong pinggul ke depan untuk berdiri tegak kembali.",
+      "Jaga punggung tetap lurus sepanjang gerakan."
+    ],
+    "feel": "Paha belakang dan bokong bekerja. Punggung bawah tidak boleh terasa tertekan.",
+    "mistakes": [
+      "Punggung membulat.",
+      "Menekuk lutut terlalu banyak sehingga menjadi squat.",
+      "Dumbbell menjauh dari kaki.",
+      "Menengadah ke atas."
+    ],
+    "stop": [
+      "Nyeri tajam di punggung bawah atau paha belakang."
+    ],
+    "breathing": "Tarik napas saat turun, hembuskan saat berdiri."
+  },
+  {
+    "source_id": "Romanian_Deadlift",
+    "purpose": "Romanian deadlift dengan barbell untuk paha belakang, bokong, dan punggung bawah.",
+    "setup": [
+      "Ambil barbell dari rak setinggi paha atau dari lantai dengan teknik yang benar.",
+      "Berdiri dengan kaki selebar pinggul, genggam barbell sedikit lebih lebar dari paha.",
+      "Tekuk lutut sedikit, rapatkan bahu, punggung lurus."
+    ],
+    "steps": [
+      "Dorong pinggul ke belakang, barbell turun menyusuri paha selama sekitar 2 detik.",
+      "Turun sampai paha belakang terasa tertarik, biasanya barbell sekitar lutut atau tulang kering.",
+      "Dorong pinggul ke depan untuk berdiri tegak.",
+      "Barbell tetap dekat dengan badan sepanjang gerakan."
+    ],
+    "feel": "Paha belakang dan bokong bekerja. Punggung bawah tidak boleh terasa tertekuk.",
+    "mistakes": [
+      "Punggung membulat.",
+      "Barbell menjauh dari kaki.",
+      "Menarik dengan lengan.",
+      "Turun lebih dalam dari kemampuan menjaga punggung lurus."
+    ],
+    "stop": [
+      "Nyeri tajam di punggung bawah."
+    ],
+    "breathing": "Tarik napas dan kencangkan perut saat turun, hembuskan saat berdiri."
+  },
+  {
+    "source_id": "Seated_Cable_Shoulder_Press",
+    "purpose": "Melatih bahu dan lengan belakang dengan kabel sambil duduk di bangku bersandaran.",
+    "setup": [
+      "Letakkan bangku bersandaran tegak di antara dua kabel bawah.",
+      "Duduk dengan punggung menempel, ambil pegangan di setiap tangan setinggi bahu.",
+      "Telapak kaki menapak di lantai."
+    ],
+    "steps": [
+      "Dorong pegangan ke atas sampai lengan hampir lurus.",
+      "Turunkan pelan selama sekitar 2 detik sampai setinggi bahu.",
+      "Ulangi dengan punggung tetap menempel."
+    ],
+    "feel": "Bahu dan lengan belakang bekerja.",
+    "mistakes": [
+      "Punggung bawah melengkung.",
+      "Mengunci siku dengan keras di atas.",
+      "Beban naik turun terlalu cepat."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu."
+    ],
+    "breathing": "Hembuskan napas saat mendorong, tarik napas saat menurunkan."
+  },
+  {
+    "source_id": "Dumbbell_Shoulder_Press",
+    "purpose": "Melatih bahu dan lengan belakang dengan dumbbell sambil duduk.",
+    "setup": [
+      "Atur bangku hampir tegak.",
+      "Duduk dengan dumbbell di atas paha, lalu angkat ke samping bahu dengan bantuan paha.",
+      "Telapak menghadap depan, punggung menempel."
+    ],
+    "steps": [
+      "Dorong dumbbell ke atas sampai lengan hampir lurus.",
+      "Turunkan pelan selama sekitar 2 detik ke samping bahu.",
+      "Ulangi, lalu turunkan dumbbell ke paha setelah selesai."
+    ],
+    "feel": "Bahu dan lengan belakang bekerja.",
+    "mistakes": [
+      "Punggung bawah melengkung.",
+      "Dumbbell saling dibenturkan di atas.",
+      "Turun terlalu cepat."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu."
+    ],
+    "breathing": "Hembuskan napas saat mendorong, tarik napas saat menurunkan."
+  },
+  {
+    "source_id": "Leverage_Iso_Row",
+    "purpose": "Melatih punggung tengah dengan mesin row yang menahan dada, sehingga punggung bawah tidak terbebani.",
+    "setup": [
+      "Atur tinggi kursi supaya pegangan setinggi dada bawah.",
+      "Duduk dengan dada menempel di bantalan.",
+      "Pegang kedua pegangan dengan lengan lurus."
+    ],
+    "steps": [
+      "Tarik pegangan ke arah badan sambil merapatkan tulang belikat, selama sekitar 1 detik.",
+      "Tahan sebentar di belakang.",
+      "Lepaskan pelan selama sekitar 2 detik sampai lengan hampir lurus."
+    ],
+    "feel": "Punggung tengah dan belakang bahu bekerja.",
+    "mistakes": [
+      "Dada terlepas dari bantalan.",
+      "Bahu naik ke telinga.",
+      "Menyentak beban."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu atau punggung."
+    ],
+    "breathing": "Hembuskan napas saat menarik, tarik napas saat melepas."
+  },
+  {
+    "source_id": "Dumbbell_Incline_Row",
+    "purpose": "Row dumbbell dengan dada bersandar di bangku miring untuk punggung tengah tanpa membebani punggung bawah.",
+    "setup": [
+      "Atur bangku miring sekitar 30–45 derajat.",
+      "Berbaring tengkurap dengan dada di bangku, kaki menapak di lantai.",
+      "Pegang dumbbell dengan lengan lurus menggantung ke bawah."
+    ],
+    "steps": [
+      "Tarik dumbbell ke arah pinggang sambil merapatkan tulang belikat.",
+      "Tahan sebentar di atas.",
+      "Turunkan pelan selama sekitar 2 detik."
+    ],
+    "feel": "Punggung tengah dan lengan bekerja.",
+    "mistakes": [
+      "Mengangkat kepala terlalu tinggi.",
+      "Menyentak dumbbell.",
+      "Bahu naik ke telinga."
+    ],
+    "stop": [
+      "Nyeri tajam di bahu atau dada terasa tertekan."
+    ],
+    "breathing": "Hembuskan napas saat menarik, tarik napas saat menurunkan."
+  },
+  {
+    "source_id": "One-Arm_Dumbbell_Row",
+    "purpose": "Row satu tangan untuk punggung samping dan tengah, dengan bangku sebagai penopang.",
+    "setup": [
+      "Letakkan lutut dan tangan kiri di bangku, kaki kanan menapak di lantai.",
+      "Pegang dumbbell dengan tangan kanan, lengan lurus ke bawah.",
+      "Punggung lurus sejajar lantai."
+    ],
+    "steps": [
+      "Tarik dumbbell ke arah pinggang, siku dekat badan, selama sekitar 1 detik.",
+      "Tahan sebentar di atas.",
+      "Turunkan pelan selama sekitar 2 detik.",
+      "Selesaikan semua repetisi, lalu ganti sisi."
+    ],
+    "feel": "Punggung samping bekerja di sisi yang menarik.",
+    "mistakes": [
+      "Badan berputar untuk mengangkat.",
+      "Punggung membulat.",
+      "Menarik ke arah dada, bukan pinggang."
+    ],
+    "stop": [
+      "Nyeri tajam di punggung bawah atau bahu."
+    ],
+    "breathing": "Hembuskan napas saat menarik, tarik napas saat menurunkan."
+  },
+  {
+    "source_id": "Lying_Leg_Curls",
+    "purpose": "Melatih paha belakang dengan mesin leg curl sambil tengkurap.",
+    "setup": [
+      "Atur bantalan supaya berada tepat di atas pergelangan kaki.",
+      "Berbaring tengkurap dengan lutut tepat di tepi bangku.",
+      "Pegang pegangan di depan."
+    ],
+    "steps": [
+      "Tekuk lutut dan tarik bantalan ke arah bokong, selama sekitar 1 detik.",
+      "Tahan sebentar di atas.",
+      "Turunkan pelan selama sekitar 2 detik tanpa beban terhempas."
+    ],
+    "feel": "Paha belakang bekerja. Punggung bawah tidak boleh melengkung.",
+    "mistakes": [
+      "Pinggul terangkat dari bangku.",
+      "Menyentak beban.",
+      "Lutut tidak sejajar dengan poros mesin."
+    ],
+    "stop": [
+      "Kram di paha belakang.",
+      "Nyeri tajam di lutut."
+    ],
+    "breathing": "Hembuskan napas saat menekuk, tarik napas saat meluruskan."
+  },
+  {
+    "source_id": "Split_Squat_with_Dumbbells",
+    "purpose": "Melatih kaki satu per satu dengan posisi kaki depan-belakang, baik untuk keseimbangan dan paha.",
+    "setup": [
+      "Pegang dumbbell di samping badan.",
+      "Langkahkan satu kaki ke depan sekitar satu langkah besar, tumit belakang terangkat.",
+      "Badan tegak, kaki selebar pinggul."
+    ],
+    "steps": [
+      "Turunkan lutut belakang ke arah lantai, selama sekitar 2 detik.",
+      "Turun sampai kedua lutut membentuk sudut sekitar 90 derajat.",
+      "Dorong lewat kaki depan untuk naik.",
+      "Selesaikan semua repetisi, lalu ganti kaki."
+    ],
+    "feel": "Paha depan dan bokong di kaki depan bekerja.",
+    "mistakes": [
+      "Lutut depan masuk ke dalam.",
+      "Badan condong terlalu ke depan.",
+      "Kaki terlalu sempit sehingga goyah."
+    ],
+    "stop": [
+      "Nyeri tajam di lutut.",
+      "Kehilangan keseimbangan berulang: kurangi beban atau pegang penopang."
+    ],
+    "breathing": "Tarik napas saat turun, hembuskan saat naik."
+  },
+  {
+    "source_id": "Dumbbell_Lunges",
+    "purpose": "Lunge dengan dumbbell untuk kaki dan bokong sekaligus melatih keseimbangan saat melangkah.",
+    "setup": [
+      "Berdiri tegak dengan dumbbell di samping badan.",
+      "Pastikan area di depan kosong dan lantai tidak licin."
+    ],
+    "steps": [
+      "Melangkah ke depan dengan satu kaki.",
+      "Turunkan lutut belakang mendekati lantai.",
+      "Dorong kaki depan untuk kembali ke posisi berdiri.",
+      "Ganti kaki dan ulangi."
+    ],
+    "feel": "Paha depan dan bokong bekerja.",
+    "mistakes": [
+      "Langkah terlalu pendek.",
+      "Lutut depan masuk ke dalam.",
+      "Badan condong terlalu ke depan."
+    ],
+    "stop": [
+      "Nyeri tajam di lutut.",
+      "Kehilangan keseimbangan."
+    ],
+    "breathing": "Tarik napas saat turun, hembuskan saat kembali."
+  },
+  {
+    "source_id": "Pallof_Press",
+    "purpose": "Latihan otot inti dengan kabel yang melatih badan menahan tarikan ke samping.",
+    "setup": [
+      "Atur kabel setinggi dada dengan pegangan tunggal.",
+      "Berdiri menyamping dari mesin, pegang pegangan dengan dua tangan di depan dada.",
+      "Mundur sampai kabel tegang, kaki selebar bahu, lutut sedikit ditekuk."
+    ],
+    "steps": [
+      "Dorong pegangan lurus ke depan dada.",
+      "Tahan 1–2 detik tanpa membiarkan badan berputar ke arah mesin.",
+      "Bawa kembali ke dada pelan.",
+      "Selesaikan semua repetisi, lalu ganti sisi."
+    ],
+    "feel": "Perut dan otot samping perut bekerja menahan putaran.",
+    "mistakes": [
+      "Badan ikut berputar.",
+      "Bahu naik ke telinga.",
+      "Berdiri terlalu dekat sehingga tidak ada tegangan."
+    ],
+    "stop": [
+      "Nyeri di punggung bawah."
+    ],
+    "breathing": "Hembuskan napas saat mendorong, tarik napas saat kembali."
+  },
+  {
+    "source_id": "Triceps_Pushdown_-_Rope_Attachment",
+    "purpose": "Melatih lengan belakang (trisep) dengan kabel dan pegangan tali.",
+    "setup": [
+      "Pasang tali di kabel atas.",
+      "Pegang tali dengan telapak saling berhadapan, siku menempel di samping badan.",
+      "Berdiri tegak, lutut sedikit ditekuk."
+    ],
+    "steps": [
+      "Dorong tali ke bawah sampai lengan hampir lurus, sedikit memisahkan ujung tali di bawah.",
+      "Tahan sebentar di bawah.",
+      "Kembalikan pelan selama sekitar 2 detik sampai siku sekitar 90 derajat."
+    ],
+    "feel": "Lengan belakang bekerja.",
+    "mistakes": [
+      "Siku bergerak maju mundur.",
+      "Badan membungkuk untuk mendorong.",
+      "Membiarkan tali naik dengan cepat."
+    ],
+    "stop": [
+      "Nyeri tajam di siku."
+    ],
+    "breathing": "Hembuskan napas saat mendorong, tarik napas saat kembali."
+  },
+  {
+    "source_id": "Leg_Extensions",
+    "purpose": "Melatih paha depan dengan mesin leg extension.",
+    "setup": [
+      "Atur sandaran supaya lutut sejajar dengan poros mesin.",
+      "Atur bantalan di depan pergelangan kaki.",
+      "Duduk tegak dan pegang pegangan di samping."
+    ],
+    "steps": [
+      "Luruskan lutut untuk mengangkat bantalan, selama sekitar 1 detik.",
+      "Tahan sebentar di atas tanpa mengunci lutut keras.",
+      "Turunkan pelan selama sekitar 2 detik."
+    ],
+    "feel": "Paha depan bekerja.",
+    "mistakes": [
+      "Menyentak beban.",
+      "Pinggul terangkat dari kursi.",
+      "Lutut tidak sejajar dengan poros mesin."
+    ],
+    "stop": [
+      "Nyeri tajam di lutut."
+    ],
+    "breathing": "Hembuskan napas saat mengangkat, tarik napas saat menurunkan."
+  },
+  {
+    "source_id": "Hammer_Curls",
+    "purpose": "Curl dengan pegangan netral untuk lengan depan dan lengan bawah.",
+    "setup": [
+      "Berdiri tegak dengan dumbbell di samping badan, telapak saling berhadapan.",
+      "Siku menempel di samping badan."
+    ],
+    "steps": [
+      "Tekuk siku dan angkat dumbbell ke arah bahu dengan telapak tetap menghadap ke dalam.",
+      "Tahan sebentar.",
+      "Turunkan pelan selama sekitar 2 detik."
+    ],
+    "feel": "Lengan depan dan lengan bawah bekerja.",
+    "mistakes": [
+      "Mengayun badan.",
+      "Siku bergerak ke depan.",
+      "Turun terlalu cepat."
+    ],
+    "stop": [
+      "Nyeri tajam di siku atau pergelangan tangan."
+    ],
+    "breathing": "Hembuskan napas saat mengangkat, tarik napas saat menurunkan."
+  },
+  {
+    "source_id": "Walking_Treadmill",
+    "purpose": "Cardio ringan sampai sedang dengan jalan di treadmill untuk kebugaran jantung dan pemanasan.",
+    "setup": [
+      "Berdiri di sisi treadmill, jangan langsung di sabuk.",
+      "Pasang klip pengaman di baju kalau tersedia.",
+      "Mulai dengan kecepatan rendah, lalu naik ke sabuk."
+    ],
+    "steps": [
+      "Jalan dengan langkah alami, pandangan ke depan.",
+      "Naikkan kecepatan atau kemiringan sedikit demi sedikit sampai napas lebih cepat tapi masih bisa mengobrol.",
+      "Di akhir, turunkan kecepatan 1–2 menit sebelum berhenti."
+    ],
+    "feel": "Napas lebih cepat dan badan hangat, tapi masih bisa bicara dalam kalimat pendek.",
+    "mistakes": [
+      "Berpegangan erat pada pegangan sepanjang waktu.",
+      "Melompat dari sabuk yang masih berjalan.",
+      "Langsung kecepatan tinggi."
+    ],
+    "stop": [
+      "Nyeri dada, pusing, atau sesak berat: hentikan dan minta bantuan."
+    ],
+    "breathing": "Bernapas teratur lewat hidung dan mulut."
+  },
+  {
+    "source_id": "Bicycling_Stationary",
+    "purpose": "Cardio dengan sepeda statis yang ramah untuk lutut dan mudah diatur intensitasnya.",
+    "setup": [
+      "Atur tinggi sadel supaya lutut hampir lurus saat pedal di posisi terbawah.",
+      "Pasang kaki di pedal, kencangkan tali pedal kalau ada."
+    ],
+    "steps": [
+      "Mulai mengayuh dengan beban ringan.",
+      "Naikkan beban sedikit demi sedikit sampai napas lebih cepat tapi masih bisa mengobrol.",
+      "Di akhir, turunkan beban dan kayuh santai 1–2 menit."
+    ],
+    "feel": "Paha bekerja dan napas lebih cepat.",
+    "mistakes": [
+      "Sadel terlalu rendah sehingga lutut tertekuk berlebihan.",
+      "Membungkuk berlebihan.",
+      "Beban terlalu berat sehingga kayuhan tersendat."
+    ],
+    "stop": [
+      "Nyeri dada, pusing, atau sesak berat.",
+      "Nyeri tajam di lutut."
+    ],
+    "breathing": "Bernapas teratur."
+  },
+  {
+    "source_id": "Recumbent_Bike",
+    "purpose": "Sepeda statis dengan sandaran yang nyaman untuk punggung, cocok untuk pemula.",
+    "setup": [
+      "Atur jarak kursi supaya lutut hampir lurus saat pedal terjauh.",
+      "Duduk bersandar penuh dan pegang pegangan samping."
+    ],
+    "steps": [
+      "Mulai mengayuh dengan beban ringan.",
+      "Naikkan beban sampai napas lebih cepat tapi masih bisa mengobrol.",
+      "Di akhir, kayuh santai 1–2 menit."
+    ],
+    "feel": "Paha bekerja, punggung tetap nyaman bersandar.",
+    "mistakes": [
+      "Kursi terlalu dekat.",
+      "Beban terlalu berat di awal.",
+      "Menggeser pinggul maju mundur di kursi."
+    ],
+    "stop": [
+      "Nyeri dada, pusing, atau sesak berat."
+    ],
+    "breathing": "Bernapas teratur."
+  },
+  {
+    "source_id": "Elliptical_Trainer",
+    "purpose": "Cardio seluruh tubuh dengan gerakan mengayun yang minim benturan untuk sendi.",
+    "setup": [
+      "Naik ke pijakan sambil berpegangan, letakkan seluruh telapak kaki di pijakan.",
+      "Pegang pegangan yang bergerak."
+    ],
+    "steps": [
+      "Mulai mengayun dengan beban ringan, dorong dan tarik pegangan seirama dengan kaki.",
+      "Naikkan beban sampai napas lebih cepat tapi masih bisa mengobrol.",
+      "Di akhir, turunkan beban 1–2 menit sebelum berhenti."
+    ],
+    "feel": "Kaki dan lengan bekerja, napas lebih cepat.",
+    "mistakes": [
+      "Bertumpu pada ujung jari kaki.",
+      "Membungkuk ke depan.",
+      "Turun sebelum pijakan berhenti."
+    ],
+    "stop": [
+      "Nyeri dada, pusing, atau sesak berat."
+    ],
+    "breathing": "Bernapas teratur."
   }
 ]

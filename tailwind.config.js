@@ -37,6 +37,8 @@ export default {
             },
             borderRadius: { '2xl': '1.25rem', '3xl': '1.75rem', '4xl': '2.25rem' },
             maxWidth: { page: '78rem' },
+            keyframes: { swapfade: { '0%, 42%': { opacity: '0' }, '50%, 92%': { opacity: '1' }, '100%': { opacity: '0' } } },
+            animation: { swapfade: 'swapfade 2.6s ease-in-out infinite' },
         },
     },
 

@@ -2,6 +2,7 @@ import { decide, roundDown } from './calibration.js';
 import { createApi } from './api.js';
 import { draftFor, exerciseFinished, firstOpenIndex, isCardio, isOpen, isWeighted, needsCalibration, nextSetNo, stepValue, unloggedSets, warmupWeight, workingSets } from './model.js';
 import { defaultStore } from './persist.js';
+import { platesPerSide } from './plates.js';
 import { OpQueue, uuid } from './queue.js';
 import { backoffDelay, flush } from './sync.js';
 import { formatMMSS, remainingSeconds } from './timer.js';
@@ -26,6 +27,10 @@ export function createSessionApp(cfg, deps = {}) {
         idx: 0,
         warmupDone: false,
         draft: { set_no: 1, weight: null, reps: 0 },
+        noteDraft: '',
+        soundOn: true,
+        _hold: null,
+        _title: null,
         tourStep: 0, // tur sesi pertama (0 = tidak tampil)
         editing: null, // uuid set yang sedang diedit
         pending: null, // set yang menunggu jawaban "masih bisa berapa lagi"
@@ -67,6 +72,7 @@ export function createSessionApp(cfg, deps = {}) {
                     }
                 }
                 if (!this.snap) throw new Error('offline');
+                try { this.soundOn = globalThis.localStorage?.getItem('kalibra:sound') !== '0'; } catch { /* abaikan */ }
                 this.pendingOps = this._queue.size;
                 if (this.snap.session.sequence_no === 1 && !this.exercises.some((e) => e.sets.length) && !this.flag('kalibra:tour')) this.tourStep = 1;
                 this.precacheImages();
@@ -115,6 +121,11 @@ export function createSessionApp(cfg, deps = {}) {
             if (this.rest && this.restLeft === 0 && !this.restFired) {
                 this.restFired = true;
                 (deps.vibrate ?? ((p) => navigator.vibrate?.(p)))([200, 100, 200]);
+                this.beep();
+            }
+            if (typeof document !== 'undefined') {
+                this._title ??= document.title;
+                document.title = this.rest && this.restLeft > 0 ? `⏱ ${this.restLabel} · Kalibra` : this._title;
             }
         },
 
@@ -153,6 +164,13 @@ export function createSessionApp(cfg, deps = {}) {
         get allSetsDone() { return this.ex ? exerciseFinished(this.ex) : false; },
         get isLastExercise() { return this.exercises.slice(this.idx + 1).every((e) => !isOpen(e)); },
         get isWeighted() { return !!this.ex && isWeighted(this.ex); },
+        get plateText() {
+            if (this.ex?.load_type !== 'barbell' || !this.draft.weight) return '';
+            const r = platesPerSide(this.draft.weight);
+            if (!r) return this.t.plates_bar;
+            return this.t.plates_side.replace(':plates', r.plates.map((p) => this.fmt(p)).join(' + ')) + (r.remainder ? ' ' + this.t.plates_rest.replace(':kg', this.fmt(r.remainder)) : '');
+        },
+        get warmupDoneForEx() { return !!this.ex?.sets.some((s) => s.kind === 'warmup'); },
         get unitLabel() { return this.ex?.load_type === 'dumbbell' ? this.t.kg_per_hand : this.t.kg; },
         get unlogged() { return unloggedSets(this.exercises); },
         get loggedSetCount() { return this.exercises.reduce((n, e) => n + e.sets.length, 0); },
@@ -203,6 +221,79 @@ export function createSessionApp(cfg, deps = {}) {
                 this.pendingOps = this._queue.size;
                 await this.save();
             }
+        },
+
+        // ---------- daftar & urutan ----------
+        openList() { this.sheet = 'list'; },
+        goTo(i) {
+            if (!isOpen(this.exercises[i])) return;
+            this.idx = i;
+            this.rest = null;
+            this.editing = null;
+            this.sheet = null;
+            this.prepareDraft();
+            this.save();
+        },
+        /** "Kerjakan nanti": alat sedang dipakai → pindahkan exercise ke akhir urutan (hanya di HP, server tidak peduli urutan). */
+        deferExercise() {
+            const ex = this.ex;
+            if (!ex) return;
+            this.exercises.splice(this.idx, 1);
+            this.exercises.push(ex);
+            const next = this.exercises.findIndex((e, i) => i >= this.idx && isOpen(e));
+            this.idx = next === -1 ? this.total : next;
+            this.sheet = null;
+            this.rest = null;
+            this.prepareDraft();
+            this.notify(this.t.deferred);
+            this.save();
+        },
+        openSkip() { this.sheet = 'skip'; },
+
+        // ---------- catatan ----------
+        openNote() { this.noteDraft = this.ex?.note ?? ''; this.sheet = 'note'; },
+        saveNote() {
+            const note = this.noteDraft.trim().slice(0, 280);
+            this.ex.note = note || null;
+            this.enqueue('note_set', { exercise_id: this.ex.exercise.id, note });
+            this.sheet = null;
+            this.save();
+        },
+
+        // ---------- set pemanasan ----------
+        logWarmup() {
+            const ex = this.ex;
+            const row = { uuid: uuid(), set_no: 1, kind: 'warmup', weight_kg: this.warmupHint, reps: 8, reserve: null, technique_flag: false, discomfort: 'none' };
+            this.upsertLocalSet(ex, row);
+            this.enqueue('set_upserted', { set_uuid: row.uuid, session_exercise_id: ex.id, ...this.opSet(row) });
+            this.save();
+        },
+
+        // ---------- tombol tahan (ulang cepat) ----------
+        hold(fn) {
+            fn();
+            this.release();
+            this._hold = setTimeout(() => (this._hold = setInterval(fn, 90)), 400);
+        },
+        release() { clearTimeout(this._hold); clearInterval(this._hold); this._hold = null; },
+
+        // ---------- bunyi & judul tab saat istirahat ----------
+        toggleSound() { this.soundOn = !this.soundOn; try { globalThis.localStorage?.setItem('kalibra:sound', this.soundOn ? '1' : '0'); } catch { /* abaikan */ } },
+        beep() {
+            if (!this.soundOn || typeof window === 'undefined') return;
+            try {
+                const ctx = (this._audio ??= new (window.AudioContext || window.webkitAudioContext)());
+                [0, 0.25].forEach((delay) => {
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.frequency.value = 880;
+                    g.gain.setValueAtTime(0.18, ctx.currentTime + delay);
+                    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.2);
+                    o.connect(g).connect(ctx.destination);
+                    o.start(ctx.currentTime + delay);
+                    o.stop(ctx.currentTime + delay + 0.2);
+                });
+            } catch { /* audio tidak tersedia */ }
         },
 
         // ---------- tur sesi pertama ----------
