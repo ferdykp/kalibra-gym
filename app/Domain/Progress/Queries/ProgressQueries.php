@@ -10,13 +10,14 @@ use App\Models\SetLog;
 use App\Models\User;
 use App\Models\WorkoutSession;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 
 /** 07 §6: ExerciseProgress, WeeklyConsistency, PersonalRecords. Semua dibatasi ke pengguna. */
 final class ProgressQueries
 {
-    /** @return Collection<int, SessionExercise> baris session_exercises yang sudah dievaluasi, terlama dulu */
-    private function performed(User $user, ?int $exerciseId = null): Collection
+    /** @return EloquentCollection<int, SessionExercise> baris session_exercises yang sudah dievaluasi, terlama dulu */
+    private function performed(User $user, ?int $exerciseId = null): EloquentCollection
     {
         return SessionExercise::query()
             ->where('session_exercises.user_id', $user->id)
@@ -121,17 +122,61 @@ final class ProgressQueries
         return $out;
     }
 
-    /** @return list<array{name: string, weight: float, date: string}> PR tertinggi per exercise */
+    /** @return list<array{name: string, weight: float, date: string, e1rm: ?float}> PR tertinggi per exercise + estimasi 1RM terbaik (PRG-10) */
     public function personalRecords(User $user): array
     {
         $tz = $user->profile->timezone ?? 'Asia/Jakarta';
+        $maxReps = (int) config('training.progress.e1rm_max_reps');
+        $rows = $this->performed($user)->where('measure_type', 'weight_reps')->whereNotNull('performed_weight_kg')->values();
+        $rows->load(['sets' => fn ($q) => $q->where('kind', 'working')->whereNotNull('weight_kg')->where('reps', '>', 0)]);
 
-        return $this->performed($user)->where('measure_type', 'weight_reps')->whereNotNull('performed_weight_kg')->groupBy('exercise_id')
-            ->map(function (Collection $rows) use ($tz) {
+        return $rows->groupBy('exercise_id')
+            ->map(function (Collection $rows) use ($tz, $maxReps) {
                 $best = $rows->sortByDesc('performed_weight_kg')->first();
+                $e1rm = $rows->flatMap->sets->where('reps', '<=', $maxReps)->map(fn ($s) => self::epley((float) $s->weight_kg, (int) $s->reps))->max();
 
-                return ['name' => $best->exercise->displayName(), 'weight' => (float) $best->performed_weight_kg, 'date' => CarbonImmutable::instance($best->session->started_at)->setTimezone($tz)->translatedFormat('d M Y')];
+                return ['name' => $best->exercise->displayName(), 'weight' => (float) $best->performed_weight_kg, 'date' => CarbonImmutable::instance($best->session->started_at)->setTimezone($tz)->translatedFormat('d M Y'), 'e1rm' => $e1rm];
             })->sortByDesc('weight')->values()->all();
+    }
+
+    /** PRG-10: estimasi 1RM Epley, dibulatkan 0,5 kg. */
+    public static function epley(float $weight, int $reps): float
+    {
+        return $reps <= 1 ? $weight : round($weight * (1 + $reps / 30) * 2) / 2;
+    }
+
+    /**
+     * Kalender latihan satu bulan (zona waktu pengguna): tanggal → jenis hari.
+     *
+     * @return array{month: CarbonImmutable, days: array<string, string>}
+     */
+    public function calendar(User $user, ?string $month = null): array
+    {
+        $tz = $user->profile->timezone ?? 'Asia/Jakarta';
+        $start = ($month !== null && preg_match('/^\d{4}-\d{2}$/', $month) ? CarbonImmutable::createFromFormat('!Y-m', $month, $tz) : CarbonImmutable::now($tz))->startOfMonth();
+        $dbTz = config('app.timezone');
+        $days = [];
+        WorkoutSession::where('user_id', $user->id)->whereIn('status', ['finished', 'auto_finished'])
+            ->whereBetween('started_at', [$start->setTimezone($dbTz), $start->addMonth()->setTimezone($dbTz)])
+            ->get(['started_at', 'counted', 'kind', 'deload'])
+            ->each(function (WorkoutSession $s) use (&$days, $tz) {
+                $d = CarbonImmutable::instance($s->started_at)->setTimezone($tz)->format('Y-m-d');
+                $type = $s->kind === 'free' ? 'free' : ($s->deload ? 'deload' : ($s->counted ? 'counted' : 'partial'));
+                // satu hari bisa punya beberapa sesi: program dihitung > deload > bebas > sebagian
+                $rank = ['counted' => 4, 'deload' => 3, 'free' => 2, 'partial' => 1];
+                if (! isset($days[$d]) || $rank[$type] > $rank[$days[$d]]) {
+                    $days[$d] = $type;
+                }
+            });
+
+        return ['month' => $start, 'days' => $days];
+    }
+
+    /** @return list<array{date: string, label: string, weight: float}> riwayat berat badan, terlama dulu */
+    public function bodyWeights(User $user, int $limit = 90): array
+    {
+        return $user->bodyWeights()->latest('measured_on')->limit($limit)->get()->reverse()
+            ->map(fn ($w) => ['date' => $w->measured_on->toDateString(), 'label' => $w->measured_on->translatedFormat('d M'), 'weight' => $w->weight_kg])->values()->all();
     }
 
     /** @return Collection<int, WorkoutSession> */

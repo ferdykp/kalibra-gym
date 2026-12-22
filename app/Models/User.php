@@ -49,6 +49,18 @@ class User extends Authenticatable
         return $this->hasMany(ExerciseNote::class);
     }
 
+    /** @return HasMany<Routine, $this> */
+    public function routines(): HasMany
+    {
+        return $this->hasMany(Routine::class);
+    }
+
+    /** @return HasMany<BodyWeight, $this> */
+    public function bodyWeights(): HasMany
+    {
+        return $this->hasMany(BodyWeight::class);
+    }
+
     /** @return HasMany<Program, $this> */
     public function programs(): HasMany
     {

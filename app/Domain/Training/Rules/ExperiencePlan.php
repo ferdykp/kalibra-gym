@@ -41,7 +41,35 @@ final class ExperiencePlan
         return max(min($allowed), min($requested, max($allowed)));
     }
 
-    public function split(string $experience, int $days): string
+    /**
+     * SPL-01 (docs/02 §3.13): split yang boleh dipilih untuk level dan jumlah hari ini (default ada di urutan pertama).
+     *
+     * @return list<string>
+     */
+    public function splitOptions(string $experience, int $days): array
+    {
+        $options = [$this->defaultSplit($experience, $days), 'full_body'];
+        if (in_array($experience, ['intermediate', 'advanced'], true)) {
+            if ($days >= $this->config->int('experience.upper_lower_min_days')) {
+                $options[] = 'upper_lower';
+            }
+            if ($days >= $this->config->int('experience.ppl_min_days')) {
+                $options[] = 'ppl';
+            }
+        }
+
+        return array_values(array_unique($options));
+    }
+
+    /** EXP-03/05 + SPL-01: pilihan pengguna dipakai bila sah; selain itu default level. */
+    public function split(string $experience, int $days, ?string $preference = null): string
+    {
+        return $preference !== null && in_array($preference, $this->splitOptions($experience, $days), true)
+            ? $preference
+            : $this->defaultSplit($experience, $days);
+    }
+
+    private function defaultSplit(string $experience, int $days): string
     {
         return match (true) {
             $experience === 'advanced' && $days >= $this->config->int('experience.ppl_min_days') => 'ppl',

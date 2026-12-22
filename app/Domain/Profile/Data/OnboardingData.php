@@ -22,5 +22,6 @@ final readonly class OnboardingData
         public ?float $weightKg = null,
         public array $trainingDays = [],
         public string $experience = 'none',
+        public ?string $splitPreference = null,
     ) {}
 }

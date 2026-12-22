@@ -89,3 +89,19 @@ test('mahir 5 hari: Push/Pull/Legs mulai fase 3, sesi berputar Push → Pull →
     $this->actingAs($u)->get('/program')->assertOk()->assertSee('Push')->assertSee('Pull')->assertSee('Legs')->assertSee('How does Push/Pull/Legs work?');
     $this->get('/program/summary')->assertOk()->assertSee('Push/Pull/Legs');
 });
+
+test('SPL-01: split dipilih di onboarding dan saat ulang program; pilihan tidak sah jatuh ke default', function () {
+    $u = User::factory()->create();
+    $this->actingAs($u)->post('/disclaimer');
+    $this->post('/onboarding', ['experience' => 'intermediate', 'split' => 'ppl', 'goal' => 'muscle', 'days' => 3, 'training_days' => [1, 3, 5], 'minutes' => 75, 'equipment' => $this->common])
+        ->assertRedirect('/program/summary');
+    $u = $u->fresh();
+    expect($u->profile->split_preference)->toBe('ppl')->and($u->activeProgram->split)->toBe('ppl')
+        ->and($u->activeProgram->sessionTypes())->toBe(['A', 'B', 'C']);
+
+    $this->post('/profile/restart', ['password' => 'password', 'split' => 'upper_lower'])->assertRedirect('/program/summary');
+    expect($u->fresh()->activeProgram->split)->toBe('full_body'); // UL butuh ≥ 4 hari → default menengah 3 hari
+
+    $this->post('/onboarding', ['split' => 'bro_split'])->assertRedirect(); // sudah onboarding; nilai aneh tidak diproses
+    $this->post('/profile/restart', ['password' => 'password', 'split' => 'bro_split'])->assertSessionHasErrors('split', null, 'restart');
+});

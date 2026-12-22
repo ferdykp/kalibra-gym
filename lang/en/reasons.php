@@ -18,6 +18,8 @@ return [
     'technique_hold' => ':exercise: let\'s clean up the technique first. Check the guide before your next session.',
     'bodyweight_upgrade' => ':exercise feels easy now. A tougher variation is available.',
     'not_evaluated' => '',
+    'carried_over' => ':exercise starts at :weight kg, your last working weight.',
+    'summary_free' => 'Custom workout done! Sets and records are saved to your history.',
     'summary_title' => [
         1 => 'Workout done! You are building a strong foundation.',
         2 => 'Workout done! Consistency is what drives progress.',

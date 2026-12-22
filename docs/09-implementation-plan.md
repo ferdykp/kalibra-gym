@@ -149,6 +149,19 @@ Semua di `app/Domain/Training/Rules/`, murni, dengan test di `tests/Unit/Rules/`
 | T9.2 | Keamanan: rate limit, header (CSP dll.), validasi batas angka, `AuthorizationTest` menyeluruh | semua | 06 §9 |
 | T9.3 | Server produksi + staging, `deploy.sh`, Supervisor, cron, backup + uji restore, uptime monitor | T9.2 | Produksi jalan di HTTPS, registrasi ditutup |
 
+### M10 — Semua level (keputusan pemilik 2026-12-22)
+
+| ID | Task | Bergantung | DoD |
+| --- | --- | --- | --- |
+| T10.1 | Library di navigasi bawah HP (5 tab) **[UI]** | — | Tab Library aktif di HP |
+| T10.2 | Progres: kalender bulanan, estimasi 1RM (PRG-10), log + grafik berat badan **[UI]** | T7.2 | `ProgressTest` (US-32, US-34, US-36) |
+| T10.3 | Rutinitas custom + sesi bebas (CUS-01..05) **[UI]** | T5.9, T6.2 | `RoutineTest`, `routineForm.test.js` (US-33) |
+| T10.4 | Lanjut setelah lulus: deload lulusan, naik level, beban dibawa (CYC-01..03) **[UI]** | T6.4 | `Package1Test`, `ExperienceRulesTest` (US-35) |
+| T10.5 | Pilihan split saat ulang program (SPL-01) **[UI]** | T10.4 | `ExperienceRulesTest` |
+| T10.6 | Pilihan split di onboarding (langkah jadwal, hanya menengah/mahir) **[UI]** | T10.5 | `ExperienceTest` |
+| T10.7 | Salin sesi program jadi custom workout **[UI]** | T10.3 | `RoutineTest` |
+| T10.8 | Beranda: set × rep di pratinjau, kartu custom workouts; ringkasan program menyapa dengan nama **[UI]** | T10.3 | `RoutineTest`, `ProgramPagesTest` |
+
 ## 4. Risiko per milestone
 
 | Milestone | Risiko | Mitigasi |

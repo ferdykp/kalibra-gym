@@ -7,7 +7,9 @@ use App\Domain\Profile\Data\OnboardingData;
 use App\Domain\Training\Actions\AdvancePhase;
 use App\Models\Adjustment;
 use App\Models\Equipment;
+use App\Models\Exercise;
 use App\Models\User;
+use App\Models\WorkoutSession;
 use Database\Seeders\DatabaseSeeder;
 
 beforeEach(function () {
@@ -61,4 +63,30 @@ test('halaman error berbahasa Inggris', function () {
 
 test('Beranda: pratinjau isi sesi dan pesan saat offline tersedia', function () {
     $this->actingAs($this->user)->get('/home')->assertSee('Leg press')->assertSee('Connect to the internet to start');
+});
+
+test('CYC-01..03: lulus → deload berkala; naik level membawa beban tanpa kalibrasi ulang', function () {
+    $legPress = Exercise::where('source_ref', 'Leg_Press')->firstOrFail();
+    WorkoutSession::query()->delete();
+    $uuid = pgSession($this, now()->subDay()->toDateTimeString(), 50); // riwayat: Leg press 50 kg
+    $this->program->refresh()->update(['counted_sessions' => 36, 'phase_boundaries' => [6, 24, 36]]);
+    app(AdvancePhase::class)->handle($this->program->fresh());
+    expect($this->program->fresh()->deload_every)->toBe(6);
+
+    $this->actingAs($this->user->fresh())->post('/graduate/level-up')->assertRedirect('/program/summary');
+    $this->user->refresh();
+    $new = $this->user->activeProgram;
+    expect($this->user->profile->experience)->toBe('intermediate')
+        ->and($new->id)->not->toBe($this->program->id)
+        ->and($new->current_phase)->toBe(3);
+    $pe = $new->exercises()->where('exercise_id', $legPress->id)->first();
+    if ($pe !== null) { // Leg press bisa saja tidak terpilih untuk split baru
+        expect($pe->working_weight_kg)->toEqual(50)->and($pe->needsCalibration())->toBeFalse()
+            ->and(Adjustment::where('program_exercise_id', $pe->id)->where('rule_id', 'CYC-03')->exists())->toBeTrue();
+    }
+    expect(Adjustment::where('program_id', $new->id)->where('rule_id', 'CYC-03')->count())->toBeGreaterThan(0);
+
+    // level menengah tidak bisa "naik level" lagi lewat jalur ini
+    $new->update(['graduated_at' => now()]);
+    $this->actingAs($this->user->fresh())->post('/graduate/level-up')->assertForbidden();
 });

@@ -10,6 +10,14 @@
             <p class="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-gray-300">{{ __('program.graduate.body') }}</p>
             <p class="num mt-4 text-brand-200">{{ __('program.graduate.stats', ['sessions' => $program->counted_sessions, 'prs' => $prs]) }}</p>
             <form method="POST" action="{{ route('program.graduate.seen') }}" class="mt-10">@csrf<button class="btn-primary min-h-[56px] px-14 text-base">{{ __('program.graduate.cta') }}</button></form>
+            <p class="mx-auto mt-4 max-w-md text-sm text-gray-400">{{ __('program.graduate.continue_hint') }}</p>
+            @if (in_array(auth()->user()->profile->experience ?? 'none', ['none', 'novice'], true))
+                <div class="card card-pad mx-auto mt-8 max-w-md text-left">
+                    <p class="font-semibold">{{ __('program.graduate.level_up_title') }}</p>
+                    <p class="mt-1 text-sm text-gray-400">{{ __('program.graduate.level_up_body') }}</p>
+                    <form method="POST" action="{{ route('program.level-up') }}" class="mt-4" onsubmit="return confirm(@js(__('program.graduate.level_up_confirm')))">@csrf<button class="btn-ghost w-full">{{ __('program.graduate.level_up') }}</button></form>
+                </div>
+            @endif
         </div>
     </div>
 </x-app-layout>

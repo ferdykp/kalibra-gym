@@ -266,7 +266,7 @@ Nilai-nilai ini adalah default yang masuk akal, bukan hasil penelitian khusus. S
 
 ## 10. Di luar V1
 
-Cek kondisi sebelum sesi (capek/kurang tidur → sesi ringan), deload terjadwal, program lanjutan setelah fase 3, progresi cardio, penyesuaian berbasis AI.
+Cek kondisi sebelum sesi (capek/kurang tidur → sesi ringan), progresi cardio, penyesuaian berbasis AI. (Deload terjadwal dan program setelah fase 3 kini ada: §3.9, §3.13.)
 
 ## Sumber
 
@@ -297,3 +297,22 @@ Cek kondisi sebelum sesi (capek/kurang tidur → sesi ringan), deload terjadwal,
 - **NUT-01** Protein harian = berat × g/kg per tujuan (`config/training.php` → `nutrition.protein_g_per_kg`), dibulatkan ke 5 g.
 - **NUT-02** Kalori = Mifflin-St Jeor × faktor aktivitas per hari latihan × (1 + penyesuaian tujuan), dibulatkan ke 50 kkal; hanya bila jenis kelamin, tinggi, dan tahun lahir diisi.
 - **NUT-03** Air = berat × 35 ml. Ditampilkan sebagai estimasi, bukan saran medis.
+
+### 3.11 Rekor dan estimasi 1RM (catatan implementasi 2026-12-22, keputusan pemilik)
+
+- **PRG-10** Estimasi 1RM per exercise = maksimum Epley `beban × (1 + repetisi/30)` dari set kerja berbeban dengan repetisi ≤ `progress.e1rm_max_reps` (10), dibulatkan 0,5 kg; satu repetisi = beban itu sendiri. Hanya untuk tampilan Progres, **tidak** dipakai progresi.
+
+### 3.12 Latihan custom / sesi bebas (catatan implementasi 2026-12-22, keputusan pemilik)
+
+- **CUS-01** Pengguna boleh membuat rutinitas sendiri: nama + 1–15 exercise aktif dari Library, masing-masing set 1–10, repetisi (atau detik/menit) 1–100, istirahat 0–600 detik; maksimal 20 rutinitas (`routines.*`). Satu jenis sesi program bisa disalin jadi rutinitas (set, `rep_max`, istirahat program saat itu); salinan berdiri sendiri dan tidak ikut berubah bersama program.
+- **CUS-02** Jenis ukuran exercise di sesi bebas: dari kandidat slot bila exercise itu ada di katalog program (prioritas terkecil); selain itu `cardio` (kategori cardio), `time` (stretching), `bodyweight_reps` (alat Bodyweight), atau `weight_reps`. Tipe beban/step/minimum mengikuti tabel 4.3.
+- **CUS-03** Sesi bebas hanya mencatat performa (`performed_*`) dan PR dibanding semua sesi sebelumnya untuk exercise itu. Tidak ada progresi, penyesuaian, penawaran, deload, atau pergantian fase.
+- **CUS-04** Target beban = beban kerja terakhir exercise itu dari sesi mana pun. Exercise berbeban tanpa riwayat: isi beban manual atau kalibrasi (alur CAL), tanpa menulis ke program.
+- **CUS-05** Sesi bebas tidak dihitung (STR-05), tidak memajukan urutan (STR-03), dan tidak mengubah `last_session_finished_at` (jadi tidak memengaruhi GAP-xx). Tetap berlaku satu sesi aktif per pengguna.
+
+### 3.13 Program setelah lulus dan pilihan split (catatan implementasi 2026-12-22, keputusan pemilik)
+
+- **CYC-01** STR-07 diperluas: fase 4 berjalan tanpa batas dengan parameter fase 3. Saat lulus, program tanpa deload (`none`/`novice`) mendapat deload setiap `deload.graduated_every_weeks` (6) minggu menurut DEL-01..03.
+- **CYC-02** Layar kelulusan menawarkan "naik level" untuk `none`/`novice`: pengalaman jadi `intermediate`, hari dibatasi EXP-04, lalu program baru dibuat seperti "Ulang program" (riwayat tetap).
+- **CYC-03** Setiap program baru (naik level atau ulang program) memakai beban kerja terakhir dari riwayat untuk exercise berbeban yang sama: tanpa kalibrasi, target repetisi = `rep_min` (seperti CAL-08). Ditulis sebagai `adjustments` dengan `rule_id = CYC-03`, `reason_code = carried_over`.
+- **SPL-01** Pengguna boleh memilih split di onboarding (langkah jadwal) dan saat "Ulang program": `full_body` selalu; `upper_lower` bila level menengah/mahir dan ≥ 4 hari; `ppl` bila level menengah/mahir dan ≥ 3 hari. Pilihan yang tidak sah untuk level/hari diabaikan dan split default EXP-03/05 dipakai. Disimpan di `user_profiles.split_preference`.

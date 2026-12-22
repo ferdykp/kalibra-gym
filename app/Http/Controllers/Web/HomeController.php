@@ -117,6 +117,7 @@ final class HomeController extends Controller
                 'schedule' => $schedule->build($request->user(), $program),
                 'ahead' => collect($schedule->upcoming($request->user(), $program, 4))->mapWithKeys(fn ($u) => [$u['date']->toDateString() => $u['type']])->all(),
                 'recap' => $this->recap($request->user(), $program),
+                'routines' => $request->user()->routines()->withCount('exercises')->latest('updated_at')->limit(3)->get(),
             ];
         }
 

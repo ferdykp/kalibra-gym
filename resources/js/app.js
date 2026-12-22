@@ -1,12 +1,14 @@
 import Alpine from 'alpinejs';
 import { bodyAdvice } from './bodyAdvice.js';
 import { registerCharts } from './charts.js';
+import { routineForm } from './routineForm.js';
 import { registerSessionApp } from './session/sessionApp.js';
 
 window.Alpine = Alpine;
 registerSessionApp(Alpine);
 registerCharts(Alpine);
 Alpine.magic('bmi', () => bodyAdvice);
+Alpine.data('routineForm', routineForm);
 
 // Petunjuk pasang aplikasi (PWA). Android/desktop: prompt bawaan; iOS: instruksi "Tambahkan ke Layar Utama".
 let installPrompt = null;

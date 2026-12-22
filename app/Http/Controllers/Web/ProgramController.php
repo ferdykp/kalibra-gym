@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Web;
 
+use App\Domain\Program\Actions\RestartProgram;
 use App\Domain\Program\Actions\SwapExercise;
+use App\Domain\Program\InsufficientEquipment;
 use App\Domain\Program\Queries\ProgramOverview;
 use App\Domain\Program\Queries\WarmupPlan;
 use App\Domain\Program\Queries\WeekSchedule;
+use App\Domain\Training\Rules\ExperiencePlan;
 use App\Http\Controllers\Controller;
 use App\Models\Adjustment;
 use App\Models\Exercise;
@@ -119,6 +122,24 @@ final class ProgramController extends Controller
         $request->user()->activeProgram?->update(['graduation_seen_at' => now()]);
 
         return redirect()->route('dashboard');
+    }
+
+    /** CYC-02: setelah lulus, pemula bisa naik ke level menengah (program baru, beban dibawa lewat CYC-03). */
+    public function levelUp(Request $request, RestartProgram $restart, ExperiencePlan $plan): RedirectResponse
+    {
+        $user = $request->user();
+        $program = $user->activeProgram;
+        $profile = $user->profile;
+        abort_if($program?->graduated_at === null || ! in_array($profile->experience ?? 'none', ['none', 'novice'], true), 403);
+        $program->update(['graduation_seen_at' => now()]);
+        $profile->update(['experience' => 'intermediate', 'split_preference' => null, 'days_per_week' => $plan->days('intermediate', (int) ($profile->requested_days_per_week ?? $profile->days_per_week))]);
+        try {
+            $restart->handle($user);
+        } catch (InsufficientEquipment) {
+            return redirect()->route('profile.edit')->with('status', __('profile.restart_failed'));
+        }
+
+        return redirect()->route('program.summary');
     }
 
     /** Momen naik fase (PHS-02) sudah dibaca. */

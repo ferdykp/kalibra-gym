@@ -24,6 +24,12 @@ final class DeloadPolicy
         return $v === null ? null : (int) $v;
     }
 
+    /** CYC-01: setelah lulus (fase 4) program terus berjalan; level tanpa deload mendapat deload berkala. */
+    public function afterGraduation(?int $current): int
+    {
+        return $current ?? $this->config->int('deload.graduated_every_weeks');
+    }
+
     public function isDeload(int $countedSessions, int $daysPerWeek, ?int $every): bool
     {
         if ($every === null || $every < 2 || $daysPerWeek < 1) {

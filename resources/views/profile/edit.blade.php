@@ -137,6 +137,10 @@
                             <label class="block text-sm text-gray-400">{{ __('profile.restart_experience') }}
                                 <select name="experience" class="field mt-1.5">@foreach (__('onboarding.experience') as $key => [$title])<option value="{{ $key }}" @selected(($profile?->experience ?? 'none') === $key)>{{ $title }}</option>@endforeach</select>
                             </label>
+                            <label class="block text-sm text-gray-400">{{ __('profile.restart_split') }}
+                                <select name="split" class="field mt-1.5"><option value="">{{ __('profile.split_auto') }}</option>@foreach (__('profile.splits') as $key => $label)<option value="{{ $key }}" @selected($profile?->split_preference === $key)>{{ $label }}</option>@endforeach</select>
+                                <span class="mt-1 block text-xs text-gray-500">{{ __('profile.split_hint') }}</span>
+                            </label>
                             <label class="block text-sm text-gray-400">{{ __('profile.restart_confirm') }}<x-password-input id="restart_password" class="mt-1.5" /></label>
                             <x-input-error :messages="$errors->restart->get('password')" />
                             <button class="btn w-full border border-warn-400/50 bg-warn-500/15 text-warn-200 hover:bg-warn-500/25">{{ __('profile.restart') }}</button>

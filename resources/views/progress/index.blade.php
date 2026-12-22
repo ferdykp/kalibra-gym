@@ -3,10 +3,57 @@
         <x-slot name="actions"><a href="{{ route('progress.history') }}" class="chip">{{ __('progress.tab_history') }}</a></x-slot>
     </x-page-header></x-slot>
 
+
+    @php
+        $m = $calendar['month'];
+        $lead = $m->dayOfWeekIso - 1;
+        $dayClass = ['counted' => 'bg-brand-400 text-gray-950 font-bold', 'deload' => 'bg-brand-400/40 text-gray-50', 'free' => 'bg-ok-400/70 text-gray-950 font-bold', 'partial' => 'ring-1 ring-brand-400/60 text-gray-100'];
+        $today = \Carbon\CarbonImmutable::now(auth()->user()->profile->timezone ?? 'Asia/Jakarta')->format('Y-m-d');
+    @endphp
+    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section class="card card-pad">
+            <div class="flex items-center justify-between">
+                <p class="eyebrow">{{ __('progress.calendar') }}</p>
+                <div class="flex items-center gap-1">
+                    <a href="{{ route('progress', ['month' => $m->subMonth()->format('Y-m')]) }}" class="chip h-9 w-9 justify-center px-0" aria-label="{{ __('progress.prev_month') }}">‹</a>
+                    <span class="min-w-[7.5rem] text-center text-sm font-semibold">{{ $m->translatedFormat('F Y') }}</span>
+                    <a href="{{ route('progress', ['month' => $m->addMonth()->format('Y-m')]) }}" class="chip h-9 w-9 justify-center px-0" aria-label="{{ __('progress.next_month') }}">›</a>
+                </div>
+            </div>
+            <div class="mt-4 grid grid-cols-7 gap-1.5 text-center text-xs">
+                @foreach (__('progress.weekdays') as $wd)<span class="pb-1 text-gray-500">{{ $wd }}</span>@endforeach
+                @for ($i = 0; $i < $lead; $i++)<span></span>@endfor
+                @for ($d = $m; $d->month === $m->month; $d = $d->addDay())
+                    @php $type = $calendar['days'][$d->format('Y-m-d')] ?? null; @endphp
+                    <span class="grid aspect-square place-items-center rounded-lg {{ $type ? $dayClass[$type] : 'text-gray-400' }} {{ $d->format('Y-m-d') === $today ? 'outline outline-1 outline-gray-400' : '' }}" @if ($type) title="{{ __('progress.day_types.'.$type) }}" @endif>{{ $d->day }}</span>
+                @endfor
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
+                @foreach (['counted', 'deload', 'free', 'partial'] as $t)<li class="flex items-center gap-1.5"><span class="h-3 w-3 rounded {{ $dayClass[$t] }}"></span>{{ __('progress.day_types.'.$t) }}</li>@endforeach
+            </ul>
+        </section>
+
+        <section class="card card-pad flex flex-col">
+            <p class="eyebrow">{{ __('progress.body_weight') }}</p>
+            <form method="POST" action="{{ route('progress.body-weight') }}" class="mt-3 flex gap-2">
+                @csrf
+                <label class="sr-only" for="weight_kg">{{ __('progress.body_weight') }}</label>
+                <input id="weight_kg" name="weight_kg" type="number" step="0.1" min="25" max="300" inputmode="decimal" required value="{{ old('weight_kg', auth()->user()->profile?->weight_kg) }}" class="field flex-1" placeholder="kg">
+                <button class="btn-primary shrink-0">{{ __('progress.weight_save') }}</button>
+            </form>
+            <x-input-error :messages="$errors->get('weight_kg')" class="mt-2" />
+            @if (count($bodyWeights) > 1)
+                <div class="relative mt-4 h-44 flex-1" x-data="lineChart(@js(array_column($bodyWeights, 'label')), @js(array_column($bodyWeights, 'weight')), @js(__('progress.body_weight')))"><canvas x-ref="canvas" role="img" aria-label="{{ __('progress.body_weight') }}"></canvas></div>
+            @else
+                <p class="mt-4 text-sm text-gray-400">{{ __('progress.weight_hint') }}</p>
+            @endif
+        </section>
+    </div>
+
     @if (count($exercises) === 0 && count($weeks) === 0)
-        <p class="card card-pad mx-auto max-w-lg text-center text-gray-300">{{ __('progress.empty') }}</p>
+        <p class="card card-pad mx-auto mt-6 max-w-lg text-center text-gray-300">{{ __('progress.empty') }}</p>
     @else
-        <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
             <section class="card card-pad flex flex-col xl:col-span-2">
                 <div class="flex items-end justify-between gap-4"><div><p class="eyebrow">{{ __('progress.consistency') }}</p><p class="mt-1 text-sm text-gray-400">{{ __('progress.consistency_hint') }}</p></div></div>
                 <div class="relative mt-5 h-56 flex-1 lg:min-h-[18rem]" x-data="consistencyChart(@js($weeks), @js(['planned' => __('progress.planned'), 'counted' => __('progress.counted')]))"><canvas x-ref="canvas" aria-label="{{ __('progress.consistency') }}" role="img"></canvas></div>
@@ -17,7 +64,7 @@
                 @if (count($records))
                     <div class="grid grid-cols-2 gap-3 xl:grid-cols-1">
                         @foreach (array_slice($records, 0, 4) as $r)
-                            <div class="card p-4"><p class="num display text-4xl">{{ rtrim(rtrim(number_format($r['weight'], 2, ',', ''), '0'), ',') }}<span class="ml-1 font-sans text-sm text-gray-400">kg</span></p><p class="mt-1 text-sm">{{ $r['name'] }}</p><p class="text-xs text-gray-500">{{ $r['date'] }}</p></div>
+                            <div class="card p-4"><p class="num display text-4xl">{{ rtrim(rtrim(number_format($r['weight'], 2, ',', ''), '0'), ',') }}<span class="ml-1 font-sans text-sm text-gray-400">kg</span></p><p class="mt-1 text-sm">{{ $r['name'] }}</p><p class="text-xs text-gray-500">{{ $r['date'] }}</p>@if ($r['e1rm'])<p class="mt-1 text-xs text-gray-400">{{ __('progress.e1rm', ['kg' => rtrim(rtrim(number_format($r['e1rm'], 1, ',', ''), '0'), ',')]) }}</p>@endif</div>
                         @endforeach
                     </div>
                 @else

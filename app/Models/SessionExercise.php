@@ -26,6 +26,16 @@ class SessionExercise extends Model
         ];
     }
 
+    /** Beban kerja terakhir pengguna untuk exercise ini dari sesi mana pun (program atau bebas). */
+    public static function lastPerformedWeight(int $userId, int $exerciseId): ?float
+    {
+        $w = self::where('session_exercises.user_id', $userId)->where('session_exercises.exercise_id', $exerciseId)->whereNotNull('performed_weight_kg')
+            ->join('workout_sessions', 'workout_sessions.id', '=', 'session_exercises.workout_session_id')
+            ->orderByDesc('workout_sessions.started_at')->value('performed_weight_kg');
+
+        return $w === null ? null : (float) $w;
+    }
+
     /** @return HasMany<SetLog, $this> */
     public function sets(): HasMany
     {

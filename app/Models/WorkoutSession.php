@@ -21,7 +21,7 @@ class WorkoutSession extends Model
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['started_at' => 'datetime', 'finished_at' => 'datetime', 'evaluated_at' => 'datetime', 'counted' => 'bool'];
+        return ['started_at' => 'datetime', 'finished_at' => 'datetime', 'evaluated_at' => 'datetime', 'counted' => 'bool', 'deload' => 'bool'];
     }
 
     public function getRouteKeyName(): string
@@ -39,6 +39,18 @@ class WorkoutSession extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** CUS-01: sesi bebas dari rutinitas, di luar urutan program. */
+    public function isFree(): bool
+    {
+        return $this->kind === 'free';
+    }
+
+    /** @return BelongsTo<Routine, $this> */
+    public function routine(): BelongsTo
+    {
+        return $this->belongsTo(Routine::class);
     }
 
     /** @return BelongsTo<Program, $this> */

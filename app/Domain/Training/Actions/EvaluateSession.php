@@ -41,6 +41,9 @@ final class EvaluateSession
             if ($session->status === 'in_progress' || $session->evaluated_at !== null) {
                 return $session;
             }
+            if ($session->isFree()) {
+                return $this->evaluateFree($session);
+            }
             $firstAfterGap = $session->gap_policy !== 'none';
 
             foreach ($session->exercises()->with(['programExercise.program.user', 'sets'])->get() as $se) {
@@ -63,6 +66,35 @@ final class EvaluateSession
 
             return $session->refresh();
         });
+    }
+
+    /** CUS-03: sesi bebas hanya mencatat performa dan PR (dibanding semua sesi sebelumnya); tanpa progresi, penawaran, atau fase. */
+    private function evaluateFree(WorkoutSession $session): WorkoutSession
+    {
+        foreach ($session->exercises()->with('sets')->get() as $se) {
+            $working = $se->sets->where('kind', 'working')->sortBy('set_no')->values();
+            if ($se->measure_type === 'cardio' || $working->isEmpty() || in_array($se->status, ['skipped', 'swapped'], true)) {
+                continue;
+            }
+            $performed = $this->mostUsedWeight($working);
+            $best = SessionExercise::where('user_id', $session->user_id)->where('exercise_id', $se->exercise_id)->where('id', '!=', $se->id)->max('performed_weight_kg');
+            $se->update([
+                'performed_weight_kg' => $performed, 'performed_reps' => $working->pluck('reps')->all(),
+                'is_pr' => $performed !== null && $best !== null && $performed > (float) $best, 'status' => 'done',
+            ]);
+        }
+        $session->update(['evaluated_at' => now()]);
+        $this->achievements->handle($session->user()->firstOrFail(), $session);
+
+        return $session->refresh();
+    }
+
+    /** @param Collection<int, SetLog> $working */
+    private function mostUsedWeight($working): ?float
+    {
+        $weights = $working->pluck('weight_kg')->filter(fn ($w) => $w !== null)->map(fn ($w) => (string) $w);
+
+        return $weights->isEmpty() ? null : (float) $weights->countBy()->sortDesc()->keys()->first();
     }
 
     /** VAR-01: tawarkan gerakan lain untuk slot aksesori yang sudah sering dilakukan (sekali per exercise program). */
@@ -124,8 +156,7 @@ final class EvaluateSession
         if ($working->isEmpty()) {
             return;
         }
-        $weights = $working->pluck('weight_kg')->filter(fn ($w) => $w !== null)->map(fn ($w) => (string) $w);
-        $performed = $weights->isEmpty() ? null : (float) $weights->countBy()->sortDesc()->keys()->first();
+        $performed = $this->mostUsedWeight($working);
         $isPr = $performed !== null && $pe->best_weight_kg !== null && $performed > $pe->best_weight_kg;
         $se->update(['performed_weight_kg' => $performed, 'performed_reps' => $working->pluck('reps')->all(), 'is_pr' => $isPr]);
         if ($performed !== null && ($pe->best_weight_kg === null || $performed > $pe->best_weight_kg)) {

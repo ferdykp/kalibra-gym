@@ -7,7 +7,7 @@
             <x-brand class="shrink-0" />
             @php $types = $program->sessionTypes(); $ph = __('program.phases')[$program->current_phase]; @endphp
             <p class="eyebrow mt-6 [@media(max-height:760px)]:mt-3 lg:mt-10">{{ __('program.phase_n', ['n' => $program->current_phase]) }} · {{ $ph[0] }} · {{ __('program.split_label.'.$program->split) }}</p>
-            <h1 class="display mt-2 text-4xl leading-[1.02] sm:text-5xl lg:text-7xl [@media(max-height:760px)]:!text-4xl">{{ __('onboarding.summary_title') }}</h1>
+            <h1 class="display mt-2 text-4xl leading-[1.02] sm:text-5xl lg:text-7xl [@media(max-height:760px)]:!text-4xl">{{ __('onboarding.summary_title_named', ['name' => \Illuminate\Support\Str::of(auth()->user()->name)->before(' ')]) }}</h1>
             @if ($capped)<p class="card card-pad mt-3 max-w-2xl text-sm text-gray-300">{{ __('onboarding.frequency_capped', ['requested' => $capped]) }}</p>@endif
             <p class="mt-3 max-w-2xl leading-relaxed text-gray-300 lg:mt-5 lg:text-lg [@media(max-height:760px)]:hidden">{{ $program->current_phase === 1 ? __('onboarding.summary_phase1') : __('onboarding.summary_phase_later', ['goal' => $ph[1]]) }}</p>
             <p class="mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-brand-300/30 bg-brand-300/10 px-4 py-1.5 text-sm text-brand-100">{{ __('program.schedule.first_session', ['day' => __('program.weekdays')[$firstDay->isoWeekday()].', '.$firstDay->translatedFormat('j M')]) }}</p>

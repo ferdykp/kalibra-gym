@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Domain\Profile\Actions\CompleteOnboarding;
 use App\Domain\Profile\Data\OnboardingData;
+use App\Domain\Progress\Queries\ProgressQueries;
 use App\Models\Equipment;
 use App\Models\User;
 use App\Models\WorkoutSession;
@@ -69,4 +70,36 @@ test('riwayat sesi pengguna lain ditolak', function () {
     $other = pgUser();
     $this->actingAs($other)->get("/progress/session/{$uuid}")->assertForbidden();
     $this->get('/progress/exercise/leg-press')->assertNotFound(); // data pengguna lain tidak bocor
+});
+
+test('PRG-10: estimasi 1RM Epley dari set kerja terbaik (≤ batas repetisi)', function () {
+    expect(ProgressQueries::epley(100, 1))->toBe(100.0)
+        ->and(ProgressQueries::epley(30, 10))->toBe(40.0)
+        ->and(ProgressQueries::epley(62.5, 5))->toBe(73.0);
+
+    pgSession($this, now()->subDay()->toDateTimeString(), 30);
+    $this->actingAs($this->user)->get('/progress')->assertOk()->assertSee('Est. 1RM 40 kg');
+});
+
+test('kalender menandai hari latihan di bulan berjalan dan bisa dinavigasi', function () {
+    pgSession($this, now()->toDateTimeString(), 20);
+    $cal = app(ProgressQueries::class)->calendar($this->user->fresh());
+    expect(array_values($cal['days']))->toBe(['counted']);
+
+    $this->actingAs($this->user)->get('/progress?month=2020-01')->assertOk()->assertSee('January 2020');
+    $this->get('/progress?month=bukan-bulan')->assertOk(); // format salah → bulan berjalan
+});
+
+test('US-32: catat berat badan sekali per hari, ikut jadi berat profil, terisolasi per pengguna', function () {
+    $this->actingAs($this->user)->post('/progress/body-weight', ['weight_kg' => 80.24])->assertRedirect()->assertSessionHas('status');
+    $this->post('/progress/body-weight', ['weight_kg' => 79.9])->assertRedirect(); // hari yang sama → diganti
+    $this->post('/progress/body-weight', ['weight_kg' => 5])->assertSessionHasErrors('weight_kg');
+
+    expect($this->user->bodyWeights()->count())->toBe(1)
+        ->and($this->user->bodyWeights()->first()->weight_kg)->toBe(79.9)
+        ->and($this->user->profile->fresh()->weight_kg)->toBe(79.9);
+
+    $other = pgUser();
+    expect($other->bodyWeights()->count())->toBe(0);
+    $this->actingAs($other)->get('/progress')->assertOk()->assertDontSee('79.9');
 });
