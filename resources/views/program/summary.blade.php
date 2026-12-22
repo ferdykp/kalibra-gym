@@ -24,7 +24,7 @@
                         <div class="hidden items-center gap-3 md:flex"><span class="display grid h-10 w-10 place-items-center rounded-full border border-brand-300/40 text-2xl text-brand-200">{{ workout_number($type) }}</span><h2 class="text-lg font-semibold">{{ workout_name($type) }}</h2></div>
                         <ol class="divide-y divide-white/[.06] md:mt-3">
                             @foreach ($list as $e)
-                                <li class="flex items-center justify-between gap-3 py-2 text-sm md:py-2.5"><span class="truncate">{{ $e->exercise->displayName() }}</span><span class="num shrink-0 text-gray-400">{{ $e->measure_type === 'time' ? $e->sets.' × '.$e->rep_min.'–'.$e->rep_max.' dtk' : $e->sets.' × '.$e->rep_min.'–'.$e->rep_max }}</span></li>
+                                <li class="flex items-center justify-between gap-3 py-2 text-sm md:py-2.5 [@media(max-height:700px)]:!py-1.5"><span class="truncate">{{ $e->exercise->displayName() }}</span><span class="num shrink-0 text-gray-400">{{ $e->measure_type === 'time' ? $e->sets.' × '.$e->rep_min.'–'.$e->rep_max.' dtk' : $e->sets.' × '.$e->rep_min.'–'.$e->rep_max }}</span></li>
                             @endforeach
                         </ol>
                     </section>

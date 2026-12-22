@@ -109,7 +109,7 @@
                                     </button>
                                 </li>
                             </template>
-                            <template x-for="u in (allSetsDone || editing ? [] : upcoming)" :key="'u' + u.set_no">
+                            <template x-for="u in (allSetsDone || editing || pending ? [] : upcoming)" :key="'u' + u.set_no">
                                 <li><span class="chip !min-h-[40px] gap-2 border-dashed opacity-60"><span class="num" x-text="u.set_no + ' · ' + (isWeighted ? fmt(u.weight) + ' kg × ' : '') + u.reps"></span></span></li>
                             </template>
                         </ul>
@@ -119,9 +119,9 @@
                             <template x-if="pending">
                                 <div class="space-y-3">
                                     <div><p class="eyebrow" x-text="t.set.replace(':n', pending.set_no) + ' · ' + (pending.weight_kg != null ? fmt(pending.weight_kg) + ' kg × ' : '') + pending.reps"></p><p class="display mt-1 text-3xl" x-text="t.ask_title"></p><p class="mt-1 text-sm text-gray-400 [@media(max-height:700px)]:hidden" x-text="t.ask_sub"></p></div>
-                                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('4_plus')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
-                                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('2_3')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
-                                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('0_1')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
+                                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('4_plus')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
+                                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('2_3')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
+                                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('0_1')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
                                     <div class="flex flex-wrap gap-x-5 gap-y-1 pt-1 text-sm">
                                         <button :class="pending?.technique_flag ? 'text-brand-300 font-semibold' : 'text-gray-400'" @click="toggleTechnique()" x-text="t.flag_technique"></button>
                                         <button class="text-gray-400" @click="sheet = 'discomfort'" x-text="t.flag_discomfort"></button>
@@ -147,7 +147,7 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-2 text-sm [@media(max-height:700px)]:gap-1.5 [&_.chip]:[@media(max-height:700px)]:!min-h-[34px] [&_.chip]:[@media(max-height:700px)]:!px-3">
+                        <div x-show="!pending" class="flex flex-wrap gap-2 text-sm [@media(max-height:700px)]:gap-1.5 [&_.chip]:[@media(max-height:700px)]:!min-h-[34px] [&_.chip]:[@media(max-height:700px)]:!px-3">
                             <button class="chip" @click="sheet = 'guide'" x-text="t.how_to"></button>
                             <button class="chip" @click="sheet = 'swap'" x-show="ex.alternatives.length" x-text="t.swap"></button>
                             <button class="chip" @click="openNote()" x-text="t.note"></button>
@@ -194,10 +194,10 @@
                                     <span class="flex items-center gap-3"><button class="btn-ghost h-11 w-11" @click="calib.reps = Math.max(0, calib.reps - 1)">−</button><b class="num text-2xl" x-text="calib.reps"></b><button class="btn-ghost h-11 w-11" @click="calib.reps++">+</button></span>
                                 </div>
                                 <div><p class="font-semibold" x-text="t.ask_title"></p><p class="text-xs text-gray-400" x-text="t.ask_sub"></p></div>
-                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('6_plus')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_6_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_6_plus_sub"></span></button>
-                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('4_plus')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
-                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('2_3')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
-                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('0_1')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('6_plus')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_6_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_6_plus_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('4_plus')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('2_3')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('0_1')"><span class="whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
                                 <div class="flex gap-4 pt-1 text-sm text-gray-400">
                                     <button @click="calibAnswer('uncomfortable')" x-text="t.uncomfortable"></button>
                                     <button @click="calibAnswer('pain')" x-text="t.pain"></button>
