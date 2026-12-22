@@ -82,6 +82,10 @@ final class EvaluateSession
                 'performed_weight_kg' => $performed, 'performed_reps' => $working->pluck('reps')->all(),
                 'is_pr' => $performed !== null && $best !== null && $performed > (float) $best, 'status' => 'done',
             ]);
+            if ($performed !== null) { // rekor program ikut tahu, supaya sesi program berikutnya tidak salah menandai PR
+                ProgramExercise::where('program_id', $session->program_id)->where('exercise_id', $se->exercise_id)
+                    ->where(fn ($q) => $q->whereNull('best_weight_kg')->orWhere('best_weight_kg', '<', $performed))->update(['best_weight_kg' => $performed]);
+            }
         }
         $session->update(['evaluated_at' => now()]);
         $this->achievements->handle($session->user()->firstOrFail(), $session);

@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Cloudflare → Nginx: percayai X-Forwarded-* supaya skema/host redirect benar (https). Tanpa ini Location bisa
+        // berskema http, lalu CSP form-action 'self' memblok redirect setelah login → tombol berputar terus.
+        $middleware->trustProxies(at: '*');
         $middleware->statefulApi();
         $middleware->append(SecurityHeaders::class);
         $middleware->alias(['onboarded' => EnsureOnboarded::class]);

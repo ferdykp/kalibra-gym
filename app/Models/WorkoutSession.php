@@ -47,6 +47,20 @@ class WorkoutSession extends Model
         return $this->kind === 'free';
     }
 
+    /** Nama tampilan: nama rutinitas untuk sesi bebas, selain itu nama latihan menurut split program sesi itu (bukan program aktif). */
+    public function displayName(): string
+    {
+        return $this->isFree()
+            ? ($this->routine->name ?? __('program.routine_default'))
+            : workout_name($this->session_type, $this->program->split ?? null);
+    }
+
+    /** Label lencana bulat: 1/2, U/L, PS/PL/LG; sesi bebas memakai CU. */
+    public function badge(): string
+    {
+        return $this->isFree() ? 'CU' : workout_number($this->session_type, $this->program->split ?? null);
+    }
+
     /** @return BelongsTo<Routine, $this> */
     public function routine(): BelongsTo
     {

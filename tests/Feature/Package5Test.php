@@ -39,9 +39,9 @@ function p5Session($test): array
     return $test->postJson("/api/sessions/{$snap['session']['uuid']}/sync", ['ops' => $ops])->assertOk()->json();
 }
 
-test('navigasi (T10.1): 5 tab di HP termasuk Library; halaman rutinitas menandai tab Program', function () {
+test('navigasi (T11): 4 tab di HP termasuk Library, Profile di pojok kanan atas; halaman rutinitas menandai tab Program', function () {
     $html = $this->actingAs($this->user)->get('/home')->assertOk()->getContent();
-    expect($html)->toContain('grid-cols-5')->toContain('href="'.route('library').'"');
+    expect($html)->toContain('grid-cols-4')->toContain('href="'.route('library').'"')->toMatch('#href="'.preg_quote(route('profile.edit'), '#').'" aria-label="Profile"#');
     expect($this->get('/routines')->assertOk()->getContent())->toMatch('#href="'.preg_quote(route('program'), '#').'"[^>]*aria-current="page"#');
 });
 

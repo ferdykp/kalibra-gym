@@ -306,9 +306,9 @@ Cek kondisi sebelum sesi (capek/kurang tidur → sesi ringan), progresi cardio, 
 
 - **CUS-01** Pengguna boleh membuat rutinitas sendiri: nama + 1–15 exercise aktif dari Library, masing-masing set 1–10, repetisi (atau detik/menit) 1–100, istirahat 0–600 detik; maksimal 20 rutinitas (`routines.*`). Satu jenis sesi program bisa disalin jadi rutinitas (set, `rep_max`, istirahat program saat itu); salinan berdiri sendiri dan tidak ikut berubah bersama program.
 - **CUS-02** Jenis ukuran exercise di sesi bebas: dari kandidat slot bila exercise itu ada di katalog program (prioritas terkecil); selain itu `cardio` (kategori cardio), `time` (stretching), `bodyweight_reps` (alat Bodyweight), atau `weight_reps`. Tipe beban/step/minimum mengikuti tabel 4.3.
-- **CUS-03** Sesi bebas hanya mencatat performa (`performed_*`) dan PR dibanding semua sesi sebelumnya untuk exercise itu. Tidak ada progresi, penyesuaian, penawaran, deload, atau pergantian fase.
+- **CUS-03** Sesi bebas hanya mencatat performa (`performed_*`) dan PR dibanding semua sesi sebelumnya untuk exercise itu; `best_weight_kg` exercise program yang sama ikut dinaikkan bila terlampaui (hanya rekor, bukan target). Tidak ada progresi, penyesuaian, penawaran, deload, atau pergantian fase.
 - **CUS-04** Target beban = beban kerja terakhir exercise itu dari sesi mana pun. Exercise berbeban tanpa riwayat: isi beban manual atau kalibrasi (alur CAL), tanpa menulis ke program.
-- **CUS-05** Sesi bebas tidak dihitung (STR-05), tidak memajukan urutan (STR-03), dan tidak mengubah `last_session_finished_at` (jadi tidak memengaruhi GAP-xx). Tetap berlaku satu sesi aktif per pengguna.
+- **CUS-05** Sesi bebas tidak dihitung (STR-05), tidak memajukan urutan (STR-03), tidak mengubah `last_session_finished_at` (jadi tidak memengaruhi GAP-xx), dan tidak membuat sesi program hari itu dianggap selesai di jadwal. Tetap berlaku satu sesi aktif per pengguna.
 
 ### 3.13 Program setelah lulus dan pilihan split (catatan implementasi 2026-12-22, keputusan pemilik)
 

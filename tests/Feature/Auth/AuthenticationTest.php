@@ -51,4 +51,15 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
         $response->assertRedirect('/');
     }
+
+    public function test_redirect_after_login_keeps_https_behind_proxy(): void
+    {
+        // Cloudflare → Nginx: tanpa trustProxies Location berskema http dan diblok CSP form-action → tombol login berputar terus.
+        $user = User::factory()->create();
+
+        $response = $this->withHeaders(['X-Forwarded-Proto' => 'https', 'X-Forwarded-Port' => '443'])
+            ->post('/login', ['email' => $user->email, 'password' => 'password']);
+
+        $this->assertStringStartsWith('https://', (string) $response->headers->get('Location'));
+    }
 }
