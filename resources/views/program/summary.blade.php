@@ -1,27 +1,38 @@
 <x-app-layout :title="__('onboarding.summary_title')">
     <x-slot name="hideNav">1</x-slot>
-    <div class="relative min-h-screen overflow-hidden">
+    <div x-data="{ tab: 'A' }" class="relative flex h-[100dvh] flex-col overflow-hidden">
         <div class="pointer-events-none absolute -top-40 left-1/2 h-[32rem] w-[48rem] -translate-x-1/2 rounded-full bg-brand-400/[.12] blur-[120px]"></div>
-        <div class="relative mx-auto max-w-4xl px-5 py-12 lg:py-24">
-            <x-brand />
-            <p class="eyebrow mt-12">{{ __('onboarding.summary_phase_label') }}</p>
-            <h1 class="display mt-3 text-6xl leading-[1.05] lg:text-8xl">{{ __('onboarding.summary_title') }}</h1>
-            @if ($capped)<p class="card card-pad mt-6 max-w-2xl text-sm text-gray-300">{{ __('onboarding.frequency_capped', ['requested' => $capped]) }}</p>@endif
-            <p class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-300">{{ __('onboarding.summary_phase1') }}</p>
 
-            <div class="mt-10 grid gap-5 md:grid-cols-2">
+        <div class="relative mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col justify-center overflow-y-auto px-5 py-4 lg:py-8">
+            <x-brand class="shrink-0" />
+            <p class="eyebrow mt-6 [@media(max-height:760px)]:mt-3 lg:mt-10">{{ __('onboarding.summary_phase_label') }}</p>
+            <h1 class="display mt-2 text-4xl leading-[1.02] sm:text-5xl lg:text-7xl [@media(max-height:760px)]:!text-4xl">{{ __('onboarding.summary_title') }}</h1>
+            @if ($capped)<p class="card card-pad mt-3 max-w-2xl text-sm text-gray-300">{{ __('onboarding.frequency_capped', ['requested' => $capped]) }}</p>@endif
+            <p class="mt-3 max-w-2xl leading-relaxed text-gray-300 lg:mt-5 lg:text-lg [@media(max-height:760px)]:hidden">{{ __('onboarding.summary_phase1') }}</p>
+
+            {{-- Tab A/B di HP; berdampingan di layar lebar --}}
+            <div class="mt-4 grid grid-cols-2 gap-1 rounded-2xl border hairline bg-white/[.03] p-1 md:hidden" role="tablist">
+                @foreach (['A', 'B'] as $t)
+                    <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="min-h-[40px] rounded-xl text-sm font-semibold uppercase tracking-wider transition" :class="tab === '{{ $t }}' ? 'bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950' : 'text-gray-300'">{{ __('onboarding.summary_session', ['type' => $t]) }}</button>
+                @endforeach
+            </div>
+
+            <div class="mt-3 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
                 @foreach (['A' => $a, 'B' => $b] as $type => $list)
-                    <section class="card card-pad">
-                        <div class="flex items-center gap-3"><span class="display grid h-11 w-11 place-items-center rounded-full border border-brand-300/40 text-3xl text-brand-200">{{ $type }}</span><h2 class="text-lg font-semibold">{{ __('onboarding.summary_session', ['type' => $type]) }}</h2></div>
-                        <ol class="mt-5 divide-y divide-white/[.06]">
+                    <section class="card card-pad !py-3 md:!py-5" :class="tab !== '{{ $type }}' && 'hidden md:block'">
+                        <div class="hidden items-center gap-3 md:flex"><span class="display grid h-10 w-10 place-items-center rounded-full border border-brand-300/40 text-2xl text-brand-200">{{ $type }}</span><h2 class="text-lg font-semibold">{{ __('onboarding.summary_session', ['type' => $type]) }}</h2></div>
+                        <ol class="divide-y divide-white/[.06] md:mt-3">
                             @foreach ($list as $e)
-                                <li class="flex items-center justify-between gap-3 py-3 text-sm"><span>{{ $e->exercise->displayName() }}</span><span class="num text-gray-400">{{ $e->measure_type === 'time' ? $e->sets.' × '.$e->rep_min.'–'.$e->rep_max.' dtk' : $e->sets.' × '.$e->rep_min.'–'.$e->rep_max }}</span></li>
+                                <li class="flex items-center justify-between gap-3 py-2 text-sm md:py-2.5"><span class="truncate">{{ $e->exercise->displayName() }}</span><span class="num shrink-0 text-gray-400">{{ $e->measure_type === 'time' ? $e->sets.' × '.$e->rep_min.'–'.$e->rep_max.' dtk' : $e->sets.' × '.$e->rep_min.'–'.$e->rep_max }}</span></li>
                             @endforeach
                         </ol>
                     </section>
                 @endforeach
             </div>
-            <a href="{{ route('dashboard') }}" class="btn-primary mt-10 min-h-[56px] w-full text-base sm:w-auto sm:px-14">{{ __('onboarding.summary_home') }}</a>
+        </div>
+
+        <div class="glass relative z-10 shrink-0 border-t px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:border-0 lg:bg-transparent lg:pb-8 lg:backdrop-blur-none">
+            <div class="mx-auto w-full max-w-4xl"><a href="{{ route('dashboard') }}" class="btn-primary min-h-[52px] w-full text-base sm:w-auto sm:px-14">{{ __('onboarding.summary_home') }}</a></div>
         </div>
     </div>
 </x-app-layout>

@@ -32,6 +32,7 @@ return [
     'equipment_common' => 'Pilih yang umum ada di gym',
     'equipment_groups' => ['mesin' => 'Mesin', 'kabel' => 'Kabel', 'beban_bebas' => 'Beban bebas', 'cardio' => 'Cardio', 'lainnya' => 'Lainnya'],
     'avoid_title' => 'Ada gerakan yang ingin dihindari?',
+    'avoid_groups' => ['legs' => 'Kaki & pinggul', 'push' => 'Dorong', 'pull' => 'Tarik', 'core' => 'Core & aksesori'],
     'avoid_hint' => 'Opsional. Pilih yang tidak nyaman atau tidak ingin kamu lakukan.',
     'body_title' => 'Data diri (opsional)',
     'birth_year' => 'Tahun lahir',

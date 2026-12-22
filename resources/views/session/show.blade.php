@@ -1,7 +1,7 @@
 <x-app-layout :title="__('session.title')">
     <x-slot name="hideNav">1</x-slot>
 
-    <div x-data="sessionApp({ uuid: @js($session->uuid), homeUrl: @js(route('dashboard')), t: @js(__('session')) })" x-init="init()" class="min-h-screen lg:grid lg:grid-cols-[19rem_minmax(0,1fr)]">
+    <div x-data="sessionApp({ uuid: @js($session->uuid), homeUrl: @js(route('dashboard')), t: @js(__('session')) })" x-init="init()" x-effect="document.body.classList.toggle('overflow-hidden', !!rest || !!sheet)" class="min-h-screen lg:grid lg:grid-cols-[19rem_minmax(0,1fr)]">
         {{-- Panel sesi (desktop): daftar exercise + status --}}
         <aside class="relative hidden flex-col border-r hairline bg-gray-950/70 p-8 backdrop-blur-xl lg:sticky lg:top-0 lg:flex lg:h-screen">
             <a :href="homeUrl" class="text-sm text-gray-400 transition hover:text-gray-100">← {{ __('session.pause') }}</a>
@@ -46,14 +46,14 @@
 
             <p x-show="toast" x-cloak x-text="toast" class="card card-pad fixed inset-x-4 top-20 z-50 mx-auto max-w-md text-center text-sm" role="status"></p>
 
-            <main class="mx-auto w-full max-w-2xl flex-1 px-5 pb-36 pt-6 lg:px-10 lg:pb-24 lg:pt-16">
+            <main class="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-5 pt-4 lg:px-10 lg:pt-10" :class="(screen === 'exercise' && allSetsDone && !rest) ? 'pb-28' : 'pb-6 lg:pb-10'">
             <p x-show="loading" class="py-20 text-center text-gray-400" x-text="t.loading"></p>
             <p x-show="error" x-cloak class="card card-pad text-warn-200" x-text="error" role="alert"></p>
 
             {{-- a. Pemanasan --}}
             <section x-show="screen === 'warmup'" x-cloak class="space-y-5">
                 <p class="eyebrow">{{ __('session.warmup_title') }}</p>
-                <h1 class="display text-6xl leading-tight" x-text="t.warmup_body"></h1>
+                <h1 class="display-case text-3xl leading-tight lg:text-4xl" x-text="t.warmup_body"></h1>
                 <template x-if="snap?.session.gap_policy === 'small'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_small.replace(':days', snap.session.gap_days)"></p></template>
                 <template x-if="snap?.session.gap_policy === 'large'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_large"></p></template>
                 <button class="btn-primary min-h-[56px] w-full" @click="finishWarmup()" x-text="t.warmup_next"></button>
@@ -63,27 +63,26 @@
             {{-- b. Layar exercise --}}
             <section x-show="screen === 'exercise'" x-cloak class="space-y-5">
                 <template x-if="ex">
-                    <div class="space-y-5">
+                    <div class="space-y-5 [@media(max-height:700px)]:space-y-3">
                         <div class="flex items-center gap-4">
-                            <button class="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-gray-800" @click="sheet = 'guide'" :aria-label="t.how_to">
+                            <button class="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-gray-800 [@media(max-height:700px)]:!h-14 [@media(max-height:700px)]:!w-14" @click="sheet = 'guide'" :aria-label="t.how_to">
                                 <img x-show="ex.exercise.images[0]" :src="ex.exercise.images[0]" alt="" class="h-full w-full object-cover">
                             </button>
                             <div class="min-w-0">
-                                <h1 class="display text-5xl leading-tight lg:text-6xl" x-text="ex.exercise.name"></h1>
+                                <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:700px)]:!text-3xl" x-text="ex.exercise.name"></h1>
                                 <p class="mt-1 text-sm text-gray-400 num" x-text="t.target.replace(':sets', ex.sets_planned).replace(':min', ex.rep_min).replace(':max', ex.rep_max).replace(':rest', ex.rest_seconds)"></p>
                             </div>
                         </div>
                         <p x-show="ex.exercise.needs_supervision" class="card card-pad border-warn-400/40 text-sm text-warn-200" x-text="t.supervision"></p>
                         <p x-show="warmupHint" class="text-sm text-gray-400" x-text="t.warmup_hint.replace(':weight', fmt(warmupHint))"></p>
 
-                        {{-- set selesai --}}
-                        <ul class="space-y-2">
+                        {{-- set selesai: pil ringkas supaya layar tidak memanjang --}}
+                        <ul class="flex flex-wrap gap-2">
                             <template x-for="s in sets" :key="s.uuid">
                                 <li>
-                                    <button class="card flex w-full items-center gap-3 px-4 py-3 text-left" @click="editSet(s)">
-                                        <span class="grid h-7 w-7 place-items-center rounded-full bg-brand-400 text-gray-950"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg></span>
-                                        <span class="flex-1 num" x-text="t.set.replace(':n', s.set_no)"></span>
-                                        <span class="num text-lg" x-text="(s.weight_kg != null ? fmt(s.weight_kg) + ' kg × ' : '') + s.reps"></span>
+                                    <button class="chip chip-active !min-h-[40px] gap-2" @click="editSet(s)" :aria-label="t.set.replace(':n', s.set_no)">
+                                        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg>
+                                        <span class="num" x-text="s.set_no + ' · ' + (s.weight_kg != null ? fmt(s.weight_kg) + ' kg × ' : '') + s.reps"></span>
                                     </button>
                                 </li>
                             </template>
@@ -93,19 +92,19 @@
                         <div x-show="!allSetsDone" class="card card-pad space-y-5 border-brand-400/30">
                             <p class="eyebrow" x-text="t.set.replace(':n', draft.set_no)"></p>
                             <div x-show="isWeighted" class="flex items-center justify-between gap-3">
-                                <button class="btn-ghost h-14 w-14 text-2xl" @click="adjustWeight(-1)" :aria-label="t.weight + ' −'">−</button>
-                                <div class="text-center"><p class="num text-5xl leading-none" x-text="fmt(draft.weight)"></p><p class="mt-1 text-xs text-gray-400" x-text="t.kg"></p></div>
-                                <button class="btn-ghost h-14 w-14 text-2xl" @click="adjustWeight(1)" :aria-label="t.weight + ' +'">+</button>
+                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="adjustWeight(-1)" :aria-label="t.weight + ' −'">−</button>
+                                <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="fmt(draft.weight)"></p><p class="mt-1 text-xs text-gray-400" x-text="t.kg"></p></div>
+                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="adjustWeight(1)" :aria-label="t.weight + ' +'">+</button>
                             </div>
                             <div class="flex items-center justify-between gap-3">
-                                <button class="btn-ghost h-14 w-14 text-2xl" @click="adjustReps(ex.measure_type === 'time' ? -5 : -1)" :aria-label="t.reps + ' −'">−</button>
-                                <div class="text-center"><p class="num text-5xl leading-none" x-text="draft.reps"></p><p class="mt-1 text-xs text-gray-400" x-text="ex.measure_type === 'time' ? t.seconds : t.reps"></p></div>
-                                <button class="btn-ghost h-14 w-14 text-2xl" @click="adjustReps(ex.measure_type === 'time' ? 5 : 1)" :aria-label="t.reps + ' +'">+</button>
+                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="adjustReps(ex.measure_type === 'time' ? -5 : -1)" :aria-label="t.reps + ' −'">−</button>
+                                <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="draft.reps"></p><p class="mt-1 text-xs text-gray-400" x-text="ex.measure_type === 'time' ? t.seconds : t.reps"></p></div>
+                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="adjustReps(ex.measure_type === 'time' ? 5 : 1)" :aria-label="t.reps + ' +'">+</button>
                             </div>
                             <button class="btn-primary min-h-[56px] w-full text-base" @click="completeSet()" x-text="t.done_set"></button>
                         </div>
 
-                        <div class="flex flex-wrap gap-2 text-sm">
+                        <div class="flex flex-wrap gap-2 text-sm [@media(max-height:700px)]:gap-1.5 [&_.chip]:[@media(max-height:700px)]:!min-h-[34px] [&_.chip]:[@media(max-height:700px)]:!px-3">
                             <button class="chip" @click="sheet = 'guide'" x-text="t.how_to"></button>
                             <button class="chip" @click="sheet = 'swap'" x-show="ex.alternatives.length" x-text="t.swap"></button>
                             <button class="chip" @click="skipExercise()" x-text="t.skip_exercise"></button>
@@ -120,7 +119,7 @@
                     <div class="space-y-5">
                         <div>
                             <p class="eyebrow" x-text="t.cal_title"></p>
-                            <h1 class="display mt-1 text-5xl lg:text-6xl" x-text="ex.exercise.name"></h1>
+                            <h1 class="display mt-1 text-4xl sm:text-5xl lg:text-6xl [@media(max-height:700px)]:!text-3xl" x-text="ex.exercise.name"></h1>
                         </div>
                         <template x-if="!calib">
                             <div class="space-y-5">
@@ -133,9 +132,9 @@
                             <div class="card card-pad space-y-5 border-brand-400/30">
                                 <p class="eyebrow" x-text="t.cal_try.replace(':n', calib.attempt)"></p>
                                 <div class="flex items-center justify-between gap-3">
-                                    <button class="btn-ghost h-14 w-14 text-2xl" @click="calibAdjust(-1)">−</button>
-                                    <div class="text-center"><p class="num text-5xl leading-none" x-text="fmt(calib.weight)"></p><p class="mt-1 text-xs text-gray-400">kg</p></div>
-                                    <button class="btn-ghost h-14 w-14 text-2xl" @click="calibAdjust(1)">+</button>
+                                    <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="calibAdjust(-1)">−</button>
+                                    <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="fmt(calib.weight)"></p><p class="mt-1 text-xs text-gray-400">kg</p></div>
+                                    <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="calibAdjust(1)">+</button>
                                 </div>
                                 <p class="text-center text-gray-300" x-text="t.cal_do"></p>
                                 <button class="btn-primary min-h-[56px] w-full" @click="calibTried()" x-text="t.cal_finished"></button>
@@ -149,10 +148,10 @@
                                     <span class="flex items-center gap-3"><button class="btn-ghost h-11 w-11" @click="calib.reps = Math.max(0, calib.reps - 1)">−</button><b class="num text-2xl" x-text="calib.reps"></b><button class="btn-ghost h-11 w-11" @click="calib.reps++">+</button></span>
                                 </div>
                                 <p class="font-semibold" x-text="t.ask_title"></p>
-                                <button class="btn-ghost min-h-[56px] w-full" @click="calibAnswer('6_plus')" x-text="t.ask_6_plus"></button>
-                                <button class="btn-ghost min-h-[56px] w-full" @click="calibAnswer('4_plus')" x-text="t.ask_4_plus"></button>
-                                <button class="btn-ghost min-h-[56px] w-full" @click="calibAnswer('2_3')" x-text="t.ask_2_3"></button>
-                                <button class="btn-ghost min-h-[56px] w-full" @click="calibAnswer('0_1')" x-text="t.ask_0_1"></button>
+                                <button class="btn-ghost min-h-[56px] w-full [@media(max-height:700px)]:!min-h-[44px]" @click="calibAnswer('6_plus')" x-text="t.ask_6_plus"></button>
+                                <button class="btn-ghost min-h-[56px] w-full [@media(max-height:700px)]:!min-h-[44px]" @click="calibAnswer('4_plus')" x-text="t.ask_4_plus"></button>
+                                <button class="btn-ghost min-h-[56px] w-full [@media(max-height:700px)]:!min-h-[44px]" @click="calibAnswer('2_3')" x-text="t.ask_2_3"></button>
+                                <button class="btn-ghost min-h-[56px] w-full [@media(max-height:700px)]:!min-h-[44px]" @click="calibAnswer('0_1')" x-text="t.ask_0_1"></button>
                                 <div class="flex gap-4 pt-1 text-sm text-gray-400">
                                     <button @click="calibAnswer('uncomfortable')" x-text="t.uncomfortable"></button>
                                     <button @click="calibAnswer('pain')" x-text="t.pain"></button>
@@ -163,9 +162,9 @@
                             <div class="card card-pad space-y-5">
                                 <p class="font-semibold" x-text="t.cal_manual_title"></p>
                                 <div class="flex items-center justify-between gap-3">
-                                    <button class="btn-ghost h-14 w-14 text-2xl" @click="calibAdjust(-1)">−</button>
+                                    <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="calibAdjust(-1)">−</button>
                                     <p class="num text-5xl" x-text="fmt(calib.weight)"></p>
-                                    <button class="btn-ghost h-14 w-14 text-2xl" @click="calibAdjust(1)">+</button>
+                                    <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="calibAdjust(1)">+</button>
                                 </div>
                                 <button class="btn-primary min-h-[56px] w-full" @click="calibManualSave()" x-text="t.cal_manual_save"></button>
                             </div>
@@ -188,9 +187,9 @@
                         <h1 class="display text-5xl" x-text="ex.exercise.name"></h1>
                         <p class="text-gray-300" x-text="t.cardio_body"></p>
                         <div class="card card-pad flex items-center justify-between">
-                            <button class="btn-ghost h-14 w-14 text-2xl" @click="minutes = Math.max(1, minutes - 1)">−</button>
+                            <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="minutes = Math.max(1, minutes - 1)">−</button>
                             <div class="text-center"><p class="num text-5xl" x-text="minutes"></p><p class="text-xs text-gray-400" x-text="t.minutes"></p></div>
-                            <button class="btn-ghost h-14 w-14 text-2xl" @click="minutes++">+</button>
+                            <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @click="minutes++">+</button>
                         </div>
                         <button class="btn-primary min-h-[56px] w-full" @click="logCardio(minutes); minutes = null" x-text="t.done"></button>
                         <button class="min-h-[48px] w-full text-sm text-gray-400" @click="skipExercise()" x-text="t.skip_exercise"></button>
@@ -200,7 +199,7 @@
 
             {{-- Review --}}
             <section x-show="screen === 'review'" x-cloak class="space-y-5 pt-10 text-center">
-                <h1 class="display text-6xl" x-text="t.review_title"></h1>
+                <h1 class="display text-5xl lg:text-6xl" x-text="t.review_title"></h1>
                 <button class="btn-primary min-h-[56px] w-full" @click="requestFinish()" x-text="t.finish"></button>
             </section>
 

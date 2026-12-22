@@ -40,9 +40,13 @@ final class OnboardingController extends Controller
             return redirect()->route('dashboard');
         }
 
-        $avoid = SlotCandidate::with(['exercise', 'slot'])->get()->sortBy(fn ($c) => $c->slot->code)->groupBy(fn ($c) => $c->slot->name_id)
-            ->map(fn ($g) => $g->map(fn ($c) => ['id' => $c->exercise_id, 'name' => $c->exercise->displayName()])->unique('id')->values())
-            ->filter(fn ($g, $name) => $name !== 'Cardio')->all();
+        $groupOf = ['knee_dominant' => 'legs', 'hip_light' => 'legs', 'hinge' => 'legs', 'leg_secondary' => 'legs',
+            'horizontal_push' => 'push', 'vertical_push' => 'push', 'vertical_pull' => 'pull', 'horizontal_pull' => 'pull',
+            'core' => 'core', 'accessory' => 'core'];
+        $avoid = SlotCandidate::with(['exercise', 'slot'])->get()->filter(fn ($c) => isset($groupOf[$c->slot->pattern]))
+            ->groupBy(fn ($c) => $groupOf[$c->slot->pattern])
+            ->map(fn ($g) => $g->map(fn ($c) => ['id' => $c->exercise_id, 'name' => $c->exercise->displayName()])->unique('id')->sortBy('name')->values());
+        $avoid = collect(['legs', 'push', 'pull', 'core'])->mapWithKeys(fn ($k) => [$k => $avoid[$k] ?? collect()])->all();
 
         return view('onboarding.show', [
             'equipment' => Equipment::orderBy('sort')->get()->groupBy('group'),
