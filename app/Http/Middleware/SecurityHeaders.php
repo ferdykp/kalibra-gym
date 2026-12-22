@@ -30,7 +30,8 @@ final class SecurityHeaders
                 "style-src 'self' 'unsafe-inline' https://fonts.bunny.net",
                 "font-src 'self' https://fonts.bunny.net",
                 "img-src 'self' data:",
-                "connect-src 'self'",
+                // service worker meng-cache CSS font lewat fetch(); tanpa ini fetch-nya diblok dan halaman dapat "error response"
+                "connect-src 'self' https://fonts.bunny.net",
                 "worker-src 'self'",
                 "manifest-src 'self'",
                 "frame-ancestors 'none'",

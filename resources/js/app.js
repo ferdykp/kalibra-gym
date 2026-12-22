@@ -70,4 +70,7 @@ document.querySelectorAll('img.skeleton').forEach((img) => img.complete && settl
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));
+} else if ('serviceWorker' in navigator) {
+    // Mode dev (vite): lepas SW sisa build sebelumnya supaya tidak menyajikan cache/halaman lama.
+    navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
 }
