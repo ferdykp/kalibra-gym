@@ -12,7 +12,7 @@ return [
     'saved' => 'Saved.',
     'goal' => 'Goal',
     'schedule' => 'Schedule',
-    'days' => 'Training days (2–3)',
+    'days' => 'Training days',
     'minutes' => 'Session length',
     'minutes_option' => ':n min',
     'equipment' => 'Equipment',
@@ -44,5 +44,7 @@ return [
     'avoid_none_short' => 'None',
     'edit' => 'Edit',
     'close' => 'Close',
+    'split_change' => 'Switching between 3 and 4 days changes your program type (full body / Upper-Lower). Use Restart the program below to switch.',
+    'restart_experience' => 'Experience for the new program',
     'tz' => ['Asia/Jakarta' => 'Jakarta (WIB, UTC+7)', 'Asia/Makassar' => 'Makassar (WITA, UTC+8)', 'Asia/Jayapura' => 'Jayapura (WIT, UTC+9)'],
 ];

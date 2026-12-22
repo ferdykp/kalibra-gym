@@ -32,7 +32,7 @@ test('pengguna baru diarahkan ke disclaimer lalu onboarding', function () {
 test('onboarding lewat HTTP membuat program dan mengarah ke ringkasan', function () {
     $fresh = User::factory()->create();
     $this->actingAs($fresh)->post('/disclaimer');
-    $this->post('/onboarding', [
+    $this->post('/onboarding', ['experience' => 'none',
         'goal' => 'general', 'days' => 5, 'minutes' => 60,
         'equipment' => Equipment::where('default_common', true)->pluck('id')->all(),
     ])->assertRedirect('/program/summary');
@@ -42,7 +42,7 @@ test('onboarding lewat HTTP membuat program dan mengarah ke ringkasan', function
 test('equipment kurang menampilkan pesan dan kembali', function () {
     $fresh = User::factory()->create();
     $this->actingAs($fresh)->post('/disclaimer');
-    $this->post('/onboarding', ['goal' => 'muscle', 'days' => 3, 'minutes' => 60, 'equipment' => [Equipment::where('code', 'treadmill')->value('id')]])
+    $this->post('/onboarding', ['experience' => 'none', 'goal' => 'muscle', 'days' => 3, 'minutes' => 60, 'equipment' => [Equipment::where('code', 'treadmill')->value('id')]])
         ->assertSessionHas('equipment_error');
 });
 
@@ -90,7 +90,7 @@ test('onboarding 4 layar: data diri, tujuan, jadwal, tempat latihan', function (
 test('onboarding menyimpan hari latihan dan Beranda menampilkan jadwal minggu ini', function () {
     $fresh = User::factory()->create();
     $this->actingAs($fresh)->post('/disclaimer');
-    $this->actingAs($fresh->fresh())->post('/onboarding', [
+    $this->actingAs($fresh->fresh())->post('/onboarding', ['experience' => 'none',
         'goal' => 'muscle', 'days' => 3, 'training_days' => [1, 3, 5], 'minutes' => 60,
         'equipment' => Equipment::where('default_common', true)->pluck('id')->all(),
     ])->assertRedirect('/program/summary');
@@ -102,13 +102,13 @@ test('onboarding menyimpan hari latihan dan Beranda menampilkan jadwal minggu in
 test('pilih 4 hari dibatasi 3 (STR-01)', function () {
     $fresh = User::factory()->create();
     $this->actingAs($fresh)->post('/disclaimer');
-    $this->actingAs($fresh->fresh())->post('/onboarding', [
+    $this->actingAs($fresh->fresh())->post('/onboarding', ['experience' => 'none',
         'goal' => 'muscle', 'days' => 4, 'training_days' => [1, 3, 5], 'minutes' => 60,
         'equipment' => Equipment::where('default_common', true)->pluck('id')->all(),
     ]);
     $p = $fresh->fresh()->profile;
     expect($p->days_per_week)->toBe(3)->and($p->requested_days_per_week)->toBe(4);
-    $this->actingAs($fresh)->post('/onboarding', ['goal' => 'muscle', 'days' => 3, 'training_days' => [1, 2, 3, 4], 'minutes' => 60, 'equipment' => [1]])->assertSessionHasErrors('training_days');
+    $this->actingAs($fresh)->post('/onboarding', ['experience' => 'none', 'goal' => 'muscle', 'days' => 3, 'training_days' => [1, 2, 3, 4], 'minutes' => 60, 'equipment' => [1]])->assertSessionHasErrors('training_days');
 });
 
 test('Beranda hanya menampilkan satu tawaran dengan penjelasan', function () {

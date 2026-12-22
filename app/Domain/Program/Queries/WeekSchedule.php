@@ -18,7 +18,11 @@ final class WeekSchedule
     /** @return list<int> hari ISO default bila pengguna belum memilih */
     public static function defaultDays(int $perWeek): array
     {
-        return $perWeek >= 3 ? [1, 3, 5] : [2, 5];
+        return match (true) {
+            $perWeek >= 4 => [1, 2, 4, 5],
+            $perWeek === 3 => [1, 3, 5],
+            default => [2, 5],
+        };
     }
 
     /**

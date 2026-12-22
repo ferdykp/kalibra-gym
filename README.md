@@ -51,6 +51,8 @@ Setelah selesai, jalankan semua test dan laporkan sesuai format di CLAUDE.md.
 | `returning@kalibra.test` | Terakhir latihan 25 hari lalu (kebijakan jeda besar) |
 | `busy@kalibra.test` | 1 sesi per minggu, ada penawaran turun frekuensi |
 | `home@kalibra.test` | Latihan di rumah (dumbbell + bangku), 2x/minggu |
+| `novice@kalibra.test` | Pengalaman 1–6 bulan: full body mulai fase 2 |
+| `lifter@kalibra.test` | Sudah rutin, 4 hari: Upper/Lower mulai fase 3, 6 sesi |
 
 Seeder ini dilewati di `production` dan `testing`.
 

@@ -12,7 +12,7 @@
                         <button type="button" @click="tab = '{{ $u['type'] }}'"
                             class="w-full rounded-2xl px-3 py-2.5 text-left transition {{ $i === 0 ? 'bg-gray-800 ring-[1.5px] ring-inset ring-brand-400' : 'bg-gray-900 hover:bg-gray-800' }}">
                             <span class="block truncate text-xs font-semibold {{ $i === 0 ? 'text-brand-300' : 'text-gray-400' }}">{{ $u['today'] ? \Illuminate\Support\Str::ucfirst($u['label']) : $u['date']->translatedFormat('D') }}</span>
-                            <span class="display block text-xl">FB{{ workout_number($u['type']) }}</span>
+                            <span class="display block text-xl">{{ workout_short($u['type']) }}</span>
                             <span class="num block text-[11px] !font-normal text-gray-500">{{ $u['date']->format('j') }} {{ $u['date']->translatedFormat('M') }}</span>
                         </button>
                     </li>
@@ -84,10 +84,10 @@
         <div class="mt-6 space-y-2">
             <p class="text-xs text-gray-500">{{ __('program.plan.tap_hint') }}</p>
             <button type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-200 hover:text-gray-50" @click="how = !how" :aria-expanded="how">
-                {{ __('program.plan.how') }}
+                {{ $program->split === 'upper_lower' ? __('program.plan.how_ul') : __('program.plan.how') }}
                 <svg class="h-4 w-4 transition" :class="how && 'rotate-90'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
             </button>
-            <p x-show="how" x-transition x-cloak class="max-w-2xl text-sm leading-relaxed text-gray-400">{{ __('program.plan.how_body') }}</p>
+            <p x-show="how" x-transition x-cloak class="max-w-2xl text-sm leading-relaxed text-gray-400">{{ $program->split === 'upper_lower' ? __('program.plan.how_body_ul') : __('program.plan.how_body') }}</p>
         </div>
 
         {{-- Peta fase --}}
@@ -100,7 +100,7 @@
                     <div class="card card-pad relative {{ $current ? '!ring-brand-400/60 !bg-brand-400/[.08]' : '' }} {{ $past ? 'opacity-70' : '' }}">
                         <div class="flex items-center justify-between"><span class="display text-3xl leading-none {{ $current ? 'text-brand-300' : 'text-gray-500' }} lg:text-5xl">{{ $n }}</span>@if ($current)<span class="badge">{{ __('program.phase_current') }}</span>@endif</div>
                         <p class="mt-2 font-semibold lg:mt-4">{{ $name }}</p>
-                        <p class="num text-xs text-gray-500">{{ $to ? __('program.phase_sessions', ['from' => $from, 'to' => $to]) : __('program.phase_sessions_open', ['from' => $from]) }}</p>
+                        <p class="num text-xs text-gray-500">{{ $to === 0 ? __('program.phase_skipped') : ($to ? __('program.phase_sessions', ['from' => $from, 'to' => $to]) : __('program.phase_sessions_open', ['from' => $from])) }}</p>
                         <p class="mt-2 text-sm leading-relaxed text-gray-400">{{ $goal }}</p>
                     </div>
                 @endforeach

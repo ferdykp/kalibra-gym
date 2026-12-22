@@ -136,7 +136,7 @@
                                     {{ $d['today'] && ! $d['done'] ? '!ring-2 !ring-gray-100' : '' }}">
                                     @if ($d['done'])<svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg>@else{{ $d['date'] }}@endif
                                 </span>
-                                <span class="h-3 text-[10px] font-semibold leading-3 text-gray-400">@isset($ahead[$d['ymd']])FB{{ workout_number($ahead[$d['ymd']]) }}@endisset</span>
+                                <span class="h-3 text-[10px] font-semibold leading-3 text-gray-400">@isset($ahead[$d['ymd']]){{ workout_short($ahead[$d['ymd']]) }}@endisset</span>
                             </li>
                         @endforeach
                     </ol>

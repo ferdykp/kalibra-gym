@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Ulang program dari awal: program lama diarsipkan (riwayat tetap tersimpan dan tetap terlihat di Progres),
- * lalu program baru fase 1 dibuat dari profil sekarang. Sesi yang masih terbuka ditutup lebih dulu.
+ * lalu program baru dibuat dari profil sekarang (fase awal sesuai pengalaman, EXP-02). Sesi yang masih terbuka ditutup lebih dulu.
  */
 final class RestartProgram
 {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Domain\Training\Rules\ExperiencePlan;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -13,10 +14,11 @@ final class OnboardingRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'experience' => ['required', Rule::in(ExperiencePlan::LEVELS)],
             'goal' => ['required', Rule::in(['fat_loss', 'muscle', 'strength', 'recomposition', 'general', 'endurance'])],
             'days' => ['required', 'integer', 'between:2,7'],
             'minutes' => ['required', Rule::in([30, 45, 60, 75, 90])],
-            'training_days' => ['nullable', 'array', 'min:2', 'max:3'],
+            'training_days' => ['nullable', 'array', 'min:2', 'max:'.($this->input('experience') === 'intermediate' ? 4 : 3)],
             'training_days.*' => ['integer', 'between:1,7', 'distinct'],
             'equipment' => ['required', 'array', 'min:1'],
             'equipment.*' => ['integer', 'exists:equipment,id'],

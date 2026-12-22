@@ -7,7 +7,7 @@
             <a :href="homeUrl" class="text-sm text-gray-400 transition hover:text-gray-100">← {{ __('session.pause') }}</a>
             <x-brand class="mt-6" />
             <div class="mt-10" x-show="snap">
-                <p class="eyebrow" x-text="t.names[snap?.session.type] || ''"></p>
+                <p class="eyebrow" x-text="snap?.session.name || ''"></p>
                 <p class="display num mt-2 text-6xl" x-text="elapsed"></p>
             </div>
             <ol class="mt-8 flex-1 space-y-1 overflow-y-auto pr-1" x-show="snap">

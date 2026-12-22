@@ -12,7 +12,7 @@ return [
     'saved' => 'Tersimpan.',
     'goal' => 'Tujuan',
     'schedule' => 'Jadwal',
-    'days' => 'Hari latihan (2–3 hari)',
+    'days' => 'Hari latihan',
     'minutes' => 'Durasi per sesi',
     'minutes_option' => ':n menit',
     'equipment' => 'Equipment',
@@ -44,5 +44,7 @@ return [
     'avoid_none_short' => 'Tidak ada',
     'edit' => 'Ubah',
     'close' => 'Tutup',
+    'split_change' => 'Pindah antara 3 dan 4 hari mengubah jenis program (full body / Upper-Lower). Gunakan Ulang program dari awal di bawah untuk berpindah.',
+    'restart_experience' => 'Pengalaman untuk program baru',
     'tz' => ['Asia/Jakarta' => 'WIB (Jakarta)', 'Asia/Makassar' => 'WITA (Makassar)', 'Asia/Jayapura' => 'WIT (Jayapura)'],
 ];

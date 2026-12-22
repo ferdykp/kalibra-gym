@@ -4,7 +4,13 @@ declare(strict_types=1);
 
 // Sumber: docs/02-workout-logic.md §9. Tanpa env() supaya bisa dimuat rule engine di test murni.
 return [
-    'frequency' => ['allowed' => [2, 3]],
+    'frequency' => ['allowed' => [2, 3], 'allowed_intermediate' => [2, 3, 4]],
+
+    // EXP-01..04 (docs/02 §3.8): fase awal per tingkat pengalaman; Upper/Lower hanya untuk menengah dengan ≥ upper_lower_min_days hari.
+    'experience' => [
+        'start_phase' => ['none' => 1, 'novice' => 2, 'intermediate' => 3],
+        'upper_lower_min_days' => 4,
+    ],
 
     'phase' => [
         'week_multipliers' => [2, 8, 12],

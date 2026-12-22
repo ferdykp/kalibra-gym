@@ -11,6 +11,7 @@ use App\Domain\Program\Actions\SwapExercise;
 use App\Domain\Program\Actions\UpdateSchedule;
 use App\Domain\Program\InsufficientEquipment;
 use App\Domain\Program\Queries\CandidateCatalog;
+use App\Domain\Training\Rules\ExperiencePlan;
 use App\Http\Controllers\Controller;
 use App\Models\Adjustment;
 use App\Models\Equipment;
@@ -63,16 +64,20 @@ final class ProfileSettingsController extends Controller
         return $this->done();
     }
 
-    public function schedule(Request $request, UpdateSchedule $action): RedirectResponse
+    public function schedule(Request $request, UpdateSchedule $action, ExperiencePlan $plan): RedirectResponse
     {
+        $level = (string) ($request->user()->profile->experience ?? 'none');
         $data = $request->validate([
-            'training_days' => ['required', 'array', 'min:2', 'max:3'], 'training_days.*' => ['integer', 'between:1,7', 'distinct'],
+            'training_days' => ['required', 'array', 'min:2', 'max:'.max($plan->allowedDays($level))], 'training_days.*' => ['integer', 'between:1,7', 'distinct'],
             'minutes' => ['required', Rule::in([30, 45, 60, 75, 90])],
         ]);
         $days = array_values(array_map('intval', $data['training_days']));
         sort($days);
         $user = $request->user();
         $program = $user->activeProgram;
+        if ($program && $plan->split($level, count($days)) !== $program->split) {
+            return back()->with('status', __('profile.split_change'));
+        }
         $program ? $action->handle($program, count($days), (int) $data['minutes']) : $user->profile()->update(['days_per_week' => count($days), 'session_minutes' => $data['minutes']]);
         $user->profile()->update(['training_days' => $days]);
 
@@ -165,9 +170,13 @@ final class ProfileSettingsController extends Controller
     }
 
     /** Ulang program dari awal (konfirmasi password). */
-    public function restart(Request $request, RestartProgram $restart): RedirectResponse
+    public function restart(Request $request, RestartProgram $restart, ExperiencePlan $plan): RedirectResponse
     {
-        $request->validateWithBag('restart', ['password' => ['required', 'current_password']]);
+        $data = $request->validateWithBag('restart', ['password' => ['required', 'current_password'], 'experience' => ['nullable', Rule::in(ExperiencePlan::LEVELS)]]);
+        if (isset($data['experience'])) {
+            $profile = $request->user()->profile;
+            $profile->update(['experience' => $data['experience'], 'days_per_week' => $plan->days($data['experience'], (int) $profile->requested_days_per_week)]);
+        }
         try {
             $restart->handle($request->user());
         } catch (InsufficientEquipment) {

@@ -6,7 +6,8 @@
     "name_id": "Knee dominant",
     "pattern": "knee_dominant",
     "min_phase": 1,
-    "trim_order": null
+    "trim_order": null,
+    "split": "full_body"
   },
   {
     "code": "A2",
@@ -15,7 +16,8 @@
     "name_id": "Horizontal push",
     "pattern": "horizontal_push",
     "min_phase": 1,
-    "trim_order": null
+    "trim_order": null,
+    "split": "full_body"
   },
   {
     "code": "A3",
@@ -24,7 +26,8 @@
     "name_id": "Vertical pull",
     "pattern": "vertical_pull",
     "min_phase": 1,
-    "trim_order": null
+    "trim_order": null,
+    "split": "full_body"
   },
   {
     "code": "A4",
@@ -33,7 +36,8 @@
     "name_id": "Light hip",
     "pattern": "hip_light",
     "min_phase": 1,
-    "trim_order": 2
+    "trim_order": 2,
+    "split": "full_body"
   },
   {
     "code": "A5",
@@ -42,7 +46,8 @@
     "name_id": "Core",
     "pattern": "core",
     "min_phase": 1,
-    "trim_order": 3
+    "trim_order": 3,
+    "split": "full_body"
   },
   {
     "code": "A6",
@@ -51,7 +56,8 @@
     "name_id": "Accessory",
     "pattern": "accessory",
     "min_phase": 2,
-    "trim_order": 1
+    "trim_order": 1,
+    "split": "full_body"
   },
   {
     "code": "B1",
@@ -60,7 +66,8 @@
     "name_id": "Hip hinge",
     "pattern": "hinge",
     "min_phase": 1,
-    "trim_order": null
+    "trim_order": null,
+    "split": "full_body"
   },
   {
     "code": "B2",
@@ -69,7 +76,8 @@
     "name_id": "Vertical push",
     "pattern": "vertical_push",
     "min_phase": 1,
-    "trim_order": null
+    "trim_order": null,
+    "split": "full_body"
   },
   {
     "code": "B3",
@@ -78,7 +86,8 @@
     "name_id": "Horizontal pull",
     "pattern": "horizontal_pull",
     "min_phase": 1,
-    "trim_order": null
+    "trim_order": null,
+    "split": "full_body"
   },
   {
     "code": "B4",
@@ -87,7 +96,8 @@
     "name_id": "Second leg",
     "pattern": "leg_secondary",
     "min_phase": 1,
-    "trim_order": 2
+    "trim_order": 2,
+    "split": "full_body"
   },
   {
     "code": "B5",
@@ -96,7 +106,8 @@
     "name_id": "Core",
     "pattern": "core",
     "min_phase": 1,
-    "trim_order": 3
+    "trim_order": 3,
+    "split": "full_body"
   },
   {
     "code": "B6",
@@ -105,7 +116,8 @@
     "name_id": "Accessory",
     "pattern": "accessory",
     "min_phase": 2,
-    "trim_order": 1
+    "trim_order": 1,
+    "split": "full_body"
   },
   {
     "code": "CARDIO",
@@ -114,6 +126,127 @@
     "name_id": "Cooldown cardio",
     "pattern": "cardio",
     "min_phase": 1,
-    "trim_order": 4
+    "trim_order": 4,
+    "split": "any"
+  },
+  {
+    "code": "U1",
+    "session_type": "A",
+    "split": "upper_lower",
+    "position": 1,
+    "name_id": "Horizontal push",
+    "pattern": "horizontal_push",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "U2",
+    "session_type": "A",
+    "split": "upper_lower",
+    "position": 2,
+    "name_id": "Horizontal pull",
+    "pattern": "horizontal_pull",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "U3",
+    "session_type": "A",
+    "split": "upper_lower",
+    "position": 3,
+    "name_id": "Vertical push",
+    "pattern": "vertical_push",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "U4",
+    "session_type": "A",
+    "split": "upper_lower",
+    "position": 4,
+    "name_id": "Vertical pull",
+    "pattern": "vertical_pull",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "U5",
+    "session_type": "A",
+    "split": "upper_lower",
+    "position": 5,
+    "name_id": "Biceps",
+    "pattern": "arm_flexion",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "U6",
+    "session_type": "A",
+    "split": "upper_lower",
+    "position": 6,
+    "name_id": "Arms & shoulders accessory",
+    "pattern": "accessory",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "L1",
+    "session_type": "B",
+    "split": "upper_lower",
+    "position": 1,
+    "name_id": "Knee dominant",
+    "pattern": "knee_dominant",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "L2",
+    "session_type": "B",
+    "split": "upper_lower",
+    "position": 2,
+    "name_id": "Hip hinge",
+    "pattern": "hip_hinge",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "L3",
+    "session_type": "B",
+    "split": "upper_lower",
+    "position": 3,
+    "name_id": "Single leg",
+    "pattern": "single_leg",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "L4",
+    "session_type": "B",
+    "split": "upper_lower",
+    "position": 4,
+    "name_id": "Hamstrings",
+    "pattern": "knee_flexion",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "L5",
+    "session_type": "B",
+    "split": "upper_lower",
+    "position": 5,
+    "name_id": "Core",
+    "pattern": "core",
+    "min_phase": 1,
+    "trim_order": null
+  },
+  {
+    "code": "L6",
+    "session_type": "B",
+    "split": "upper_lower",
+    "position": 6,
+    "name_id": "Glutes",
+    "pattern": "hip_extension",
+    "min_phase": 1,
+    "trim_order": null
   }
 ]

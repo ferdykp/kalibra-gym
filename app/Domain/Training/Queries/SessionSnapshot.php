@@ -39,6 +39,7 @@ final class SessionSnapshot
                 'started_at' => $s->started_at->toIso8601String(), 'finished_at' => $s->finished_at?->toIso8601String(),
                 'counted' => $s->counted, 'evaluated' => $s->evaluated_at !== null,
                 'warmup' => $this->warmup->for($program->user),
+                'name' => workout_name($s->session_type, $program->split),
             ],
             'exercises' => $s->exercises->map(fn (SessionExercise $e) => $this->exercise($e, $program))->values()->all(),
             'summary' => $s->evaluated_at !== null ? $this->summary($s) : null,
@@ -125,7 +126,7 @@ final class SessionSnapshot
         $type = $program->next_sequence_no % 2 === 1 ? 'A' : 'B';
         $day = $this->schedule->nextDay($program->user, $program, CarbonImmutable::now()->addDay());
 
-        return ['name' => workout_name($type), 'focus' => workout_focus($type), 'day' => __('program.weekdays')[$day->isoWeekday()].', '.$day->translatedFormat('j M')];
+        return ['name' => workout_name($type, $program->split), 'focus' => workout_focus($type, $program->split), 'day' => __('program.weekdays')[$day->isoWeekday()].', '.$day->translatedFormat('j M')];
     }
 
     /**

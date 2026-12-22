@@ -8,6 +8,7 @@ use App\Console\Commands\EvaluateConsistency;
 use App\Domain\Profile\Actions\CompleteOnboarding;
 use App\Domain\Profile\Data\OnboardingData;
 use App\Domain\Program\InsufficientEquipment;
+use App\Domain\Program\Queries\WeekSchedule;
 use App\Domain\Training\Actions\ApplySyncOps;
 use App\Domain\Training\Actions\StartSession;
 use App\Models\Equipment;
@@ -37,6 +38,8 @@ final class DemoUserSeeder extends Seeder
         'returning@kalibra.test' => 'Returning after 25 days (large-gap policy on next session)',
         'busy@kalibra.test' => 'Busy: 1 session/week, triggers a lower-frequency offer',
         'home@kalibra.test' => 'Home training: dumbbells + bench, no machines',
+        'novice@kalibra.test' => 'Some experience (1–6 months): full body starting at phase 2',
+        'lifter@kalibra.test' => 'Trained regularly: Upper/Lower 4 days a week, phase 3, 6 sessions logged',
     ];
 
     public function run(): void
@@ -58,23 +61,27 @@ final class DemoUserSeeder extends Seeder
         mt_srand(2026);
         $common = Equipment::where('default_common', true)->pluck('code')->all();
 
-        $this->user('new@kalibra.test', 'Baru Daftar', false, false);
+        $this->user('new@kalibra.test', 'Nina New', false, false);
         $this->user('onboarding@kalibra.test', 'Dina Onboarding', true, false);
 
-        $this->user('beginner@kalibra.test', 'Pemula Baru', true, true, ['muscle', 3, 60, $common]);
+        $this->user('beginner@kalibra.test', 'Ben Beginner', true, true, ['muscle', 3, 60, $common]);
 
         $demo = $this->user('demo@kalibra.test', 'Demo Kalibra', true, true, ['muscle', 3, 60, $common], 35);
         $this->simulate($demo, sessions: 14, firstDaysAgo: 33, spacing: [2, 2, 3]);
 
-        $kembali = $this->user('returning@kalibra.test', 'Kembali Lagi', true, true, ['general', 3, 60, $common], 60);
+        $kembali = $this->user('returning@kalibra.test', 'Rita Returning', true, true, ['general', 3, 60, $common], 60);
         $this->simulate($kembali, sessions: 4, firstDaysAgo: 32, spacing: [2, 3, 2]);
 
-        $sibuk = $this->user('busy@kalibra.test', 'Sibuk Sekali', true, true, ['fat_loss', 3, 45, $common], 36);
+        $sibuk = $this->user('busy@kalibra.test', 'Bobby Busy', true, true, ['fat_loss', 3, 45, $common], 36);
         $this->simulate($sibuk, sessions: 4, firstDaysAgo: 32, spacing: [7]);
+
+        $this->user('novice@kalibra.test', 'Nora Novice', true, true, ['general', 3, 60, $common, 'novice']);
+        $lifter = $this->user('lifter@kalibra.test', 'Leo Lifter', true, true, ['strength', 4, 75, $common, 'intermediate'], 16);
+        $this->simulate($lifter, sessions: 6, firstDaysAgo: 14, spacing: [1, 2, 1, 3]);
 
         $home = ['dumbbells', 'adjustable_bench', 'back_extension_bench', 'cable_station', 'treadmill'];
         try {
-            $rumahan = $this->user('home@kalibra.test', 'Rumah Latihan', true, true, ['recomposition', 2, 45, $home], 14);
+            $rumahan = $this->user('home@kalibra.test', 'Hana Home', true, true, ['recomposition', 2, 45, $home], 14);
             $this->simulate($rumahan, sessions: 4, firstDaysAgo: 12, spacing: [3]);
         } catch (InsufficientEquipment) {
             // kombinasi equipment tidak cukup untuk menyusun program: lewati akun ini
@@ -85,7 +92,7 @@ final class DemoUserSeeder extends Seeder
         Artisan::call('gym:evaluate-consistency');
     }
 
-    /** @param array{0: string, 1: int, 2: int, 3: list<string>}|null $plan */
+    /** @param array{0: string, 1: int, 2: int, 3: list<string>, 4?: string}|null $plan */
     private function user(string $email, string $name, bool $disclaimer, bool $onboard, ?array $plan = null, int $startedDaysAgo = 0): User
     {
         $user = User::where('email', $email)->first();
@@ -98,10 +105,10 @@ final class DemoUserSeeder extends Seeder
         }
         if ($onboard && $plan !== null) {
             [$goal, $days, $minutes, $codes] = $plan;
-            app(CompleteOnboarding::class)->handle($user, new OnboardingData($goal, $days, $minutes, Equipment::whereIn('code', $codes)->pluck('id')->all(), [], 1998, 172, 68.5));
+            app(CompleteOnboarding::class)->handle($user, new OnboardingData($goal, $days, $minutes, Equipment::whereIn('code', $codes)->pluck('id')->all(), [], 1998, 172, 68.5, [], $plan[4] ?? 'none'));
             $program = $user->activeProgram;
             $program->update(['started_at' => now()->subDays($startedDaysAgo)]);
-            $user->profile->update(['onboarded_at' => now()->subDays($startedDaysAgo), 'training_days' => $days >= 3 ? [1, 3, 5] : [2, 5]]);
+            $user->profile->update(['onboarded_at' => now()->subDays($startedDaysAgo), 'training_days' => WeekSchedule::defaultDays($days)]);
         }
 
         return $user->fresh();

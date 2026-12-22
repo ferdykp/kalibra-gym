@@ -355,3 +355,5 @@ Volume per pengguna kecil (< 50 sesi × < 30 set dalam 12 minggu), jadi tidak pe
 - `user_profiles.training_days` (json null): hari latihan pilihan pengguna, ISO 1=Senin … 7=Minggu. Hanya untuk tampilan jadwal.
 - `exercise_notes` (Des 2026): `user_id` FK cascade, `exercise_id` FK cascade, `note` varchar(280), unique(`user_id`, `exercise_id`). Catatan pribadi per exercise, tetap ada walau program berganti.
 - `achievements` (Des 2026): `user_id` FK cascade, `code` varchar(40), `workout_session_id` FK null (nullOnDelete), `created_at`; unique(`user_id`, `code`). Kode: first_session, perfect_week, sessions_10, first_pr, phase_2, prs_5, sessions_25, phase_3, graduated.
+
+> **Catatan (2026-12-24):** kolom baru `user_profiles.experience` (string, default `none`), `programs.split` (`full_body` | `upper_lower`), `movement_slots.split` (`full_body` | `upper_lower` | `any` untuk CARDIO). Lihat EXP-01..04 di docs/02 §3.8.

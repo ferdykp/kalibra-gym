@@ -10,10 +10,14 @@ final class PhaseCalculator
 {
     public function __construct(private TrainingConfig $config) {}
 
-    /** @return list<int> batas atas sesi fase 1..3 (STR-04) */
-    public function boundaries(int $freq): array
+    /**
+     * Batas atas sesi fase 1..3 (STR-04). EXP-02: fase sebelum fase awal dilewati (batas 0).
+     *
+     * @return list<int>
+     */
+    public function boundaries(int $freq, int $startPhase = 1): array
     {
-        return array_map(fn (int $m) => $freq * $m, $this->config->weekMultipliers());
+        return array_map(fn (int $m, int $i) => $i < $startPhase - 1 ? 0 : $freq * $m, $this->config->weekMultipliers(), array_keys($this->config->weekMultipliers()));
     }
 
     /** @param list<int> $b */
@@ -47,6 +51,11 @@ final class PhaseCalculator
         $new = $this->boundaries($newFreq);
         $prev = 0;
         foreach ($new as $i => $limit) {
+            if (($b[$i] ?? null) === 0) { // EXP-02: fase yang dilewati tetap dilewati
+                $new[$i] = 0;
+
+                continue;
+            }
             if ($i === $current) {
                 $limit = max($limit, $counted + 1);
             }

@@ -2,8 +2,8 @@
     <x-slot name="hideNav">1</x-slot>
 
     @php
-        $steps = 4;
-        $startStep = session('equipment_error') ? 4 : 1;
+        $steps = 5;
+        $startStep = session('equipment_error') ? 5 : 1;
         $stepNames = __('onboarding.steps');
     @endphp
 
@@ -14,14 +14,16 @@
               equipment: @js(array_map('intval', old('equipment', []))), avoid: @js(array_map('intval', old('avoid', []))),
               common: @js($commonIds),
               toggle(list, id) { const i = this[list].indexOf(id); i === -1 ? this[list].push(id) : this[list].splice(i, 1) },
-              can() { return [null, true, !!this.goal, this.trainingDays.length >= 2 && this.minutes > 0, this.equipment.length > 0][this.step] },
+              experience: @js(old('experience')),
+              maxDays() { return this.experience === 'intermediate' ? 4 : 3 },
+              can() { return [null, !!this.experience, true, !!this.goal, this.trainingDays.length >= 2 && this.minutes > 0, this.equipment.length > 0][this.step] },
               place: @js(old('equipment') ? 'custom' : null),
               trainingDays: @js(array_map('intval', old('training_days', []))), requestedDays: @js((int) old('days', 0)), capped: false,
-              toggleDay(d) { const i = this.trainingDays.indexOf(d); if (i !== -1) { this.trainingDays.splice(i, 1); this.capped = false; return } if (this.trainingDays.length >= 3) { this.capped = true; this.requestedDays = Math.max(this.requestedDays, this.trainingDays.length + 1); return } this.trainingDays.push(d); this.trainingDays.sort() },
+              toggleDay(d) { const i = this.trainingDays.indexOf(d); if (i !== -1) { this.trainingDays.splice(i, 1); this.capped = false; return } if (this.trainingDays.length >= this.maxDays()) { this.capped = true; this.requestedDays = Math.max(this.requestedDays, this.trainingDays.length + 1); return } this.trainingDays.push(d); this.trainingDays.sort() },
               height: @js(old('height_cm')), weight: @js(old('weight_kg')),
               adv: @js(__('onboarding.advice')),
               advice() { return this.$bmi(this.height, this.weight) },
-              skipBody() { this.height = null; this.weight = null; this.$root.querySelectorAll('[name=birth_year],[name=height_cm],[name=weight_kg]').forEach((i) => (i.value = '')); this.step = 2 },
+              skipBody() { this.height = null; this.weight = null; this.$root.querySelectorAll('[name=birth_year],[name=height_cm],[name=weight_kg]').forEach((i) => (i.value = '')); this.step = 3 },
               go(n) { if (n < this.step) this.step = n },
               eqTab: 'mesin', avTab: 'legs',
               count(list, ids) { return ids.filter((i) => this[list].includes(i)).length },
@@ -71,8 +73,24 @@
                     <div class="card card-pad mb-6 border-warn-400/40 text-sm text-warn-200" role="alert">{{ $errors->first() }}</div>
                 @endif
 
-                {{-- 1. Data diri (opsional; dasar saran tujuan) --}}
+                {{-- 1. Pengalaman (EXP-01): menentukan fase awal dan jenis program --}}
                 <section x-show="step === 1" class="space-y-4">
+                    <div><h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.experience_title') }}</h1><p class="mt-2 text-sm text-gray-400">{{ __('onboarding.experience_hint') }}</p></div>
+                    <div class="grid grid-cols-1 gap-2.5 sm:gap-3">
+                        @foreach (__('onboarding.experience') as $key => [$title, $sub, $result])
+                            <label class="card card-hover relative flex cursor-pointer flex-col gap-0.5 px-4 py-3.5 sm:p-5 [@media(max-height:700px)]:!py-2.5 has-[:checked]:ring-2 has-[:checked]:ring-brand-400">
+                                <input type="radio" name="experience" value="{{ $key }}" x-model="experience" class="sr-only">
+                                <span class="pr-7 font-semibold leading-tight">{{ $title }}</span>
+                                <span class="pr-7 text-sm leading-snug text-gray-400">{{ $sub }}</span>
+                                <span class="mt-1 text-xs font-medium text-brand-300 [@media(max-height:700px)]:hidden">{{ $result }}</span>
+                                <svg x-show="experience === '{{ $key }}'" class="absolute right-4 top-4 h-5 w-5 text-brand-400" viewBox="0 0 20 20" fill="currentColor"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3-4.4 4.4a.8.8 0 0 1-1.1 0L6.3 11.2l1.1-1.1 1.4 1.4 3.8-3.9 1.1 1.1Z"/></svg>
+                            </label>
+                        @endforeach
+                    </div>
+                </section>
+
+                {{-- 2. Data diri (opsional; dasar saran tujuan) --}}
+                <section x-show="step === 2" x-cloak class="space-y-4">
                     <div><h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.body_title') }}</h1><p class="mt-2 text-sm text-gray-400">{{ __('onboarding.body_hint') }}</p></div>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         <label class="block text-sm text-gray-400">{{ __('onboarding.birth_year') }}<input type="number" inputmode="numeric" name="birth_year" value="{{ old('birth_year') }}" class="field mt-1.5"></label>
@@ -82,7 +100,7 @@
                 </section>
 
                 {{-- 2. Tujuan --}}
-                <section x-show="step === 2" x-cloak class="space-y-4">
+                <section x-show="step === 3" x-cloak class="space-y-4">
                     <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.goal_title') }}</h1>
                     <template x-if="advice()">
                         <div class="card flex items-center gap-4 border-brand-300/25 p-3.5 lg:p-4 [@media(max-height:700px)]:!p-2.5" role="note">
@@ -92,7 +110,7 @@
                     </template>
                     <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                         @foreach (__('onboarding.goals') as $key => [$title, $sub])
-                            <label class="card card-hover relative flex min-h-[64px] cursor-pointer flex-col justify-center gap-0.5 px-3.5 py-3 sm:min-h-[84px] sm:gap-1 sm:p-5 [@media(max-height:700px)]:!min-h-[52px] has-[:checked]:border-brand-300/70 has-[:checked]:from-brand-300/[.14] has-[:checked]:to-brand-300/[.04]">
+                            <label class="card card-hover relative flex min-h-[64px] cursor-pointer flex-col justify-center gap-0.5 px-3.5 py-3 sm:min-h-[84px] sm:gap-1 sm:p-5 [@media(max-height:700px)]:!min-h-[52px] has-[:checked]:ring-2 has-[:checked]:ring-brand-400">
                                 <input type="radio" name="goal" value="{{ $key }}" x-model="goal" class="sr-only">
                                 <span class="pr-5 font-semibold leading-tight">{{ $title }}</span><span x-show="advice()?.goals.includes('{{ $key }}')" class="badge w-fit !py-0 !text-[11px]" x-text="adv.suggested"></span><span class="text-sm leading-snug text-gray-400 [@media(max-height:860px)]:hidden">{{ $sub }}</span>
                                 <svg x-show="goal === '{{ $key }}'" class="absolute right-4 top-4 h-5 w-5 text-brand-300" viewBox="0 0 20 20" fill="currentColor"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3-4.4 4.4a.8.8 0 0 1-1.1 0L6.3 11.2l1.1-1.1 1.4 1.4 3.8-3.9 1.1 1.1Z"/></svg>
@@ -102,7 +120,7 @@
                 </section>
 
                 {{-- 3. Jadwal: hari latihan + durasi dalam satu layar --}}
-                <section x-show="step === 3" x-cloak class="space-y-4 [@media(max-height:760px)]:space-y-3">
+                <section x-show="step === 4" x-cloak class="space-y-4 [@media(max-height:760px)]:space-y-3">
                     <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.schedule_title') }}</h1>
                     <p class="text-sm text-gray-400 [@media(max-height:700px)]:hidden">{{ __('onboarding.days_pick_hint') }}</p>
                     <input type="hidden" name="days" :value="Math.max(trainingDays.length, requestedDays)">
@@ -129,7 +147,7 @@
                 </section>
 
                 {{-- 4. Tempat latihan: preset "Gym biasa" atau pilih sendiri (tab per kelompok) --}}
-                <section x-show="step === 4" x-cloak class="space-y-3 [@media(max-height:700px)]:space-y-2">
+                <section x-show="step === 5" x-cloak class="space-y-3 [@media(max-height:700px)]:space-y-2">
                     <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.equipment_title') }}</h1>
                     <div class="grid grid-cols-2 gap-2.5">
                         <button type="button" @click="place = 'gym'; equipment = [...common]" :aria-pressed="place === 'gym'" class="card card-hover flex min-h-[72px] flex-col justify-center gap-0.5 p-4 text-left [@media(max-height:700px)]:!min-h-[56px] [@media(max-height:700px)]:!py-2" :class="place === 'gym' && '!ring-2 !ring-brand-400 !bg-brand-400/[.08]'"><span class="font-semibold">{{ __('onboarding.place_gym') }}</span><span class="text-xs text-gray-400">{{ __('onboarding.place_gym_hint') }}</span></button>
@@ -160,7 +178,7 @@
             <div class="glass z-20 shrink-0 border-t px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:border-0 lg:bg-transparent lg:px-12 lg:pb-10 lg:pt-2 lg:backdrop-blur-none">
                 <div class="mx-auto flex w-full max-w-2xl items-center gap-3 lg:max-w-xl">
                     <button type="button" x-show="step > 1" @click="step--" class="btn-ghost hidden lg:inline-flex" x-text="'← {{ __('onboarding.back') }}'"></button>
-                    <button type="button" x-show="step === 1" @click="skipBody()" class="btn-quiet" x-text="'{{ __('onboarding.skip') }}'"></button>
+                    <button type="button" x-show="step === 2" @click="skipBody()" class="btn-quiet" x-text="'{{ __('onboarding.skip') }}'"></button>
                     <button type="submit" class="btn-primary min-h-[52px] flex-1 text-base lg:flex-none lg:px-12" :disabled="!can()" x-text="step < total ? '{{ __('onboarding.next') }}' : '{{ __('onboarding.create') }}'"></button>
                 </div>
             </div>

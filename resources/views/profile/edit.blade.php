@@ -33,7 +33,7 @@
                     @csrf @method('PATCH')
                     <h3 class="font-semibold">{{ __('profile.schedule') }}</h3>
                     @php $picked = array_map('intval', $profile?->training_days ?? \App\Domain\Program\Queries\WeekSchedule::defaultDays($program?->days_per_week ?? 3)); @endphp
-                    <div x-data="{ days: @js($picked), toggle(d) { const i = this.days.indexOf(d); if (i !== -1) { if (this.days.length > 2) this.days.splice(i, 1) } else if (this.days.length < 3) { this.days.push(d); this.days.sort() } } }">
+                    <div x-data="{ days: @js($picked), toggle(d) { const i = this.days.indexOf(d); if (i !== -1) { if (this.days.length > 2) this.days.splice(i, 1) } else if (this.days.length < {{ ($profile?->experience ?? 'none') === 'intermediate' ? 4 : 3 }}) { this.days.push(d); this.days.sort() } } }">
                         <p class="mb-1.5 text-sm text-gray-400">{{ __('profile.days') }}</p>
                         <div class="grid grid-cols-7 gap-1.5">
                             @foreach (__('program.weekdays_short') as $iso => $short)
@@ -130,6 +130,9 @@
                         <button type="button" class="btn-ghost w-full" @click="restart = !restart" :aria-expanded="restart">{{ __('profile.restart') }}</button>
                         <form x-show="restart" x-cloak x-transition.opacity method="POST" action="{{ route('profile.restart') }}" class="space-y-3">
                             @csrf
+                            <label class="block text-sm text-gray-400">{{ __('profile.restart_experience') }}
+                                <select name="experience" class="field mt-1.5">@foreach (__('onboarding.experience') as $key => [$title])<option value="{{ $key }}" @selected(($profile?->experience ?? 'none') === $key)>{{ $title }}</option>@endforeach</select>
+                            </label>
                             <label class="block text-sm text-gray-400">{{ __('profile.restart_confirm') }}<input type="password" name="password" autocomplete="current-password" class="field mt-1.5"></label>
                             <x-input-error :messages="$errors->restart->get('password')" />
                             <button class="btn w-full border border-warn-400/50 bg-warn-500/15 text-warn-200 hover:bg-warn-500/25">{{ __('profile.restart') }}</button>

@@ -21,5 +21,6 @@ final readonly class OnboardingData
         public ?int $heightCm = null,
         public ?float $weightKg = null,
         public array $trainingDays = [],
+        public string $experience = 'none',
     ) {}
 }

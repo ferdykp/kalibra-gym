@@ -15,12 +15,13 @@ final class ProgramShape
     /**
      * @param  array<string, ?CandidateView>  $selectionPerSlot  kunci kode slot (A1…B6)
      * @param  array<string, list<CandidateView>>  $candidatesBySlot  untuk saran equipment
+     * @param  list<string>  $types  awalan kode slot per jenis sesi (full body A/B, upper/lower U/L)
      */
-    public function validate(array $selectionPerSlot, array $candidatesBySlot = []): ShapeResult
+    public function validate(array $selectionPerSlot, array $candidatesBySlot = [], array $types = ['A', 'B']): ShapeResult
     {
         $empty = [];
         $failed = false;
-        foreach (['A', 'B'] as $type) {
+        foreach ($types as $type) {
             $filled = 0;
             foreach ($selectionPerSlot as $code => $candidate) {
                 if (! str_starts_with($code, $type)) {

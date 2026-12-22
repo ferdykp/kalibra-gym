@@ -275,3 +275,10 @@ Cek kondisi sebelum sesi (capek/kurang tidur → sesi ringan), deload terjadwal,
 - NASM — Strength Training Routines for Beginners — https://www.nasm.org/resource-center/blog/training/strength-training-routines-beginners
 - Lyle McDonald — intensitas latihan pemula — https://bodyrecomposition.com
 - Pedoman resistance training, Phillips dkk. (liputan) — https://www.aol.com/articles/resistance-training-guidelines-consistency-key-112426704.html
+
+### 3.8 Tingkat pengalaman (catatan implementasi 2026-12-24, keputusan pemilik)
+
+- **EXP-01** Onboarding menanyakan pengalaman: `none` (belum pernah / < 1 bulan), `novice` (1–6 bulan, belum rutin), `intermediate` (≥ 6 bulan rutin). Disimpan di `user_profiles.experience`.
+- **EXP-02** Fase awal: `none` → 1, `novice` → 2, `intermediate` → 3. Batas fase sebelum fase awal = 0 (fase dilewati) dan tetap 0 saat STR-06 menghitung ulang batas.
+- **EXP-03** Split: `intermediate` dengan ≥ 4 hari/minggu memakai **Upper/Lower** (sesi A = Upper, slot U1–U6; sesi B = Lower, slot L1–L6), bergantian seperti STR-03. Selain itu tetap full body A/B. Slot 1–3 = gerakan utama (3.5), cardio penutup dipakai bersama.
+- **EXP-04** Frekuensi maksimum: 3 hari (`none`, `novice`), 4 hari (`intermediate`). Pindah antara 3 ↔ 4 hari yang mengubah split dilakukan lewat "Ulang program"; pengalaman bisa diganti di sana.

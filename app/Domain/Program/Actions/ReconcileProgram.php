@@ -48,7 +48,7 @@ final class ReconcileProgram
 
         /** @var Collection<int, ProgramExercise> $existing */
         $existing = $program->exercises()->where('status', 'active')->get()->keyBy('movement_slot_id');
-        $slots = MovementSlot::where('min_phase', '<=', $phase)->orderBy('position')->get();
+        $slots = MovementSlot::whereIn('split', [$program->split ?? 'full_body', 'any'])->where('min_phase', '<=', $phase)->orderBy('position')->get();
 
         // 1. Tentukan exercise per slot: yang sudah ada, atau pilihan selector untuk slot yang belum terisi.
         $wanted = []; // kode slot → ['slot'=>MovementSlot, 'pe'=>?ProgramExercise, 'view'=>CandidateView]
