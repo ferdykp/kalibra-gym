@@ -1,21 +1,74 @@
 <x-app-layout :title="__('program.title')">
     <x-slot name="header"><x-page-header :eyebrow="__('program.phases')[$program->current_phase][0]" :title="__('program.title')" /></x-slot>
 
-    @if (session('status'))<p class="card card-pad mb-6 text-sm text-brand-100" role="status">{{ session('status') }}</p>@endif
 
-    <div x-data="{ tab: 'A', sheet: null, item: null, alt: [], histories: @js($histories ?? []) }" @keydown.escape.window="sheet = null">
+    <div x-data="{ tab: @js($nextType), sheet: null, item: null, alt: [], histories: @js($histories ?? []), how: false }" @keydown.escape.window="sheet = null">
+        {{-- Latihan berikutnya + urutan hari ke depan: menjawab "hari ini latihan apa?" --}}
+        <section class="reveal relative mb-8 overflow-hidden rounded-3xl border border-brand-300/25 bg-gradient-to-br from-gray-800 via-gray-900 to-gray-950 p-5 shadow-card sm:p-7">
+            <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-400/[.16] blur-[70px]"></div>
+            <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex items-center gap-4">
+                    <span class="display grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-b from-brand-200 to-brand-400 text-5xl text-gray-950 shadow-glow sm:h-20 sm:w-20 sm:text-6xl">{{ workout_number($nextType) }}</span>
+                    <div class="min-w-0">
+                        <p class="eyebrow">{{ __('program.plan.next') }} · {{ $upcoming[0]['label'] ?? '' }}</p>
+                        <h2 class="display mt-1 text-4xl sm:text-5xl">{{ workout_name($nextType) }}</h2>
+                        <p class="mt-1 text-sm text-gray-300">{{ workout_focus($nextType) }} <span class="text-gray-500">· {{ __('program.plan.meta', ['n' => $minutes[$nextType], 'count' => count($sessions[$nextType])]) }}</span></p>
+                    </div>
+                </div>
+                <form method="POST" action="{{ route('session.start') }}" class="lg:w-64">
+                    @csrf
+                    <button class="btn-primary w-full">{{ __('program.plan.start') }}</button>
+                </form>
+            </div>
+            @if (count($upcoming) > 1)
+                <div class="relative mt-6 border-t hairline pt-5">
+                    <p class="mb-3 text-xs font-semibold uppercase tracking-[.18em] text-gray-500">{{ __('program.plan.ahead') }}</p>
+                    <ol class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        @foreach ($upcoming as $i => $u)
+                            <li>
+                                <button type="button" @click="tab = '{{ $u['type'] }}'; $refs.list.scrollIntoView({ behavior: 'smooth', block: 'start' })"
+                                    class="flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition hover:border-brand-300/40 {{ $i === 0 ? 'border-brand-300/40 bg-brand-300/10' : 'hairline bg-white/[.03]' }}">
+                                    <span class="display grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xl {{ $i === 0 ? 'bg-brand-300 text-gray-950' : 'border border-brand-300/30 text-brand-200' }}">{{ workout_number($u['type']) }}</span>
+                                    <span class="min-w-0"><span class="block truncate text-sm font-semibold">{{ \Illuminate\Support\Str::ucfirst($u['label']) }}</span><span class="num block truncate text-xs text-gray-500">{{ $u['date']->format('j') }} {{ $u['date']->translatedFormat('M') }}<span class="hidden sm:inline"> · {{ workout_name($u['type']) }}</span></span></span>
+                                </button>
+                            </li>
+                        @endforeach
+                    </ol>
+                </div>
+            @endif
+            <div class="relative mt-4">
+                <button type="button" class="inline-flex items-center gap-1.5 text-sm text-brand-200 hover:text-brand-100" @click="how = !how" :aria-expanded="how">
+                    <svg class="h-4 w-4 transition" :class="how && 'rotate-90'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+                    {{ __('program.plan.how') }}
+                </button>
+                <p x-show="how" x-transition x-cloak class="mt-2 max-w-2xl text-sm leading-relaxed text-gray-300">{{ __('program.plan.how_body') }}</p>
+            </div>
+        </section>
+
+        <div x-ref="list" class="scroll-mt-28"></div>
         {{-- Tab hanya di layar kecil; di lg sesi A dan B berdampingan --}}
         <div class="grid grid-cols-2 gap-1 rounded-2xl border hairline bg-white/[.03] p-1 lg:hidden" role="tablist">
             @foreach (['A', 'B'] as $t)
-                <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="min-h-[44px] rounded-xl text-sm font-semibold transition" :class="tab === '{{ $t }}' ? 'bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950' : 'text-gray-300'">{{ workout_name($t) }}</button>
+                <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="relative min-h-[44px] rounded-xl text-sm font-semibold transition" :class="tab === '{{ $t }}' ? 'bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950' : 'text-gray-300'">
+                    {{ workout_name($t) }}
+                    @if ($t === $nextType)<span class="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full" :class="tab === '{{ $t }}' ? 'bg-gray-950' : 'bg-brand-300'" aria-hidden="true"></span>@endif
+                </button>
             @endforeach
         </div>
 
         <div class="mt-5 grid gap-8 lg:mt-0 lg:grid-cols-2">
             @foreach (['A', 'B'] as $t)
                 <section :class="tab !== '{{ $t }}' && 'hidden lg:block'">
-                    <div class="mb-4 hidden items-center gap-3 lg:flex"><span class="display grid h-11 w-11 place-items-center rounded-full border border-brand-300/40 text-3xl text-brand-200">{{ workout_number($t) }}</span><div><h2 class="text-xl font-semibold">{{ workout_name($t) }}</h2><p class="text-sm text-gray-400">{{ workout_focus($t) }}</p></div></div>
-                    <ul class="space-y-3">
+                    {{-- HP: nama sudah di tab, cukup fokus & durasi --}}
+                    <p class="mb-3 flex items-center justify-between gap-3 text-sm text-gray-400 lg:hidden"><span>{{ workout_focus($t) }} · {{ __('program.plan.meta', ['n' => $minutes[$t], 'count' => count($sessions[$t])]) }}</span>@if ($t === $nextType)<span class="badge shrink-0">{{ __('program.plan.badge') }}</span>@endif</p>
+                    <div class="mb-4 hidden items-center gap-3 lg:flex">
+                        <span class="display grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand-300/40 text-3xl text-brand-200">{{ workout_number($t) }}</span>
+                        <div class="min-w-0 flex-1">
+                            <h2 class="flex items-center gap-2 text-xl font-semibold">{{ workout_name($t) }}@if ($t === $nextType)<span class="badge">{{ __('program.plan.badge') }}</span>@endif</h2>
+                            <p class="text-sm text-gray-400">{{ workout_focus($t) }} · {{ __('program.plan.meta', ['n' => $minutes[$t], 'count' => count($sessions[$t])]) }}</p>
+                        </div>
+                    </div>
+                    <ul class="stagger space-y-3">
                         @foreach ($sessions[$t] as $row)
                             @php $e = $row['model']; $img = $e->exercise->images->first()?->url(); @endphp
                             <li class="card card-hover flex items-center gap-4 p-3 lg:p-4">
@@ -39,8 +92,9 @@
             @endforeach
         </div>
 
+        <p class="mt-4 text-xs text-gray-500">{{ __('program.plan.tap_hint') }}</p>
         @if ($cardio)
-            <p class="mt-5 text-sm text-gray-400">+ Cardio: {{ $cardio->exercise->displayName() }} · {{ __('program.cardio_minutes', ['n' => $cardio->target_reps[0]]) }}</p>
+            <p class="mt-3 text-sm text-gray-400">+ Cardio: {{ $cardio->exercise->displayName() }} · {{ __('program.cardio_minutes', ['n' => $cardio->target_reps[0]]) }}</p>
         @endif
 
         {{-- Peta fase --}}
@@ -51,8 +105,8 @@
                 @foreach (__('program.phases') as $n => [$name, $goal])
                     @php $from = $n === 1 ? 1 : $b[$n - 2] + 1; $to = $b[$n - 1] ?? null; $current = $n === $program->current_phase; $past = $n < $program->current_phase; @endphp
                     <div class="card card-pad relative {{ $current ? '!border-brand-300/60 !from-brand-300/[.12] !to-brand-300/[.03]' : '' }} {{ $past ? 'opacity-70' : '' }}">
-                        <div class="flex items-center justify-between"><span class="display text-6xl leading-none text-brand-300/80">{{ $n }}</span>@if ($current)<span class="badge">{{ __('program.phase_current') }}</span>@endif</div>
-                        <p class="mt-4 font-semibold">{{ $name }}</p>
+                        <div class="flex items-center justify-between"><span class="display text-4xl leading-none text-brand-300/80 lg:text-6xl">{{ $n }}</span>@if ($current)<span class="badge">{{ __('program.phase_current') }}</span>@endif</div>
+                        <p class="mt-2 font-semibold lg:mt-4">{{ $name }}</p>
                         <p class="num text-xs text-gray-500">{{ $to ? __('program.phase_sessions', ['from' => $from, 'to' => $to]) : __('program.phase_sessions_open', ['from' => $from]) }}</p>
                         <p class="mt-2 text-sm leading-relaxed text-gray-400">{{ $goal }}</p>
                     </div>

@@ -13,11 +13,22 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>@include('layouts.partials.head', ['title' => $attributes->get('title')])</head>
     <body class="font-sans">
+        <div class="nav-progress" aria-hidden="true"></div>
+        @php $flash = session('status'); @endphp
+        @if (is_string($flash) && ! in_array($flash, ['profile-updated', 'password-updated', 'verification-link-sent'], true))
+            <div x-data="{ open: true }" x-init="setTimeout(() => open = false, 4500)" x-show="open" x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="opacity-0 -translate-y-3" x-transition:leave="transition duration-200 ease-in" x-transition:leave-end="opacity-0 -translate-y-3"
+                 class="fixed inset-x-0 top-[calc(.75rem+env(safe-area-inset-top))] z-[60] flex justify-center px-4 lg:pl-72" role="status">
+                <button type="button" @click="open = false" class="glass flex max-w-md items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm text-gray-100 shadow-soft">
+                    <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg></span>
+                    <span>{{ $flash }}</span>
+                </button>
+            </div>
+        @endif
         @if ($bare)
             {{ $slot }}
         @else
             {{-- Sidebar: layar lebar --}}
-            <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r hairline bg-gray-950/70 px-5 py-7 backdrop-blur-xl lg:flex">
+            <aside style="view-transition-name: sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r hairline bg-gray-950/70 px-5 py-7 backdrop-blur-xl lg:flex">
                 <a href="{{ route('dashboard') }}" class="px-2"><x-brand /></a>
                 <nav class="mt-10 space-y-1.5" aria-label="Navigasi utama">
                     @foreach ($items as [$route, $label, $icon])
@@ -61,7 +72,7 @@
             </div>
 
             {{-- Navigasi bawah: HP dan tablet --}}
-            <nav class="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Navigasi utama">
+            <nav style="view-transition-name: bottomnav" class="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Navigasi utama">
                 <ul class="mx-auto grid max-w-xl grid-cols-4">
                     @foreach ($items as [$route, $label, $icon])
                         @php $active = $isActive($route); @endphp

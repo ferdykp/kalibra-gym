@@ -101,6 +101,7 @@ final class HomeController extends Controller
                 'journey' => $overview->journey($program),
                 'week' => ['planned' => $program->days_per_week, 'done' => $this->doneThisWeek($request->user(), $program)],
                 'schedule' => $schedule->build($request->user(), $program),
+                'ahead' => collect($schedule->upcoming($request->user(), $program, 4))->mapWithKeys(fn ($u) => [$u['date']->toDateString() => $u['type']])->all(),
                 'recap' => $this->recap($request->user(), $program),
             ];
         }

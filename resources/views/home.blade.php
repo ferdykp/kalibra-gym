@@ -9,7 +9,6 @@
             <a href="{{ route('onboarding.show') }}" class="btn-primary mt-5">{{ __('program.home.create') }}</a>
         </div>
     @else
-        @if (session('status'))<p class="card card-pad mb-6 text-sm text-brand-100" role="status">{{ session('status') }}</p>@endif
 
         @if ($program->current_phase > $program->phase_announced)
             @php $pn = __('program.phases')[$program->current_phase]; @endphp
@@ -126,10 +125,11 @@
                                     {{ $d['today'] && ! $d['done'] ? 'ring-2 ring-white/30 ring-offset-2 ring-offset-gray-900' : '' }}">
                                     @if ($d['done'])<svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg>@else{{ $d['date'] }}@endif
                                 </span>
+                                <span class="h-3 text-[10px] font-semibold leading-3 text-brand-300/80">@isset($ahead[$d['ymd']])FB{{ workout_number($ahead[$d['ymd']]) }}@endisset</span>
                             </li>
                         @endforeach
                     </ol>
-                    <p class="num mt-4 text-sm text-gray-400">{{ $week['done'] }} / {{ $week['planned'] }} · <a href="{{ route('profile.edit') }}" class="text-brand-200 hover:text-brand-100">{{ __('program.schedule.edit') }}</a></p>
+                    <p class="num mt-3 text-sm text-gray-400">{{ $week['done'] }} / {{ $week['planned'] }} · <a href="{{ route('program') }}" class="text-brand-200 hover:text-brand-100">{{ __('program.home.see_plan') }}</a> · <a href="{{ route('profile.edit') }}" class="text-brand-200 hover:text-brand-100">{{ __('program.schedule.edit') }}</a></p>
                 </section>
 
                 @if ($recap)

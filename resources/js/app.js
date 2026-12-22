@@ -37,6 +37,37 @@ Alpine.data('installHint', () => ({
 
 Alpine.start();
 
+// Umpan balik pindah halaman: bilah emas di atas + spinner pada tombol kirim.
+const navigating = (on) => document.documentElement.classList.toggle('navigating', on);
+let navTimer;
+const startNav = () => { navigating(true); clearTimeout(navTimer); navTimer = setTimeout(() => navigating(false), 12000); };
+document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target || a.hasAttribute('download') || a.origin !== location.origin) return;
+    if (a.pathname === location.pathname && a.search === location.search && a.hash) return;
+    startNav();
+});
+// Listener di document berjalan setelah handler Alpine pada form, jadi submit yang dibatalkan (confirm, fetch) terlewati.
+document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (e.defaultPrevented || form.target) return;
+    if (form.dataset.submitting) { e.preventDefault(); return; }
+    form.dataset.submitting = '1';
+    (e.submitter ?? form.querySelector('button:not([type=button])'))?.setAttribute('data-loading', '');
+    startNav();
+});
+// Kembali lewat bfcache: bersihkan status loading.
+window.addEventListener('pageshow', () => {
+    navigating(false);
+    document.querySelectorAll('[data-loading]').forEach((b) => b.removeAttribute('data-loading'));
+    document.querySelectorAll('form[data-submitting]').forEach((f) => delete f.dataset.submitting);
+});
+// Gambar selesai dimuat: hentikan shimmer.
+const settle = (img) => img.classList.remove('skeleton');
+document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') settle(e.target); }, true);
+document.querySelectorAll('img.skeleton').forEach((img) => img.complete && settle(img));
+
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));
 }

@@ -5,10 +5,12 @@ declare(strict_types=1);
 use App\Domain\Profile\Actions\CompleteOnboarding;
 use App\Domain\Profile\Data\OnboardingData;
 use App\Domain\Program\Actions\SwapExercise;
+use App\Domain\Program\Queries\WeekSchedule;
 use App\Domain\Training\Actions\AdvancePhase;
 use App\Models\Equipment;
 use App\Models\ProgramExercise;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Database\Seeders\DatabaseSeeder;
 
 beforeEach(function () {
@@ -113,4 +115,21 @@ test('Beranda hanya menampilkan satu tawaran dengan penjelasan', function () {
     app(AdvancePhase::class)->handle($this->program->fresh());
     $html = $this->actingAs($this->user->fresh())->get('/beranda')->assertOk()->assertSee('Kenapa?')->assertSee('+1 tawaran lain')->getContent();
     expect(substr_count($html, 'name="accept" value="1"'))->toBe(1);
+});
+
+test('jadwal ke depan bergantian 1-2 di hari latihan dan bergeser sesuai urutan', function () {
+    $this->user->profile->update(['training_days' => [1, 3, 5], 'timezone' => 'Asia/Jakarta']);
+    $program = $this->user->fresh()->activeProgram;
+    $schedule = app(WeekSchedule::class);
+    $tuesday = CarbonImmutable::parse('2026-12-22 08:00', 'Asia/Jakarta'); // Selasa
+
+    $u = $schedule->upcoming($this->user->fresh(), $program, 4, $tuesday);
+    expect(array_map(fn ($x) => [$x['date']->toDateString(), $x['type']], $u))->toBe([
+        ['2026-12-23', 'A'], ['2026-12-25', 'B'], ['2026-12-28', 'A'], ['2026-12-30', 'B'],
+    ]);
+
+    $program->update(['next_sequence_no' => 2]);
+    expect($schedule->upcoming($this->user->fresh(), $program->fresh(), 1, $tuesday)[0]['type'])->toBe('B');
+
+    $this->actingAs($this->user)->get('/program')->assertOk()->assertSee('Latihan berikutnya')->assertSee('Kenapa cuma 2 latihan?');
 });

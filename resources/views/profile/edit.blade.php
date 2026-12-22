@@ -1,9 +1,6 @@
 <x-app-layout :title="__('profile.title')">
     <x-slot name="header"><x-page-header :eyebrow="$user->email" :title="__('profile.title')" /></x-slot>
 
-    @if (session('status') && ! in_array(session('status'), ['profile-updated', 'password-updated']))
-        <p class="card card-pad mb-6 text-sm text-brand-100" role="status">{{ session('status') }}</p>
-    @endif
 
     @if (session('equipment_affected'))
         <div class="card card-pad mb-6 border-warn-400/40" role="alert">
@@ -101,7 +98,7 @@
             <h2 class="eyebrow">{{ __('profile.data') }}</h2>
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-sm text-gray-400">{{ __('profile.export_hint') }}</p>
-                <a href="{{ route('profile.export') }}" class="btn-ghost shrink-0">{{ __('profile.export') }}</a>
+                <a href="{{ route('profile.export') }}" download class="btn-ghost shrink-0">{{ __('profile.export') }}</a>
             </div>
             <div class="rule-gold"></div>
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

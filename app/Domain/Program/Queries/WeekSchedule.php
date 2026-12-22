@@ -22,7 +22,7 @@ final class WeekSchedule
     }
 
     /**
-     * @return array{days: list<array{iso: int, label: string, date: string, today: bool, planned: bool, done: bool, partial: bool}>, today_planned: bool, today_done: bool, next_label: ?string}
+     * @return array{days: list<array{iso: int, label: string, date: string, ymd: string, today: bool, planned: bool, done: bool, partial: bool}>, today_planned: bool, today_done: bool, next_label: ?string}
      */
     public function build(User $user, Program $program, ?CarbonImmutable $now = null): array
     {
@@ -42,7 +42,7 @@ final class WeekSchedule
             $date = $monday->addDays($i - 1);
             $onDay = $sessions[$i] ?? collect();
             $days[] = [
-                'iso' => $i, 'label' => $labels[$i], 'date' => $date->format('j'), 'today' => $date->isSameDay($now),
+                'iso' => $i, 'label' => $labels[$i], 'date' => $date->format('j'), 'ymd' => $date->toDateString(), 'today' => $date->isSameDay($now),
                 'planned' => in_array($i, $planned, true), 'done' => $onDay->contains('counted', true), 'partial' => $onDay->isNotEmpty() && ! $onDay->contains('counted', true),
             ];
         }
@@ -77,6 +77,40 @@ final class WeekSchedule
         }
 
         return $d;
+    }
+
+    /**
+     * Beberapa hari latihan berikutnya beserta latihan yang jatuh di hari itu. Tampilan saja:
+     * urutan tetap dari next_sequence_no (STR-03); hari yang terlewat menggeser, bukan melompati.
+     *
+     * @return list<array{date: CarbonImmutable, label: string, type: string, today: bool}>
+     */
+    public function upcoming(User $user, Program $program, int $count = 4, ?CarbonImmutable $now = null): array
+    {
+        $tz = $user->profile->timezone ?? 'Asia/Jakarta';
+        $now = ($now ?? CarbonImmutable::now())->setTimezone($tz);
+        $db = config('app.timezone');
+        $trainedToday = WorkoutSession::where('user_id', $user->id)->where('program_id', $program->id)->whereIn('status', ['finished', 'auto_finished'])
+            ->whereBetween('started_at', [$now->startOfDay()->setTimezone($db), $now->endOfDay()->setTimezone($db)])->exists();
+        $planned = $this->plannedDays($user, $program);
+        $d = $now->startOfDay()->addDays($trainedToday ? 1 : 0);
+        $seq = $program->next_sequence_no;
+        $out = [];
+        for ($i = 0; $i < 21 && count($out) < $count; $i++, $d = $d->addDay()) {
+            if (! in_array($d->isoWeekday(), $planned, true)) {
+                continue;
+            }
+            $diff = (int) $now->startOfDay()->diffInDays($d);
+            $out[] = [
+                'date' => $d, 'today' => $diff === 0, 'type' => $seq % 2 === 1 ? 'A' : 'B',
+                'label' => match ($diff) {
+                    0 => __('program.schedule.today'), 1 => __('program.schedule.tomorrow'), default => __('program.weekdays')[$d->isoWeekday()]
+                },
+            ];
+            $seq++;
+        }
+
+        return $out;
     }
 
     /** @param list<int> $planned */

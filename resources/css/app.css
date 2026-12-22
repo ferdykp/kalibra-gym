@@ -77,6 +77,49 @@
 /* Tema terang: bayangan lebih halus */
 html.light .shadow-card, html.light .card { box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 14px 28px -18px rgb(0 0 0 / .22); }
 
+/* ——— Gerak & loading ——— */
+/* Transisi antarhalaman (MPA) di browser yang mendukung; sidebar & nav bawah tetap diam */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .16s ease-in both; }
+::view-transition-new(root) { animation: vt-in .28s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes sheet-up { from { opacity: .4; transform: translateY(40px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes nav-load { 0% { transform: scaleX(0); } 30% { transform: scaleX(.45); } 100% { transform: scaleX(.92); } }
+
+/* Isi halaman muncul berurutan. fill "backwards" supaya transform hilang setelah selesai
+   (transform permanen akan merusak posisi sheet position:fixed di dalamnya). */
+main > *, .reveal, .stagger > * { animation: rise .5s cubic-bezier(.2, .7, .2, 1) backwards; }
+main > *:nth-child(2), .stagger > *:nth-child(2) { animation-delay: 50ms; }
+main > *:nth-child(3), .stagger > *:nth-child(3) { animation-delay: 100ms; }
+main > *:nth-child(4), .stagger > *:nth-child(4) { animation-delay: 150ms; }
+main > *:nth-child(n+5), .stagger > *:nth-child(n+5) { animation-delay: 200ms; }
+
+/* Sheet: naik dari bawah di HP, muncul lembut di tengah pada layar lebar */
+[role='dialog'].card { animation: sheet-up .34s cubic-bezier(.2, .8, .2, 1) backwards; }
+@media (min-width: 640px) { [role='dialog'].card { animation-name: pop; } }
+
+/* Placeholder gambar selagi dimuat */
+.skeleton { background: linear-gradient(100deg, rgb(var(--white) / .03) 30%, rgb(var(--white) / .09) 50%, rgb(var(--white) / .03) 70%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+
+/* Bilah tipis emas di atas saat pindah halaman */
+.nav-progress { position: fixed; inset: 0 0 auto; z-index: 70; height: 2px; transform-origin: left; transform: scaleX(0); opacity: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgb(var(--brand-200)), rgb(var(--brand-400))); box-shadow: 0 0 12px rgb(var(--brand-300) / .8); }
+html.navigating .nav-progress { opacity: 1; animation: nav-load 6s cubic-bezier(.1, .7, .2, 1) forwards; }
+
+/* Tombol yang sedang mengirim: spinner, teks disembunyikan, tidak bisa ditekan dua kali */
+[data-loading] { position: relative; pointer-events: none; color: transparent !important; }
+[data-loading] > * { visibility: hidden; }
+[data-loading]::after { content: ''; position: absolute; inset: 0; margin: auto; width: 1.15rem; height: 1.15rem; border-radius: 9999px;
+    border: 2px solid rgb(var(--gray-100) / .85); border-right-color: transparent; animation: spin .7s linear infinite; }
+.btn-primary[data-loading]::after { border-color: rgb(var(--gray-950) / .85); border-right-color: transparent; }
+
 @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
     * { animation: none !important; transition: none !important; }
 }
