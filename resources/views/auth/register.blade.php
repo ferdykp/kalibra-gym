@@ -14,7 +14,7 @@
             <x-text-input id="email" class="block w-full" type="email" name="email" :value="old('email')" required autocomplete="username" inputmode="email" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
-        <div class="grid gap-4 sm:grid-cols-2 [@media(max-height:760px)]:gap-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 [@media(max-height:760px)]:gap-3">
             <div>
                 <x-input-label for="password" :value="__('Password')" />
                 <x-text-input id="password" class="block w-full" type="password" name="password" required autocomplete="new-password" />

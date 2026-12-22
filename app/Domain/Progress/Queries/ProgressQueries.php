@@ -86,11 +86,11 @@ final class ProgressQueries
         return [
             'name' => $last->exercise->displayName(), 'weighted' => $weighted,
             'uuids' => $rows->map(fn ($r) => $r->session->uuid)->all(),
-            'labels' => $rows->map(fn ($r) => CarbonImmutable::instance($r->session->started_at)->setTimezone($tz)->format('d M'))->all(),
+            'labels' => $rows->map(fn ($r) => CarbonImmutable::instance($r->session->started_at)->setTimezone($tz)->translatedFormat('d M'))->all(),
             'values' => $rows->map(fn ($r) => $weighted ? $r->performed_weight_kg : max($r->performed_reps ?? [0]))->all(),
             'pr' => $pr,
             'last_sets' => $last->sets()->where('kind', 'working')->orderBy('set_no')->get()->map(fn ($s) => ['set_no' => $s->set_no, 'weight' => $s->weight_kg, 'reps' => $s->reps, 'reserve' => $s->reserve])->all(),
-            'last_date' => CarbonImmutable::instance($last->session->started_at)->setTimezone($tz)->format('d M Y'),
+            'last_date' => CarbonImmutable::instance($last->session->started_at)->setTimezone($tz)->translatedFormat('d M Y'),
             'summary_key' => $summaryKey, 'summary' => $params,
         ];
     }
@@ -114,7 +114,7 @@ final class ProgressQueries
         for ($w = $start; $w->lte($now->startOfWeek()); $w = $w->addWeek()) {
             $counted = WorkoutSession::where('user_id', $user->id)->where('program_id', $program->id)->where('counted', true)
                 ->whereBetween('started_at', [$w->setTimezone($dbTz), $w->addWeek()->setTimezone($dbTz)])->count();
-            $out[] = ['label' => $w->format('d M'), 'planned' => $program->days_per_week, 'counted' => $counted, 'current' => $w->eq($now->startOfWeek())];
+            $out[] = ['label' => $w->translatedFormat('d M'), 'planned' => $program->days_per_week, 'counted' => $counted, 'current' => $w->eq($now->startOfWeek())];
         }
 
         return $out;
@@ -129,7 +129,7 @@ final class ProgressQueries
             ->map(function (Collection $rows) use ($tz) {
                 $best = $rows->sortByDesc('performed_weight_kg')->first();
 
-                return ['name' => $best->exercise->displayName(), 'weight' => (float) $best->performed_weight_kg, 'date' => CarbonImmutable::instance($best->session->started_at)->setTimezone($tz)->format('d M Y')];
+                return ['name' => $best->exercise->displayName(), 'weight' => (float) $best->performed_weight_kg, 'date' => CarbonImmutable::instance($best->session->started_at)->setTimezone($tz)->translatedFormat('d M Y')];
             })->sortByDesc('weight')->values()->all();
     }
 
@@ -155,7 +155,7 @@ final class ProgressQueries
         $by = $sets->groupBy(fn ($s) => CarbonImmutable::instance($s->sessionExercise->session->started_at)->setTimezone($tz)->startOfWeek()->format('Y-m-d'));
         $out = [];
         for ($w = $start; $w->lte($monday); $w = $w->addWeek()) {
-            $out[] = ['label' => $w->format('d M'), 'volume' => (int) round(($by[$w->format('Y-m-d')] ?? collect())->sum(fn ($s) => $s->weight_kg * $s->reps))];
+            $out[] = ['label' => $w->translatedFormat('d M'), 'volume' => (int) round(($by[$w->format('Y-m-d')] ?? collect())->sum(fn ($s) => $s->weight_kg * $s->reps))];
         }
 
         return $out;

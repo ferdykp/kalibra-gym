@@ -52,7 +52,7 @@ return [
         'above' => 'Berat badanmu di atas rentang umum untuk tinggimu. Turun berat badan atau kencang & bentuk badan mungkin relevan. Fase 1 sengaja ringan dan fokus teknik, jadi mulai pelan itu normal.',
         'very_high' => 'Berat badanmu cukup jauh di atas rentang umum untuk tinggimu. Kamu tetap bisa mulai, tapi sebaiknya konsultasi singkat dengan dokter dulu.',
     ],
-    'body_hint' => 'Opsional. Dipakai untuk memberi saran tujuan; tidak mengubah isi programmu.',
+    'body_hint' => 'Dipakai untuk memberi saran tujuan, tidak mengubah isi programmu.',
     'avoid_hint' => 'Opsional. Pilih yang tidak nyaman atau tidak ingin kamu lakukan.',
     'body_title' => 'Data diri (opsional)',
     'birth_year' => 'Tahun lahir',

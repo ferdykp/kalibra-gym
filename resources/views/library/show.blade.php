@@ -7,7 +7,7 @@
         $secondary = $exercise->muscles->where('pivot.role', 'secondary');
     @endphp
 
-    <div x-data="{ term: null }" @term.window="term = $event.detail" @keydown.escape.window="term = null" class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
+    <div x-data="{ term: null }" @term.window="term = $event.detail" @keydown.escape.window="term = null" class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
         {{-- Media + meta --}}
         <div class="space-y-6 lg:sticky lg:top-32 lg:self-start">
             @php $urls = $exercise->images->map(fn ($i) => $i->url())->filter()->values()->all(); @endphp
@@ -56,7 +56,7 @@
                         </div>
                     @endforeach
                     <div><h2 class="eyebrow">{{ __('library.guide.feel') }}</h2><p class="mt-2 leading-relaxed">{{ $marker->mark($guide->feel) }}</p></div>
-                    <div class="grid gap-6 md:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                         @foreach (['mistakes', 'stop'] as $field)
                             <div class="rounded-xl border hairline bg-white/[.02] p-4">
                                 <h2 class="eyebrow {{ $field === 'stop' ? '!text-warn-300' : '' }}">{{ __('library.guide.'.$field) }}</h2>

@@ -56,13 +56,15 @@
                 {{-- Bar atas --}}
                 <header class="sticky top-0 z-30 border-b hairline bg-gray-950/75 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
                     <div class="mx-auto flex max-w-page items-center gap-4 px-5 py-4 lg:px-10 lg:py-6">
-                        <a href="{{ route('dashboard') }}" class="shrink-0 lg:hidden" aria-label="Kalibra"><x-application-logo class="h-9 w-9 rounded-xl" /></a>
+                        <a href="{{ route('dashboard') }}" class="header-logo shrink-0 lg:hidden" aria-label="Kalibra"><x-application-logo class="h-9 w-9 rounded-xl" /></a>
                         <div class="min-w-0 flex-1">
                             @isset($header){{ $header }}@endisset
                         </div>
-                        <a href="{{ route('library') }}" class="chip h-10 w-10 shrink-0 justify-center px-0 lg:hidden {{ $isActive('library') ? 'chip-active' : '' }}" aria-label="{{ __('nav.library') }}">
+                        @unless ($isActive('library'))
+                        <a href="{{ route('library') }}" class="chip h-10 w-10 shrink-0 justify-center px-0 lg:hidden" aria-label="{{ __('nav.library') }}">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
                         </a>
+                        @endunless
                     </div>
                 </header>
 

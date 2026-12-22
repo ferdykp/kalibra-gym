@@ -24,7 +24,7 @@
             </section>
         @endif
 
-        <div class="grid gap-6 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {{-- Kolom utama --}}
             <div class="space-y-6 lg:col-span-2">
                 <section class="relative overflow-hidden rounded-3xl border border-brand-300/25 bg-gradient-to-br from-gray-800 via-gray-900 to-gray-950 p-6 shadow-card lg:p-10">
@@ -61,7 +61,7 @@
                         </div>
                     </div>
                     {{-- Pratinjau isi sesi (layar lebar) --}}
-                    <ol class="relative mt-6 grid gap-x-8 gap-y-0.5 border-t hairline pt-4 sm:mt-8 sm:grid-cols-2 sm:pt-6">
+                    <ol class="relative mt-6 grid grid-cols-1 gap-x-8 gap-y-0.5 border-t hairline pt-4 sm:mt-8 sm:grid-cols-2 sm:pt-6">
                         @foreach ($preview as $i => $e)
                             <li class="flex items-center gap-3 py-1.5 text-sm sm:py-2"><span class="num w-5 text-gray-500">{{ $i + 1 }}</span><span class="flex-1 truncate">{{ $e->exercise->displayName() }}</span><span class="num text-gray-400">{{ $e->sets }}×{{ $e->rep_min }}–{{ $e->rep_max }}</span></li>
                         @endforeach

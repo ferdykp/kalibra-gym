@@ -6,7 +6,7 @@
     @if (count($exercises) === 0 && count($weeks) === 0)
         <p class="card card-pad mx-auto max-w-lg text-center text-gray-300">{{ __('progress.empty') }}</p>
     @else
-        <div class="grid gap-6 xl:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
             <section class="card card-pad flex flex-col xl:col-span-2">
                 <div class="flex items-end justify-between gap-4"><div><p class="eyebrow">{{ __('progress.consistency') }}</p><p class="mt-1 text-sm text-gray-400">{{ __('progress.consistency_hint') }}</p></div></div>
                 <div class="relative mt-5 h-56 flex-1 lg:min-h-[18rem]" x-data="consistencyChart(@js($weeks), @js(['planned' => __('progress.planned'), 'counted' => __('progress.counted')]))"><canvas x-ref="canvas" aria-label="{{ __('progress.consistency') }}" role="img"></canvas></div>
@@ -48,7 +48,7 @@
             </ul>
         </section>
 
-        <div class="mt-10 grid gap-8 lg:grid-cols-2">
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
             <section>
                 <h2 class="eyebrow mb-3">{{ __('progress.exercises') }}</h2>
                 <ul class="space-y-2">

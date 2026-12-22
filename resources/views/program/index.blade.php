@@ -56,7 +56,7 @@
             @endforeach
         </div>
 
-        <div class="mt-5 grid gap-8 lg:mt-0 lg:grid-cols-2">
+        <div class="mt-5 grid grid-cols-1 gap-8 lg:mt-0 lg:grid-cols-2">
             @foreach (['A', 'B'] as $t)
                 <section :class="tab !== '{{ $t }}' && 'hidden lg:block'">
                     {{-- HP: nama sudah di tab, cukup fokus & durasi --}}
@@ -101,7 +101,7 @@
         <section class="mt-12">
             <h2 class="eyebrow mb-4">{{ __('program.phase_map') }}</h2>
             @php $b = $program->phase_boundaries; @endphp
-            <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
                 @foreach (__('program.phases') as $n => [$name, $goal])
                     @php $from = $n === 1 ? 1 : $b[$n - 2] + 1; $to = $b[$n - 1] ?? null; $current = $n === $program->current_phase; $past = $n < $program->current_phase; @endphp
                     <div class="card card-pad relative {{ $current ? '!border-brand-300/60 !from-brand-300/[.12] !to-brand-300/[.03]' : '' }} {{ $past ? 'opacity-70' : '' }}">

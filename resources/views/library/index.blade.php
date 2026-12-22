@@ -1,7 +1,7 @@
 <x-app-layout :title="__('library.title')">
     <x-slot name="header">
         <x-page-header :eyebrow="number_format($exercises->total(), 0, ',', '.').' exercise'" :title="__('library.title')">
-            <x-slot name="actions"><a href="{{ route('library.glossary') }}" class="chip">{{ __('library.glossary') }}</a></x-slot>
+            <x-slot name="actions"><a href="{{ route('library.glossary') }}" class="chip hidden sm:inline-flex">{{ __('library.glossary') }}</a></x-slot>
         </x-page-header>
     </x-slot>
 
@@ -21,6 +21,7 @@
                 </button>
             </div>
 
+            <a href="{{ route('library.glossary') }}" class="flex items-center justify-between rounded-xl px-1 text-sm text-brand-200 sm:hidden">{{ __('library.glossary') }} <span aria-hidden="true">→</span></a>
             <div :class="open ? 'block' : 'hidden'" class="card card-pad space-y-4 lg:!block">
                 <label class="block text-xs font-medium uppercase tracking-wider text-gray-500">{{ __('library.muscle') }}
                     <select name="muscle" class="field mt-1.5 normal-case tracking-normal"><option value="">{{ __('library.all') }}</option>@foreach ($muscles as $m)<option value="{{ $m->code }}" @selected(($filters['muscle'] ?? '') === $m->code)>{{ $m->name_id }}</option>@endforeach</select>
@@ -45,7 +46,7 @@
 
         {{-- Hasil --}}
         <section class="mt-6 lg:mt-0">
-            <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 @forelse ($exercises as $ex)
                     @php $img = $ex->images->first()?->url(); $primary = $ex->muscles->where('pivot.role', 'primary')->pluck('name_id')->take(2)->implode(', '); @endphp
                     <li>

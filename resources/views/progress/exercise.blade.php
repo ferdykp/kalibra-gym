@@ -4,7 +4,7 @@
     @php $fmt = fn ($n) => rtrim(rtrim(number_format((float) $n, 2, ',', ''), '0'), ','); @endphp
     <p class="display-case max-w-3xl text-3xl leading-snug lg:text-4xl">{{ __('progress.summary.'.$detail['summary_key'], array_map(fn ($v) => is_numeric($v) ? $fmt($v) : $v, $detail['summary'])) }}</p>
 
-    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section class="card card-pad lg:col-span-2">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <p class="text-xs text-gray-500">{{ __('progress.chart_tap') }}</p>

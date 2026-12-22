@@ -37,5 +37,12 @@ return [
     'restart_confirm' => 'Masukkan password untuk mengulang program.',
     'restart_failed' => 'Program baru tidak bisa disusun dengan alat yang dipilih. Tambahkan alat dulu.',
     'days_hint' => 'Jumlah hari menentukan frekuensi. Mengubah ke 2 hari menghitung ulang batas fase.',
+    'group_training' => 'Latihan',
+    'group_body' => 'Tubuh & akun',
+    'group_app' => 'Aplikasi & data',
+    'selected' => ':n dipilih',
+    'avoid_none_short' => 'Tidak ada',
+    'edit' => 'Ubah',
+    'close' => 'Tutup',
     'tz' => ['Asia/Jakarta' => 'WIB (Jakarta)', 'Asia/Makassar' => 'WITA (Makassar)', 'Asia/Jayapura' => 'WIT (Jayapura)'],
 ];

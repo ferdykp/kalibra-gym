@@ -18,7 +18,7 @@
                 @endforeach
             </div>
 
-            <div class="mt-3 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
+            <div class="mt-3 grid grid-cols-1 gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
                 @foreach (['A' => $a, 'B' => $b] as $type => $list)
                     <section class="card card-pad !py-3 md:!py-5" :class="tab !== '{{ $type }}' && 'hidden md:block'">
                         <div class="hidden items-center gap-3 md:flex"><span class="display grid h-10 w-10 place-items-center rounded-full border border-brand-300/40 text-2xl text-brand-200">{{ workout_number($type) }}</span><h2 class="text-lg font-semibold">{{ workout_name($type) }}</h2></div>

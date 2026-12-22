@@ -74,7 +74,7 @@
                 {{-- 1. Data diri (opsional; dasar saran tujuan) --}}
                 <section x-show="step === 1" class="space-y-4">
                     <div><h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.body_title') }}</h1><p class="mt-2 text-sm text-gray-400">{{ __('onboarding.body_hint') }}</p></div>
-                    <div class="grid gap-4 sm:grid-cols-3">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         <label class="block text-sm text-gray-400">{{ __('onboarding.birth_year') }}<input type="number" inputmode="numeric" name="birth_year" value="{{ old('birth_year') }}" class="field mt-1.5"></label>
                         <label class="block text-sm text-gray-400">{{ __('onboarding.height') }}<input type="number" inputmode="numeric" name="height_cm" x-model.number="height" class="field mt-1.5"></label>
                         <label class="block text-sm text-gray-400">{{ __('onboarding.weight') }}<input type="number" step="0.1" inputmode="decimal" name="weight_kg" x-model.number="weight" class="field mt-1.5"></label>

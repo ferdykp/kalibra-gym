@@ -93,7 +93,7 @@ final class ProgramController extends Controller
             if ($text === "reasons.{$a->reason_code}" || $text === '') {
                 $text = __('program.history_reps', ['from' => implode(',', $a->before['target_reps'] ?? []), 'to' => implode(',', $a->after['target_reps'] ?? [])]);
             }
-            $out[$a->program_exercise_id][] = ['at' => $a->created_at?->format('d M Y') ?? '', 'text' => $text.' ('.__('program.history_weight', ['from' => $kg($a->before['weight'] ?? null), 'to' => $kg($a->after['weight'] ?? null)]).')'];
+            $out[$a->program_exercise_id][] = ['at' => $a->created_at?->translatedFormat('d M Y') ?? '', 'text' => $text.' ('.__('program.history_weight', ['from' => $kg($a->before['weight'] ?? null), 'to' => $kg($a->after['weight'] ?? null)]).')'];
         }
 
         return $out;

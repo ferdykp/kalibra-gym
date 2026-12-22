@@ -1,6 +1,6 @@
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-100">
+        <h2 class="font-semibold text-gray-100">
             {{ __('Update Password') }}
         </h2>
 
@@ -32,7 +32,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <button class="btn-ghost w-full">{{ __('Save') }}</button>
 
             @if (session('status') === 'password-updated')
                 <p
