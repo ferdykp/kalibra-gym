@@ -48,7 +48,7 @@
 
             <p x-show="toast" x-cloak x-text="toast" class="card card-pad fixed inset-x-4 top-20 z-50 mx-auto max-w-md text-center text-sm" role="status"></p>
 
-            <main class="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-5 pt-4 lg:px-10 lg:pt-10" :class="(screen === 'exercise' && allSetsDone && !rest) ? 'pb-28' : 'pb-6 lg:pb-10'">
+            <main class="mx-auto flex w-full flex-1 flex-col justify-center px-5 pt-4 lg:px-10 lg:pt-10" :class="[(screen === 'exercise' && allSetsDone && !rest) ? 'pb-28' : 'pb-6 lg:pb-10', screen === 'exercise' ? 'max-w-2xl lg:max-w-6xl' : 'max-w-2xl']">
             <p x-show="loading" class="py-20 text-center text-gray-400" x-text="t.loading"></p>
             <p x-show="error" x-cloak class="card card-pad text-warn-200" x-text="error" role="alert"></p>
 
@@ -97,90 +97,136 @@
                 <button class="min-h-[48px] w-full text-sm text-gray-400" @click="finishWarmup()" x-text="t.warmup_skip"></button>
             </section>
 
-            {{-- b. Layar exercise --}}
-            <section x-show="screen === 'exercise'" x-cloak class="space-y-5">
+            {{-- b. Layar exercise: demo gerakan + info di kiri, pencatatan set di kanan (layar lebar) --}}
+            <section x-show="screen === 'exercise'" x-cloak>
                 <template x-if="ex">
-                    <div class="space-y-5 [@media(max-height:700px)]:space-y-3">
-                        {{-- Foto gerakan bergerak (awal ↔ akhir) dengan judul di atasnya --}}
-                        <div class="relative overflow-hidden rounded-[22px] bg-gray-800 ring-1 ring-white/[.06]" :class="ex.exercise.images[0] ? 'h-52 sm:h-64 [@media(max-height:700px)]:!h-36' : ''">
-                            <template x-if="ex.exercise.images[0]">
-                                <div class="absolute inset-0">
-                                    <img :src="ex.exercise.images[0]" :alt="ex.exercise.name" class="photo h-full w-full object-cover">
-                                    <img x-show="ex.exercise.images[1]" :src="ex.exercise.images[1]" alt="" aria-hidden="true" class="kb-frame2 photo absolute inset-0 h-full w-full object-cover">
-                                    <div class="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-black/85"></div>
+                    <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-start lg:gap-10 [@media(max-height:700px)]:gap-3">
+                        <div class="space-y-4 lg:sticky lg:top-10 [@media(max-height:700px)]:space-y-3">
+                            {{-- Demo gerakan: dua foto sumber bergantian (awal ↔ akhir), bisa dijeda dan dipilih per posisi --}}
+                            <figure x-show="ex.exercise.images[0]" x-data="{ playing: true, frame: 1 }" class="relative overflow-hidden rounded-[22px] bg-[#f4f4f2] ring-1 ring-white/[.06]">
+                                <div class="relative aspect-[4/3] max-h-[38vh] w-full lg:max-h-none [@media(max-height:700px)]:max-h-[28vh]">
+                                    <img :src="ex.exercise.images[0]" :alt="ex.exercise.name" class="absolute inset-0 h-full w-full object-contain">
+                                    <img x-show="ex.exercise.images[1]" :src="ex.exercise.images[1]" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-contain transition-opacity duration-300"
+                                         :class="playing ? 'kb-frame2' : (frame === 2 ? 'opacity-100' : 'opacity-0')">
                                 </div>
-                            </template>
-                            <button type="button" x-show="ex.exercise.images[0]" class="absolute right-3 top-3 flex h-9 items-center gap-1.5 rounded-full bg-gray-950/75 px-3 text-[13px] font-semibold text-gray-50 backdrop-blur" @click="sheet = 'guide'">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-                                <span x-text="t.how_to"></span>
-                            </button>
-                            <div :class="ex.exercise.images[0] ? 'absolute inset-x-4 bottom-3.5' : 'p-5'">
-                                <p class="hidden text-xs font-semibold text-brand-300 lg:block" x-text="t.exercise_of.replace(':a', idx + 1).replace(':b', total)"></p>
-                                <h1 class="display mt-0.5 text-3xl text-[#fff] sm:text-4xl [@media(max-height:700px)]:!text-2xl" x-text="ex.exercise.name"></h1>
-                                <p class="num mt-1 text-[13px] !font-normal text-[#fff]/75" x-text="t.target.replace(':sets', ex.sets_planned).replace(':min', ex.rep_min).replace(':max', ex.rep_max).replace(':rest', ex.rest_seconds)"></p>
-                            </div>
-                        </div>
-                        <p x-show="ex.exercise.needs_supervision" class="card card-pad border-warn-400/40 text-sm text-warn-200" x-text="t.supervision"></p>
-                        <button type="button" x-show="ex.note" @click="openNote()" class="block w-full rounded-xl border border-brand-300/20 bg-brand-300/[.06] px-3 py-2 text-left text-sm text-brand-100"><span class="mr-1 text-brand-300">✎</span><span x-text="ex.note"></span></button>
-                        <div x-show="warmupHint && !warmupDoneForEx && !editing" class="flex items-center justify-between gap-3 rounded-xl border hairline bg-white/[.03] px-3 py-2">
-                            <span class="text-sm text-gray-300" x-text="t.warmup_do.replace(':weight', fmt(warmupHint))"></span>
-                            <button type="button" class="chip !min-h-[34px] shrink-0 !px-3 text-xs" @click="logWarmup()" x-text="t.warmup_log"></button>
-                        </div>
-                        <p x-show="warmupHint && warmupDoneForEx" class="text-xs text-gray-500" x-text="'✓ ' + t.warmup_logged"></p>
-
-                        {{-- set selesai: pil ringkas supaya layar tidak memanjang --}}
-                        <ul class="flex flex-wrap gap-2">
-                            <template x-for="s in sets" :key="s.uuid">
-                                <li>
-                                    <button class="chip chip-active !min-h-[40px] gap-2" @click="editSet(s)" :aria-label="t.set.replace(':n', s.set_no)">
-                                        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg>
-                                        <span class="num" x-text="s.set_no + ' · ' + (s.weight_kg != null ? fmt(s.weight_kg) + ' kg × ' : '') + s.reps"></span>
+                                <button type="button" class="absolute right-3 top-3 flex h-9 items-center gap-1.5 rounded-full bg-gray-950/80 px-3 text-[13px] font-semibold text-gray-50 backdrop-blur" @click="sheet = 'guide'">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                                    <span x-text="t.how_to"></span>
+                                </button>
+                                <figcaption class="absolute inset-x-3 bottom-3 flex items-center gap-2">
+                                    <button type="button" x-show="ex.exercise.images[1]" @click="playing = !playing" class="grid h-9 w-9 place-items-center rounded-full bg-gray-950/80 text-gray-50 backdrop-blur" :aria-label="playing ? t.demo_pause : t.demo_play">
+                                        <svg x-show="playing" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                                        <svg x-show="!playing" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
                                     </button>
-                                </li>
-                            </template>
-                            <template x-for="u in (allSetsDone || editing || pending ? [] : upcoming)" :key="'u' + u.set_no">
-                                <li><span class="chip !min-h-[40px] gap-2 border-dashed opacity-60"><span class="num" x-text="u.set_no + ' · ' + (isWeighted ? fmt(u.weight) + ' kg × ' : '') + u.reps"></span></span></li>
-                            </template>
-                        </ul>
-
-                        {{-- set aktif --}}
-                        <div x-show="!allSetsDone || editing" class="card card-pad space-y-5 border-brand-400/30">
-                            <template x-if="pending">
-                                <div class="space-y-3">
-                                    <div><p class="eyebrow" x-text="t.set.replace(':n', pending.set_no) + ' · ' + (pending.weight_kg != null ? fmt(pending.weight_kg) + ' kg × ' : '') + pending.reps"></p><p class="display mt-1 text-3xl" x-text="t.ask_title"></p><p class="mt-1 text-sm text-gray-400 [@media(max-height:700px)]:hidden" x-text="t.ask_sub"></p></div>
-                                    <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('4_plus')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
-                                    <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('2_3')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
-                                    <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('0_1')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
-                                    <div class="flex flex-wrap gap-x-5 gap-y-1 pt-1 text-sm">
-                                        <button :class="pending?.technique_flag ? 'text-brand-300 font-semibold' : 'text-gray-400'" @click="toggleTechnique()" x-text="t.flag_technique"></button>
-                                        <button class="text-gray-400" @click="sheet = 'discomfort'" x-text="t.flag_discomfort"></button>
-                                        <button class="ml-auto text-gray-500" @click="cancelPending()" x-text="t.edit_cancel"></button>
+                                    <div x-show="ex.exercise.images[1]" class="flex rounded-full bg-gray-950/80 p-0.5 text-[12px] font-semibold backdrop-blur">
+                                        <button type="button" @click="playing = false; frame = 1" class="rounded-full px-3 py-1.5 transition" :class="!playing && frame === 1 ? 'bg-gray-50 text-gray-950' : 'text-gray-200'" x-text="t.demo_start"></button>
+                                        <button type="button" @click="playing = false; frame = 2" class="rounded-full px-3 py-1.5 transition" :class="!playing && frame === 2 ? 'bg-gray-50 text-gray-950' : 'text-gray-200'" x-text="t.demo_end"></button>
                                     </div>
-                                </div>
-                            </template>
-                            <div x-show="!pending" class="space-y-5 [@media(max-height:700px)]:space-y-3">
-                            <p class="eyebrow" x-text="(editing ? t.edit_set : t.set).replace(':n', draft.set_no)"></p>
-                            <div x-show="isWeighted" class="flex items-center justify-between gap-3">
-                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @pointerdown.prevent="hold(() => adjustWeight(-1))" @pointerup="release()" @pointerleave="release()" @pointercancel="release()" @click="$event.detail === 0 && adjustWeight(-1)" :aria-label="t.weight + ' −'">−</button>
-                                <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="fmt(draft.weight)"></p><p class="mt-1 text-xs text-gray-400" x-text="unitLabel"></p></div>
-                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @pointerdown.prevent="hold(() => adjustWeight(1))" @pointerup="release()" @pointerleave="release()" @pointercancel="release()" @click="$event.detail === 0 && adjustWeight(1)" :aria-label="t.weight + ' +'">+</button>
+                                    <a :href="'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.exercise.name + ' exercise form')" target="_blank" rel="noopener noreferrer"
+                                       class="ml-auto flex h-9 items-center gap-1.5 rounded-full bg-gray-950/80 px-3 text-[13px] font-semibold text-gray-50 backdrop-blur">
+                                        <svg class="h-4 w-4 text-brand-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>
+                                        <span x-text="t.watch_video"></span>
+                                    </a>
+                                </figcaption>
+                            </figure>
+
+                            <div>
+                                <p class="text-xs font-semibold text-brand-300" x-text="t.exercise_of.replace(':a', idx + 1).replace(':b', total)"></p>
+                                <h1 class="display mt-0.5 text-3xl leading-tight sm:text-4xl [@media(max-height:700px)]:!text-2xl" x-text="ex.exercise.name"></h1>
+                                <ul class="mt-2 flex flex-wrap gap-1.5" x-show="ex.exercise.muscles.primary.length">
+                                    <template x-for="m in ex.exercise.muscles.primary" :key="m"><li class="rounded-full bg-brand-400/15 px-2.5 py-0.5 text-xs font-medium capitalize text-brand-200" x-text="m"></li></template>
+                                    <template x-for="m in ex.exercise.muscles.secondary.slice(0, 2)" :key="'s' + m"><li class="rounded-full bg-white/[.06] px-2.5 py-0.5 text-xs capitalize text-gray-400" x-text="m"></li></template>
+                                </ul>
                             </div>
-                            <p x-show="plateText" class="-mt-2 text-center text-xs text-brand-200" x-text="plateText"></p>
-                            <div class="flex items-center justify-between gap-3">
-                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @pointerdown.prevent="hold(() => adjustReps(ex.measure_type === 'time' ? -5 : -1))" @pointerup="release()" @pointerleave="release()" @pointercancel="release()" @click="$event.detail === 0 && adjustReps(ex.measure_type === 'time' ? -5 : -1)" :aria-label="t.reps + ' −'">−</button>
-                                <div class="text-center"><p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="draft.reps"></p><p class="mt-1 text-xs text-gray-400" x-text="ex.measure_type === 'time' ? t.seconds : t.reps"></p></div>
-                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @pointerdown.prevent="hold(() => adjustReps(ex.measure_type === 'time' ? 5 : 1))" @pointerup="release()" @pointerleave="release()" @pointercancel="release()" @click="$event.detail === 0 && adjustReps(ex.measure_type === 'time' ? 5 : 1)" :aria-label="t.reps + ' +'">+</button>
-                            </div>
-                            <template x-if="!editing"><button class="btn-primary min-h-[56px] w-full text-base" @click="completeSet()" x-text="t.done_set"></button></template>
-                            <template x-if="editing"><div class="grid grid-cols-2 gap-3"><button class="btn-ghost min-h-[56px]" @click="cancelEdit()" x-text="t.edit_cancel"></button><button class="btn-primary min-h-[56px]" @click="saveEdit()" x-text="t.edit_save"></button></div></template>
-                            </div>
+
+                            {{-- Target ringkas: tiga angka yang paling dibutuhkan --}}
+                            <dl class="grid grid-cols-3 gap-2 [@media(max-height:700px)]:hidden">
+                                <div class="rounded-2xl bg-gray-900 px-3 py-2.5 ring-1 ring-white/[.06]"><dt class="text-[11px] text-gray-500" x-text="t.stat_sets"></dt><dd class="num text-xl" x-text="ex.sets_planned"></dd></div>
+                                <div class="rounded-2xl bg-gray-900 px-3 py-2.5 ring-1 ring-white/[.06]"><dt class="text-[11px] text-gray-500" x-text="ex.measure_type === 'time' ? t.seconds : t.reps"></dt><dd class="num text-xl" x-text="ex.rep_min === ex.rep_max ? ex.rep_max : ex.rep_min + '–' + ex.rep_max"></dd></div>
+                                <div class="rounded-2xl bg-gray-900 px-3 py-2.5 ring-1 ring-white/[.06]"><dt class="text-[11px] text-gray-500" x-text="t.stat_rest"></dt><dd class="num text-xl" x-text="ex.rest_seconds + 's'"></dd></div>
+                            </dl>
+                            <p x-show="ex.exercise.needs_supervision" class="card card-pad border-warn-400/40 text-sm text-warn-200" x-text="t.supervision"></p>
+                            <button type="button" x-show="ex.note" @click="openNote()" class="block w-full rounded-xl border border-brand-300/20 bg-brand-300/[.06] px-3 py-2 text-left text-sm text-brand-100"><span class="mr-1 text-brand-300">✎</span><span x-text="ex.note"></span></button>
                         </div>
 
-                        <div x-show="!pending" class="flex flex-wrap gap-2 text-sm [@media(max-height:700px)]:gap-1.5 [&_.chip]:[@media(max-height:700px)]:!min-h-[34px] [&_.chip]:[@media(max-height:700px)]:!px-3">
-                            <button class="chip" @click="sheet = 'guide'" x-text="t.how_to"></button>
-                            <button class="chip" @click="sheet = 'swap'" x-show="ex.alternatives.length" x-text="t.swap"></button>
-                            <button class="chip" @click="openNote()" x-text="t.note"></button>
-                            <button class="chip" @click="openSkip()" x-text="t.skip_exercise"></button>
+                        <div class="space-y-4 [@media(max-height:700px)]:space-y-3">
+                            <div x-show="warmupHint && !warmupDoneForEx && !editing" class="flex items-center justify-between gap-3 rounded-xl border hairline bg-white/[.03] px-3 py-2">
+                                <span class="text-sm text-gray-300" x-text="t.warmup_do.replace(':weight', fmt(warmupHint))"></span>
+                                <button type="button" class="chip !min-h-[34px] shrink-0 !px-3 text-xs" @click="logWarmup()" x-text="t.warmup_log"></button>
+                            </div>
+                            <p x-show="warmupHint && warmupDoneForEx" class="text-xs text-gray-500" x-text="'✓ ' + t.warmup_logged"></p>
+
+                            {{-- Daftar set: selesai (ketuk untuk ubah), sedang berjalan, dan yang akan datang --}}
+                            <ol class="overflow-hidden rounded-2xl bg-gray-900 ring-1 ring-white/[.06]">
+                                <template x-for="s in sets" :key="s.uuid">
+                                    <li><button type="button" class="flex w-full items-center gap-3 border-b hairline px-4 py-2.5 text-left transition hover:bg-white/[.03]" @click="editSet(s)" :aria-label="t.set.replace(':n', s.set_no)">
+                                        <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-400 text-gray-950"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg></span>
+                                        <span class="flex-1 text-sm text-gray-400" x-text="t.set.replace(':n', s.set_no)"></span>
+                                        <span class="num text-base" x-text="(s.weight_kg != null ? fmt(s.weight_kg) + ' kg × ' : '') + s.reps"></span>
+                                        <span class="text-xs text-gray-500">✎</span>
+                                    </button></li>
+                                </template>
+                                <li x-show="!allSetsDone && !editing" class="flex items-center gap-3 border-b hairline bg-brand-400/[.07] px-4 py-2.5">
+                                    <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full ring-2 ring-brand-400 text-xs font-bold text-brand-200" x-text="pending ? pending.set_no : draft.set_no"></span>
+                                    <span class="flex-1 text-sm font-semibold text-brand-200" x-text="t.set_now"></span>
+                                    <span class="num text-base" x-text="pending ? ((pending.weight_kg != null ? fmt(pending.weight_kg) + ' kg × ' : '') + pending.reps) : ((isWeighted ? fmt(draft.weight) + ' kg × ' : '') + draft.reps)"></span>
+                                </li>
+                                <template x-for="u in (allSetsDone || editing || pending ? [] : upcoming)" :key="'u' + u.set_no">
+                                    <li class="flex items-center gap-3 border-b hairline px-4 py-2.5 text-gray-500">
+                                        <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full ring-1 ring-white/15 text-xs" x-text="u.set_no"></span>
+                                        <span class="flex-1 text-sm" x-text="t.set.replace(':n', u.set_no)"></span>
+                                        <span class="num text-base" x-text="(isWeighted ? fmt(u.weight) + ' kg × ' : '') + u.reps"></span>
+                                    </li>
+                                </template>
+                            </ol>
+
+                            {{-- Set aktif --}}
+                            <div x-show="!allSetsDone || editing" class="card card-pad space-y-5 border-brand-400/30">
+                                <template x-if="pending">
+                                    <div class="space-y-3">
+                                        <div><p class="display text-3xl" x-text="t.ask_title"></p><p class="mt-1 text-sm text-gray-400 [@media(max-height:700px)]:hidden" x-text="t.ask_sub"></p></div>
+                                        <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('4_plus')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
+                                        <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('2_3')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
+                                        <button class="btn-ghost min-h-[60px] w-full !justify-between [@media(max-height:700px)]:!min-h-[46px]" @click="answerReserve('0_1')"><span class="whitespace-nowrap font-display text-lg font-bold" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
+                                        <div class="flex flex-wrap gap-x-5 gap-y-1 pt-1 text-sm">
+                                            <button :class="pending?.technique_flag ? 'text-brand-300 font-semibold' : 'text-gray-400'" @click="toggleTechnique()" x-text="t.flag_technique"></button>
+                                            <button class="text-gray-400" @click="sheet = 'discomfort'" x-text="t.flag_discomfort"></button>
+                                            <button class="ml-auto text-gray-500" @click="cancelPending()" x-text="t.edit_cancel"></button>
+                                        </div>
+                                    </div>
+                                </template>
+                                <div x-show="!pending" class="space-y-5 [@media(max-height:700px)]:space-y-3">
+                                    <p class="eyebrow" x-text="(editing ? t.edit_set : t.set).replace(':n', draft.set_no)"></p>
+                                    <div class="grid gap-4" :class="isWeighted && 'sm:grid-cols-2 lg:grid-cols-1'">
+                                        <div x-show="isWeighted" class="rounded-2xl bg-white/[.03] p-3">
+                                            <p class="mb-1 text-center text-xs text-gray-400" x-text="unitLabel"></p>
+                                            <div class="flex items-center justify-between gap-3">
+                                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @pointerdown.prevent="hold(() => adjustWeight(-1))" @pointerup="release()" @pointerleave="release()" @pointercancel="release()" @click="$event.detail === 0 && adjustWeight(-1)" :aria-label="t.weight + ' −'">−</button>
+                                                <p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="fmt(draft.weight)"></p>
+                                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @pointerdown.prevent="hold(() => adjustWeight(1))" @pointerup="release()" @pointerleave="release()" @pointercancel="release()" @click="$event.detail === 0 && adjustWeight(1)" :aria-label="t.weight + ' +'">+</button>
+                                            </div>
+                                            <p x-show="plateText" class="mt-2 text-center text-xs text-brand-200" x-text="plateText"></p>
+                                        </div>
+                                        <div class="rounded-2xl bg-white/[.03] p-3">
+                                            <p class="mb-1 text-center text-xs text-gray-400" x-text="ex.measure_type === 'time' ? t.seconds : t.reps"></p>
+                                            <div class="flex items-center justify-between gap-3">
+                                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @pointerdown.prevent="hold(() => adjustReps(ex.measure_type === 'time' ? -5 : -1))" @pointerup="release()" @pointerleave="release()" @pointercancel="release()" @click="$event.detail === 0 && adjustReps(ex.measure_type === 'time' ? -5 : -1)" :aria-label="t.reps + ' −'">−</button>
+                                                <p class="num text-5xl leading-none [@media(max-height:700px)]:!text-4xl" x-text="draft.reps"></p>
+                                                <button class="btn-ghost h-14 w-14 text-2xl [@media(max-height:700px)]:!h-11 [@media(max-height:700px)]:!w-11" @pointerdown.prevent="hold(() => adjustReps(ex.measure_type === 'time' ? 5 : 1))" @pointerup="release()" @pointerleave="release()" @pointercancel="release()" @click="$event.detail === 0 && adjustReps(ex.measure_type === 'time' ? 5 : 1)" :aria-label="t.reps + ' +'">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <template x-if="!editing"><button class="btn-primary min-h-[56px] w-full text-base" @click="completeSet()" x-text="t.done_set"></button></template>
+                                    <template x-if="editing"><div class="grid grid-cols-2 gap-3"><button class="btn-ghost min-h-[56px]" @click="cancelEdit()" x-text="t.edit_cancel"></button><button class="btn-primary min-h-[56px]" @click="saveEdit()" x-text="t.edit_save"></button></div></template>
+                                </div>
+                            </div>
+
+                            <div x-show="!pending" class="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4 lg:grid-cols-2 [&_.chip]:justify-center [@media(max-height:700px)]:gap-1.5 [&_.chip]:[@media(max-height:700px)]:!min-h-[34px]">
+                                <button class="chip" @click="sheet = 'guide'" x-text="t.how_to"></button>
+                                <button class="chip" @click="sheet = 'swap'" x-show="ex.alternatives.length" x-text="t.swap"></button>
+                                <button class="chip" @click="openNote()" x-text="t.note"></button>
+                                <button class="chip" @click="openSkip()" x-text="t.skip_exercise"></button>
+                            </div>
                         </div>
                     </div>
                 </template>

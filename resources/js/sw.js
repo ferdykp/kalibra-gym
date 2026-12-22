@@ -8,9 +8,12 @@ import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategi
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
 
+// Halaman auth tidak pernah dari cache: token CSRF/sesi basi membuat login gagal (419) atau macet.
+const AUTH_PAGES = /^\/(login|logout|register|forgot-password|reset-password|verify-email|confirm-password|disclaimer)(\/|$)/;
+
 // Halaman Blade: jaringan dulu, timeout 3 detik, lalu cache.
 registerRoute(
-    ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/api/'),
+    ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/api/') && !AUTH_PAGES.test(url.pathname),
     new NetworkFirst({ cacheName: 'pages', networkTimeoutSeconds: 3, plugins: [new ExpirationPlugin({ maxEntries: 40 })] }),
 );
 

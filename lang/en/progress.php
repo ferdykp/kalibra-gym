@@ -31,6 +31,7 @@ return [
         'gained' => 'Weight went up from :from kg to :to kg (+:gain kg) over :n sessions. Slow and steady.',
         'steady' => 'Working weight is :to kg. Stay consistent; the increase comes once the reps are solid.',
         'reps_gained' => 'Reps went up from :from to :to. Nice!',
+        'steady_reps' => 'Best set so far: :to. Add one rep at a time once every set feels solid.',
     ],
     'tab_overview' => 'Overview',
     'tab_history' => 'History',

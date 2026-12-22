@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Domain\Program\Queries\ProgramOverview;
+use App\Domain\Program\Queries\WeekSchedule;
 use App\Models\Adjustment;
 use App\Models\Exercise;
 use App\Models\Routine;
@@ -86,11 +87,12 @@ test('CUS-02..05: sesi bebas dicatat dengan PR tapi tidak mengubah program', fun
     $s->refresh();
     expect($s->status)->toBe('finished')->and($s->counted)->toBeFalse()->and($s->evaluated_at)->not->toBeNull();
     $se = SessionExercise::where('workout_session_id', $s->id)->where('exercise_id', $this->legPress->id)->first();
-    expect($se->performed_weight_kg)->toEqual(45)->and($se->is_pr)->toBeTrue();
+    expect($se->performed_weight_kg)->toEqual(45)->and($se->is_pr)->toBeTrue()
+        ->and($program->exercises()->where('exercise_id', $this->legPress->id)->value('best_weight_kg'))->toEqual(45);
 
     $program->refresh();
     expect($program->only(array_keys($before)))->toEqual($before)
-        ->and($program->exercises()->where('exercise_id', $this->legPress->id)->first()->only(['working_weight_kg', 'target_reps']))->toEqual($peBefore)
+        ->and($program->exercises()->where('exercise_id', $this->legPress->id)->first()->only(['working_weight_kg', 'target_reps']))->toEqual($peBefore) // target tidak berubah; hanya rekor
         ->and(Adjustment::where('workout_session_id', $s->id)->count())->toBe(0);
 
     $summary = $this->getJson("/api/sessions/{$s->uuid}")->json('summary');
@@ -123,4 +125,15 @@ test('Beranda menampilkan custom workouts dengan tombol mulai; ringkasan program
     $this->get('/home')->assertOk()->assertSee('Leg day')->assertSee(route('routines.start', $this->user->routines()->first()));
     $first = Str::of($this->user->name)->before(' ');
     $this->get('/program/summary')->assertOk()->assertSee("{$first}, your program is ready", false);
+});
+
+test('CUS-05: sesi bebas hari ini tidak membuat sesi program hari ini dianggap selesai', function () {
+    $this->actingAs($this->user)->post('/routines', routinePayload([$this->legPress->id]));
+    $this->post('/routines/'.$this->user->routines()->value('id').'/start');
+    $s = WorkoutSession::where('kind', 'free')->firstOrFail();
+    syncOps($this, $s->uuid, [['type' => 'session_finished', 'payload' => []]]);
+
+    $u = $this->user->fresh();
+    $sched = app(WeekSchedule::class)->build($u, $u->activeProgram);
+    expect($sched['today_done'])->toBeFalse();
 });

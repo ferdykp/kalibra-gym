@@ -39,7 +39,7 @@ final class SessionSnapshot
                 'started_at' => $s->started_at->toIso8601String(), 'finished_at' => $s->finished_at?->toIso8601String(),
                 'counted' => $s->counted, 'evaluated' => $s->evaluated_at !== null,
                 'warmup' => $this->warmup->for($program->user),
-                'name' => $s->isFree() ? ($s->routine->name ?? __('program.routine_default')) : workout_name($s->session_type, $program->split),
+                'name' => $s->setRelation('program', $program)->displayName(),
                 'free' => $s->isFree(),
                 'deload' => (bool) $s->deload,
                 'experienced' => in_array($program->user->profile?->experience, ['intermediate', 'advanced'], true),

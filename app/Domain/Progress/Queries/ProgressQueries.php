@@ -83,6 +83,9 @@ final class ProgressQueries
             $params = ['from' => max($first->performed_reps), 'to' => max($last->performed_reps)];
         } elseif ($weighted) {
             $params = ['to' => $last->performed_weight_kg];
+        } else { // tanpa beban dan repetisi belum naik: jangan tampilkan kalimat "kg"
+            $summaryKey = 'steady_reps';
+            $params = ['to' => max($last->performed_reps ?: [0])];
         }
 
         return [
@@ -182,7 +185,7 @@ final class ProgressQueries
     /** @return Collection<int, WorkoutSession> */
     public function history(User $user, int $limit = 50): Collection
     {
-        return WorkoutSession::where('user_id', $user->id)->whereIn('status', ['finished', 'auto_finished'])->latest('started_at')->limit($limit)->get();
+        return WorkoutSession::where('user_id', $user->id)->whereIn('status', ['finished', 'auto_finished'])->with(['program:id,split', 'routine:id,name'])->latest('started_at')->limit($limit)->get();
     }
 
     /**

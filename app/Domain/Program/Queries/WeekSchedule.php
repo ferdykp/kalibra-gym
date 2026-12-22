@@ -38,7 +38,7 @@ final class WeekSchedule
         $monday = $now->startOfWeek();
         $db = config('app.timezone');
 
-        $sessions = WorkoutSession::where('user_id', $user->id)->where('program_id', $program->id)->whereIn('status', ['finished', 'auto_finished'])
+        $sessions = WorkoutSession::where('user_id', $user->id)->where('program_id', $program->id)->where('kind', 'program')->whereIn('status', ['finished', 'auto_finished'])
             ->whereBetween('started_at', [$monday->setTimezone($db), $monday->addWeek()->setTimezone($db)])->get()
             ->groupBy(fn (WorkoutSession $s) => CarbonImmutable::instance($s->started_at)->setTimezone($tz)->isoWeekday());
 
@@ -96,7 +96,7 @@ final class WeekSchedule
         $tz = $user->profile->timezone ?? 'Asia/Jakarta';
         $now = ($now ?? CarbonImmutable::now())->setTimezone($tz);
         $db = config('app.timezone');
-        $trainedToday = WorkoutSession::where('user_id', $user->id)->where('program_id', $program->id)->whereIn('status', ['finished', 'auto_finished'])
+        $trainedToday = WorkoutSession::where('user_id', $user->id)->where('program_id', $program->id)->where('kind', 'program')->whereIn('status', ['finished', 'auto_finished'])
             ->whereBetween('started_at', [$now->startOfDay()->setTimezone($db), $now->endOfDay()->setTimezone($db)])->exists();
         $planned = $this->plannedDays($user, $program);
         $d = $now->startOfDay()->addDays($trainedToday ? 1 : 0);

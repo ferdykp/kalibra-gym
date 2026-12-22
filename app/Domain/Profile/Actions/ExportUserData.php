@@ -26,6 +26,7 @@ final class ExportUserData
             'exercise_preferences' => $user->exercisePreferences->map->only(['exercise_id', 'status'])->all(),
             'exercise_notes' => $user->exerciseNotes->map->only(['exercise_id', 'note'])->all(),
             'achievements' => $user->achievements->map->only(['code', 'created_at'])->all(),
+            'routines' => $user->routines()->with('exercises.exercise:id,source_ref,name_en')->get()->map(fn ($r) => ['name' => $r->name, 'exercises' => $r->exercises->map(fn ($e) => ['exercise' => $e->exercise->name_en, 'sets' => $e->sets, 'reps' => $e->reps, 'rest_seconds' => $e->rest_seconds])->all()])->all(),
             'body_weights' => $user->bodyWeights()->orderBy('measured_on')->get()->map(fn ($w) => ['date' => $w->measured_on->toDateString(), 'weight_kg' => $w->weight_kg])->all(),
             'programs' => $user->programs()->with('exercises.exercise:id,source_ref,name_en,name_id')->get()->map(fn ($p) => $p->toArray())->all(),
             'sessions' => WorkoutSession::where('user_id', $user->id)->with('exercises.sets', 'exercises.exercise:id,source_ref,name_en,name_id')->orderBy('started_at')->get()->map(fn ($s) => $s->toArray())->all(),

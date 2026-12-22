@@ -42,7 +42,13 @@ Alpine.start();
 // Umpan balik pindah halaman: bilah emas di atas + spinner pada tombol kirim.
 const navigating = (on) => document.documentElement.classList.toggle('navigating', on);
 let navTimer;
-const startNav = () => { navigating(true); clearTimeout(navTimer); navTimer = setTimeout(() => navigating(false), 12000); };
+// Bila navigasi tidak pernah selesai (diblok/gagal), lepas kunci supaya bisa dicoba lagi tanpa reload.
+const resetLoading = () => {
+    navigating(false);
+    document.querySelectorAll('[data-loading]').forEach((b) => b.removeAttribute('data-loading'));
+    document.querySelectorAll('form[data-submitting]').forEach((f) => delete f.dataset.submitting);
+};
+const startNav = () => { navigating(true); clearTimeout(navTimer); navTimer = setTimeout(resetLoading, 12000); };
 document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -60,15 +66,14 @@ document.addEventListener('submit', (e) => {
     startNav();
 });
 // Kembali lewat bfcache: bersihkan status loading.
-window.addEventListener('pageshow', () => {
-    navigating(false);
-    document.querySelectorAll('[data-loading]').forEach((b) => b.removeAttribute('data-loading'));
-    document.querySelectorAll('form[data-submitting]').forEach((f) => delete f.dataset.submitting);
-});
+window.addEventListener('pageshow', resetLoading);
 // Gambar selesai dimuat: hentikan shimmer.
 const settle = (img) => img.classList.remove('skeleton');
 document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') settle(e.target); }, true);
 document.querySelectorAll('img.skeleton').forEach((img) => img.complete && settle(img));
+
+// Di halaman login/daftar: buang halaman ber-cache milik sesi sebelumnya (token CSRF basi, data pengguna lain).
+if ('caches' in window && /^\/(login|register)(\/|$)/.test(location.pathname)) caches.delete('pages').catch(() => {});
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));

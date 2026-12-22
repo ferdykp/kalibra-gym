@@ -181,4 +181,12 @@ return [
     'guide_mistakes' => 'Common mistakes',
     'guide_none' => 'No guide available for this movement yet.',
     'guide_more' => 'Open full page',
+    'demo_play' => 'Play demo',
+    'demo_pause' => 'Pause demo',
+    'demo_start' => 'Start',
+    'demo_end' => 'End',
+    'watch_video' => 'Video',
+    'stat_sets' => 'Sets',
+    'stat_rest' => 'Rest',
+    'set_now' => 'Now',
 ];
