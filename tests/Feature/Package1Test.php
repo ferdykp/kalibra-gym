@@ -42,23 +42,23 @@ test('ganti tujuan menyelaraskan cardio dan mencatat riwayat', function () {
 test('naik fase: kartu pengumuman tampil sekali', function () {
     $this->program->update(['counted_sessions' => 6]);
     app(AdvancePhase::class)->handle($this->program->fresh());
-    $this->actingAs($this->user->fresh())->get('/beranda')->assertSee('Selamat, kamu masuk Fase 2');
-    $this->post('/program/fase-dibaca')->assertRedirect('/beranda');
-    $this->actingAs($this->user->fresh())->get('/beranda')->assertDontSee('Selamat, kamu masuk Fase 2');
+    $this->actingAs($this->user->fresh())->get('/home')->assertSee('Congrats, you reached Phase 2');
+    $this->post('/program/phase-seen')->assertRedirect('/home');
+    $this->actingAs($this->user->fresh())->get('/home')->assertDontSee('Congrats, you reached Phase 2');
 });
 
 test('lulus: Beranda mengarah ke layar kelulusan sekali', function () {
     $this->program->update(['graduated_at' => now(), 'counted_sessions' => 36, 'current_phase' => 4, 'phase_announced' => 4]);
-    $this->actingAs($this->user)->get('/beranda')->assertRedirect('/lulus');
-    $this->get('/lulus')->assertOk()->assertSee('Kamu menyelesaikan 12 minggu pertama');
-    $this->post('/lulus')->assertRedirect('/beranda');
-    $this->get('/beranda')->assertOk();
+    $this->actingAs($this->user)->get('/home')->assertRedirect('/graduate');
+    $this->get('/graduate')->assertOk()->assertSee('You finished your first 12 weeks');
+    $this->post('/graduate')->assertRedirect('/home');
+    $this->get('/home')->assertOk();
 });
 
-test('halaman error berbahasa Indonesia', function () {
-    $this->actingAs($this->user)->get('/library/tidak-ada-exercise-ini')->assertNotFound()->assertSee('Halaman tidak ditemukan');
+test('halaman error berbahasa Inggris', function () {
+    $this->actingAs($this->user)->get('/library/tidak-ada-exercise-ini')->assertNotFound()->assertSee('Page not found');
 });
 
 test('Beranda: pratinjau isi sesi dan pesan saat offline tersedia', function () {
-    $this->actingAs($this->user)->get('/beranda')->assertSee('Leg press')->assertSee('Sambungkan internet untuk memulai');
+    $this->actingAs($this->user)->get('/home')->assertSee('Leg press')->assertSee('Connect to the internet to start');
 });

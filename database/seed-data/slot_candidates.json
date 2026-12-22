@@ -43,7 +43,7 @@
   {
     "slot": "A1",
     "source_id": "Bodyweight_Squat",
-    "name_id": "Squat tanpa beban",
+    "name_id": "Bodyweight squat",
     "name_en": "Bodyweight Squat",
     "difficulty": 1,
     "priority": 3,
@@ -82,7 +82,7 @@
   {
     "slot": "A2",
     "source_id": "Leverage_Chest_Press",
-    "name_id": "Chest press mesin",
+    "name_id": "Machine chest press",
     "name_en": "Leverage Chest Press",
     "difficulty": 1,
     "priority": 1,
@@ -125,7 +125,7 @@
   {
     "slot": "A2",
     "source_id": "Incline_Push-Up",
-    "name_id": "Push-up miring (tangan di bangku)",
+    "name_id": "Incline push-up (hands on bench)",
     "name_en": "Incline Push-Up",
     "difficulty": 1,
     "priority": 3,
@@ -200,7 +200,7 @@
   {
     "slot": "A3",
     "source_id": "Close-Grip_Front_Lat_Pulldown",
-    "name_id": "Lat pulldown pegangan sempit",
+    "name_id": "Close-grip lat pulldown",
     "name_en": "Close-Grip Front Lat Pulldown",
     "difficulty": 1,
     "priority": 2,
@@ -220,7 +220,7 @@
   {
     "slot": "A3",
     "source_id": "Band_Assisted_Pull-Up",
-    "name_id": "Pull-up dibantu band",
+    "name_id": "Band-assisted pull-up",
     "name_en": "Band Assisted Pull-Up",
     "difficulty": 3,
     "priority": 3,
@@ -259,7 +259,7 @@
   {
     "slot": "A4",
     "source_id": "Single_Leg_Glute_Bridge",
-    "name_id": "Glute bridge satu kaki",
+    "name_id": "Single-leg glute bridge",
     "name_en": "Single Leg Glute Bridge",
     "difficulty": 2,
     "priority": 2,
@@ -330,7 +330,7 @@
   {
     "slot": "A6",
     "source_id": "Side_Lateral_Raise",
-    "name_id": "Lateral raise dumbbell",
+    "name_id": "Dumbbell lateral raise",
     "name_en": "Side Lateral Raise",
     "difficulty": 2,
     "priority": 1,
@@ -350,7 +350,7 @@
   {
     "slot": "A6",
     "source_id": "Cable_Seated_Lateral_Raise",
-    "name_id": "Lateral raise kabel",
+    "name_id": "Cable lateral raise",
     "name_en": "Cable Seated Lateral Raise",
     "difficulty": 2,
     "priority": 2,
@@ -370,7 +370,7 @@
   {
     "slot": "A6",
     "source_id": "Dumbbell_Bicep_Curl",
-    "name_id": "Biceps curl dumbbell",
+    "name_id": "Dumbbell biceps curl",
     "name_en": "Dumbbell Bicep Curl",
     "difficulty": 2,
     "priority": 3,
@@ -410,7 +410,7 @@
   {
     "slot": "B1",
     "source_id": "Stiff-Legged_Dumbbell_Deadlift",
-    "name_id": "Romanian deadlift dumbbell",
+    "name_id": "Dumbbell Romanian deadlift",
     "name_en": "Stiff-Legged Dumbbell Deadlift",
     "difficulty": 2,
     "priority": 2,
@@ -430,7 +430,7 @@
   {
     "slot": "B1",
     "source_id": "Romanian_Deadlift",
-    "name_id": "Romanian deadlift barbell",
+    "name_id": "Barbell Romanian deadlift",
     "name_en": "Romanian Deadlift",
     "difficulty": 3,
     "priority": 3,
@@ -450,7 +450,7 @@
   {
     "slot": "B2",
     "source_id": "Machine_Shoulder_Military_Press",
-    "name_id": "Shoulder press mesin",
+    "name_id": "Machine shoulder press",
     "name_en": "Machine Shoulder (Military) Press",
     "difficulty": 1,
     "priority": 1,
@@ -470,7 +470,7 @@
   {
     "slot": "B2",
     "source_id": "Seated_Cable_Shoulder_Press",
-    "name_id": "Shoulder press kabel duduk",
+    "name_id": "Seated cable shoulder press",
     "name_en": "Seated Cable Shoulder Press",
     "difficulty": 1,
     "priority": 2,
@@ -536,7 +536,7 @@
   {
     "slot": "B3",
     "source_id": "Leverage_Iso_Row",
-    "name_id": "Row mesin dada bersandar",
+    "name_id": "Chest-supported machine row",
     "name_en": "Leverage Iso Row",
     "difficulty": 1,
     "priority": 2,
@@ -556,7 +556,7 @@
   {
     "slot": "B3",
     "source_id": "Dumbbell_Incline_Row",
-    "name_id": "Dumbbell row dada di bangku miring",
+    "name_id": "Incline dumbbell row",
     "name_en": "Dumbbell Incline Row",
     "difficulty": 2,
     "priority": 3,
@@ -579,7 +579,7 @@
   {
     "slot": "B3",
     "source_id": "One-Arm_Dumbbell_Row",
-    "name_id": "Dumbbell row satu tangan",
+    "name_id": "One-arm dumbbell row",
     "name_en": "One-Arm Dumbbell Row",
     "difficulty": 2,
     "priority": 4,
@@ -602,7 +602,7 @@
   {
     "slot": "B4",
     "source_id": "Seated_Leg_Curl",
-    "name_id": "Leg curl duduk",
+    "name_id": "Seated leg curl",
     "name_en": "Seated Leg Curl",
     "difficulty": 1,
     "priority": 1,
@@ -622,7 +622,7 @@
   {
     "slot": "B4",
     "source_id": "Lying_Leg_Curls",
-    "name_id": "Leg curl telungkup",
+    "name_id": "Lying leg curl",
     "name_en": "Lying Leg Curls",
     "difficulty": 1,
     "priority": 2,
@@ -642,7 +642,7 @@
   {
     "slot": "B4",
     "source_id": "Split_Squat_with_Dumbbells",
-    "name_id": "Split squat dumbbell",
+    "name_id": "Dumbbell split squat",
     "name_en": "Split Squat with Dumbbells",
     "difficulty": 2,
     "priority": 3,
@@ -662,7 +662,7 @@
   {
     "slot": "B4",
     "source_id": "Dumbbell_Lunges",
-    "name_id": "Lunge dumbbell",
+    "name_id": "Dumbbell lunge",
     "name_en": "Dumbbell Lunges",
     "difficulty": 3,
     "priority": 4,
@@ -718,7 +718,7 @@
   {
     "slot": "B6",
     "source_id": "Triceps_Pushdown_-_Rope_Attachment",
-    "name_id": "Triceps pushdown tali",
+    "name_id": "Rope triceps pushdown",
     "name_en": "Triceps Pushdown - Rope Attachment",
     "difficulty": 2,
     "priority": 1,
@@ -778,7 +778,7 @@
   {
     "slot": "CARDIO",
     "source_id": "Walking_Treadmill",
-    "name_id": "Jalan di treadmill",
+    "name_id": "Treadmill walk",
     "name_en": "Walking, Treadmill",
     "difficulty": 1,
     "priority": 1,
@@ -798,7 +798,7 @@
   {
     "slot": "CARDIO",
     "source_id": "Bicycling_Stationary",
-    "name_id": "Sepeda statis",
+    "name_id": "Stationary bike",
     "name_en": "Bicycling, Stationary",
     "difficulty": 1,
     "priority": 2,
@@ -818,7 +818,7 @@
   {
     "slot": "CARDIO",
     "source_id": "Recumbent_Bike",
-    "name_id": "Sepeda statis bersandar",
+    "name_id": "Recumbent bike",
     "name_en": "Recumbent Bike",
     "difficulty": 1,
     "priority": 3,

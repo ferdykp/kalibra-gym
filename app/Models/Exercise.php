@@ -57,16 +57,16 @@ class Exercise extends Model
     }
 
     /** FULLTEXT di MySQL, LIKE di driver lain (SQLite untuk test/lokal). */
-    /** Sinonim sehari-hari → kode otot sumber (pencarian berbahasa Indonesia). */
+    /** Everyday words → source muscle codes. */
     public const MUSCLE_SYNONYMS = [
-        'pantat' => ['glutes'], 'bokong' => ['glutes'], 'abs' => ['abdominals'], 'sixpack' => ['abdominals'], 'perut' => ['abdominals'],
-        'dada' => ['chest'], 'bahu' => ['shoulders'], 'pundak' => ['shoulders', 'traps'], 'punggung' => ['lats', 'middle back', 'lower back', 'traps'],
-        'sayap' => ['lats'], 'kaki' => ['quadriceps', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors'], 'paha' => ['quadriceps', 'hamstrings', 'adductors', 'abductors'],
-        'betis' => ['calves'], 'lengan' => ['biceps', 'triceps', 'forearms'], 'bisep' => ['biceps'], 'trisep' => ['triceps'], 'tangan' => ['biceps', 'triceps', 'forearms'],
+        'butt' => ['glutes'], 'glute' => ['glutes'], 'abs' => ['abdominals'], 'six pack' => ['abdominals'], 'stomach' => ['abdominals'], 'core' => ['abdominals'],
+        'pecs' => ['chest'], 'delts' => ['shoulders'], 'back' => ['lats', 'middle back', 'lower back', 'traps'], 'wings' => ['lats'],
+        'legs' => ['quadriceps', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors'], 'thighs' => ['quadriceps', 'hamstrings', 'adductors', 'abductors'], 'quads' => ['quadriceps'],
+        'arms' => ['biceps', 'triceps', 'forearms'], 'bicep' => ['biceps'], 'tricep' => ['triceps'],
     ];
 
     /**
-     * Cari nama (Indonesia/Inggris) atau otot ("dada", "paha", "perut"). FULLTEXT di MySQL, LIKE di driver lain.
+     * Search by name or muscle ("chest", "thighs", "abs"). FULLTEXT di MySQL, LIKE di driver lain.
      *
      * @param  Builder<Exercise>  $q
      * @return Builder<Exercise>

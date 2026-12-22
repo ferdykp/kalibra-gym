@@ -30,13 +30,13 @@ final class DemoUserSeeder extends Seeder
 
     /** @var array<string, string> email → keterangan (ditampilkan di console) */
     public const ACCOUNTS = [
-        'demo@kalibra.test' => 'Demo: 14 sesi dalam 5 minggu, fase 2, ada PR, penyesuaian, dan penawaran upgrade',
-        'pemula@kalibra.test' => 'Pemula: onboarding selesai, belum pernah latihan',
-        'onboarding@kalibra.test' => 'Baru setuju disclaimer, onboarding belum diisi',
-        'baru@kalibra.test' => 'Baru mendaftar, belum disclaimer',
-        'kembali@kalibra.test' => 'Kembali setelah 25 hari (kebijakan jeda besar di sesi berikutnya)',
-        'sibuk@kalibra.test' => 'Sibuk: 1 sesi/minggu, memicu penawaran turun frekuensi',
-        'rumahan@kalibra.test' => 'Latihan di rumah: dumbbell + bangku, tanpa mesin',
+        'demo@kalibra.test' => 'Demo: 14 sessions over 5 weeks, phase 2, PRs, adjustments and upgrade offers',
+        'beginner@kalibra.test' => 'Beginner: onboarding done, no workouts yet',
+        'onboarding@kalibra.test' => 'Accepted the disclaimer, onboarding not filled in',
+        'new@kalibra.test' => 'Just registered, disclaimer not accepted',
+        'returning@kalibra.test' => 'Returning after 25 days (large-gap policy on next session)',
+        'busy@kalibra.test' => 'Busy: 1 session/week, triggers a lower-frequency offer',
+        'home@kalibra.test' => 'Home training: dumbbells + bench, no machines',
     ];
 
     public function run(): void
@@ -58,23 +58,23 @@ final class DemoUserSeeder extends Seeder
         mt_srand(2026);
         $common = Equipment::where('default_common', true)->pluck('code')->all();
 
-        $this->user('baru@kalibra.test', 'Baru Daftar', false, false);
+        $this->user('new@kalibra.test', 'Baru Daftar', false, false);
         $this->user('onboarding@kalibra.test', 'Dina Onboarding', true, false);
 
-        $this->user('pemula@kalibra.test', 'Pemula Baru', true, true, ['muscle', 3, 60, $common]);
+        $this->user('beginner@kalibra.test', 'Pemula Baru', true, true, ['muscle', 3, 60, $common]);
 
         $demo = $this->user('demo@kalibra.test', 'Demo Kalibra', true, true, ['muscle', 3, 60, $common], 35);
         $this->simulate($demo, sessions: 14, firstDaysAgo: 33, spacing: [2, 2, 3]);
 
-        $kembali = $this->user('kembali@kalibra.test', 'Kembali Lagi', true, true, ['general', 3, 60, $common], 60);
+        $kembali = $this->user('returning@kalibra.test', 'Kembali Lagi', true, true, ['general', 3, 60, $common], 60);
         $this->simulate($kembali, sessions: 4, firstDaysAgo: 32, spacing: [2, 3, 2]);
 
-        $sibuk = $this->user('sibuk@kalibra.test', 'Sibuk Sekali', true, true, ['fat_loss', 3, 45, $common], 36);
+        $sibuk = $this->user('busy@kalibra.test', 'Sibuk Sekali', true, true, ['fat_loss', 3, 45, $common], 36);
         $this->simulate($sibuk, sessions: 4, firstDaysAgo: 32, spacing: [7]);
 
         $home = ['dumbbells', 'adjustable_bench', 'back_extension_bench', 'cable_station', 'treadmill'];
         try {
-            $rumahan = $this->user('rumahan@kalibra.test', 'Rumah Latihan', true, true, ['recomposition', 2, 45, $home], 14);
+            $rumahan = $this->user('home@kalibra.test', 'Rumah Latihan', true, true, ['recomposition', 2, 45, $home], 14);
             $this->simulate($rumahan, sessions: 4, firstDaysAgo: 12, spacing: [3]);
         } catch (InsufficientEquipment) {
             // kombinasi equipment tidak cukup untuk menyusun program: lewati akun ini

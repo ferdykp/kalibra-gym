@@ -54,7 +54,7 @@
                         <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-gray-300">
                             <span class="inline-flex items-center gap-1.5"><svg class="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="num !font-normal">{{ __('program.home.minutes', ['n' => $minutes]) }}</span></span>
                             <span class="inline-flex items-center gap-1.5"><svg class="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>{{ __('program.home.exercises', ['n' => $count]) }}</span>
-                            <span>Fase {{ $journey['phase'] }}</span>
+                            <span>{{ __('program.phase_n', ['n' => $journey['phase']]) }}</span>
                         </div>
                         <p class="text-sm text-gray-400" x-data="{ skipped: localStorage.getItem('kalibra:skip') === @js($todayKey) }">
                             @if ($schedule['today_done'])
@@ -96,7 +96,7 @@
                     @php $offer = $offers[0]; @endphp
                     <section class="card card-pad border-brand-300/30" x-data="{ pick: @js($offer['alternatives'][0]['id'] ?? null), why: false }">
                         <div class="flex items-center justify-between gap-3">
-                            <p class="eyebrow">Tawaran</p>
+                            <p class="eyebrow">{{ __('program.offer_title') }}</p>
                             <button type="button" class="text-sm text-brand-200 hover:text-brand-100" @click="why = !why" :aria-expanded="why">{{ __('program.offer_why') }}</button>
                         </div>
                         <p class="mt-2 text-lg leading-relaxed">{{ $offer['text'] }}</p>
@@ -143,7 +143,7 @@
                 <section class="card card-pad">
                     <p class="eyebrow">{{ __('program.home.journey') }}</p>
                     <p class="mt-1 flex items-baseline gap-1.5"><span class="display num text-4xl">{{ __('program.home.week_of', ['n' => $journey['week']]) }}</span><span class="text-sm text-gray-500">{{ __('program.home.week_total') }}</span></p>
-                    <p class="mt-1 font-semibold">Fase {{ $journey['phase'] }} · {{ $phase[0] }}</p>
+                    <p class="mt-1 font-semibold">{{ __('program.phase_n', ['n' => $journey['phase']]) }} · {{ $phase[0] }}</p>
                     <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-gray-700"><div class="h-full rounded-full bg-brand-400" style="width: {{ $pct }}%"></div></div>
                     <p class="num mt-2 text-xs !font-normal text-gray-400">{{ __('program.home.phase_progress', ['a' => $journey['in_phase'], 'b' => $journey['phase_total']]) }} · {{ __('program.home.overall_progress', ['a' => $journey['overall'], 'b' => $journey['overall_total']]) }}</p>
                     <p class="mt-3 text-sm leading-relaxed text-gray-400">{{ $phase[1] }}</p>

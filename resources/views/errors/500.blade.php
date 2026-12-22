@@ -1,5 +1,5 @@
 @extends('errors.layout')
 @section('code', '500')
-@section('title', 'Ada yang salah di server')
-@section('message', 'Bukan salahmu. Coba lagi sebentar lagi; data latihan yang tersimpan di HP akan dikirim ulang otomatis.')
+@section('title', 'Something went wrong on our side')
+@section('message', 'Not your fault. Try again shortly; workout data saved on your device will be resent automatically.')
 

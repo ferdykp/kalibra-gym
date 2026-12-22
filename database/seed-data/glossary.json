@@ -1,114 +1,114 @@
 [
   {
-    "term": "Repetisi (rep)",
-    "definition": "Satu kali gerakan penuh, misalnya satu kali mendorong lalu kembali."
+    "term": "Repetition (rep)",
+    "definition": "One complete movement, e.g. pushing once and returning."
   },
   {
     "term": "Set",
-    "definition": "Sekumpulan repetisi yang dilakukan berturut-turut tanpa istirahat."
+    "definition": "A group of reps done back to back without resting."
   },
   {
-    "term": "Istirahat",
-    "definition": "Jeda di antara set supaya otot pulih sebelum set berikutnya."
+    "term": "Rest",
+    "definition": "The pause between sets so your muscles recover before the next one."
   },
   {
-    "term": "Beban kerja",
-    "definition": "Beban yang dipakai untuk set utama, hasil kalibrasi atau progresi."
+    "term": "Working weight",
+    "definition": "The weight used for your main sets, from calibration or progression."
   },
   {
-    "term": "Kalibrasi",
-    "definition": "Mencoba beban ringan yang naik bertahap untuk menemukan beban awal yang aman."
+    "term": "Calibration",
+    "definition": "Trying a light weight that goes up step by step to find a safe starting weight."
   },
   {
-    "term": "Progresi",
-    "definition": "Menaikkan repetisi atau beban sedikit demi sedikit supaya badan terus beradaptasi."
+    "term": "Progression",
+    "definition": "Adding reps or weight little by little so your body keeps adapting."
   },
   {
     "term": "Double progression",
-    "definition": "Cara progresi: naikkan repetisi dulu sampai batas atas, baru naikkan beban."
+    "definition": "A way to progress: add reps up to the top of the range first, then add weight."
   },
   {
-    "term": "Rentang repetisi",
-    "definition": "Batas bawah dan atas jumlah repetisi yang ditargetkan, misalnya 8–12."
+    "term": "Rep range",
+    "definition": "The lower and upper number of reps you aim for, e.g. 8–12."
   },
   {
-    "term": "Sisa repetisi (RIR)",
-    "definition": "Perkiraan berapa repetisi lagi yang masih bisa dilakukan dengan gerakan yang benar."
+    "term": "Reps in reserve (RIR)",
+    "definition": "An estimate of how many more reps you could still do with good form."
   },
   {
     "term": "Step",
-    "definition": "Kenaikan beban terkecil di sebuah alat, misalnya satu pelat 5 kg di mesin."
+    "definition": "The smallest weight increase on a piece of equipment, e.g. one 5 kg plate on a machine."
   },
   {
-    "term": "Pemanasan",
-    "definition": "Gerakan ringan sebelum latihan supaya badan siap dan lebih aman."
+    "term": "Warm-up",
+    "definition": "Light movement before training so your body is ready and safer."
   },
   {
-    "term": "Set pemanasan",
-    "definition": "Set ringan dengan sekitar setengah beban kerja sebelum set utama."
+    "term": "Warm-up set",
+    "definition": "A light set at about half your working weight before the main sets."
   },
   {
     "term": "Full body",
-    "definition": "Latihan yang melatih seluruh tubuh dalam satu sesi."
+    "definition": "A workout that trains your whole body in one session."
   },
   {
     "term": "Split",
-    "definition": "Pembagian latihan per bagian tubuh di hari yang berbeda, dipakai setelah fase pemula."
+    "definition": "Training different body parts on different days, used after the beginner phase."
   },
   {
     "term": "Compound",
-    "definition": "Gerakan yang melibatkan banyak sendi dan otot sekaligus, misalnya leg press."
+    "definition": "A movement that uses several joints and muscles at once, e.g. the leg press."
   },
   {
-    "term": "Isolasi",
-    "definition": "Gerakan yang fokus ke satu sendi dan satu kelompok otot, misalnya biceps curl."
+    "term": "Isolation",
+    "definition": "A movement that focuses on one joint and one muscle group, e.g. the biceps curl."
   },
   {
     "term": "Hinge",
-    "definition": "Pola gerakan menekuk di pinggul dengan punggung tetap lurus, misalnya back extension."
+    "definition": "Bending at the hips while keeping your back straight, e.g. the back extension."
   },
   {
     "term": "Core",
-    "definition": "Otot perut, punggung bawah, dan pinggul yang menjaga badan tetap stabil."
+    "definition": "Your abs, lower back and hips, which keep your body stable."
   },
   {
     "term": "Free weight",
-    "definition": "Beban bebas seperti dumbbell dan barbell yang jalurnya tidak dipandu mesin."
+    "definition": "Weights like dumbbells and barbells whose path is not guided by a machine."
   },
   {
     "term": "Dumbbell",
-    "definition": "Beban kecil yang dipegang satu tangan."
+    "definition": "A small weight held in one hand."
   },
   {
     "term": "Barbell",
-    "definition": "Batang besi panjang yang diberi piringan beban di kedua ujungnya."
+    "definition": "A long metal bar loaded with weight plates on both ends."
   },
   {
     "term": "Cable",
-    "definition": "Alat dengan kabel dan katrol yang terhubung ke tumpukan beban."
+    "definition": "Equipment with a cable and pulley attached to a weight stack."
   },
   {
     "term": "Pin",
-    "definition": "Batang kecil yang ditancapkan ke tumpukan pelat mesin untuk memilih beban."
+    "definition": "The small rod you insert into a machine's weight stack to select the weight."
   },
   {
     "term": "DOMS",
-    "definition": "Pegal otot yang muncul 1–3 hari setelah latihan baru. Normal, dan berkurang seiring waktu."
+    "definition": "Muscle soreness that shows up 1–3 days after new training. Normal, and it fades over time."
   },
   {
     "term": "Deload",
-    "definition": "Minggu latihan yang sengaja dibuat lebih ringan supaya badan pulih. Belum dipakai di 12 minggu pertama."
+    "definition": "A training week made deliberately lighter so your body recovers. Not used in the first 12 weeks."
   },
   {
     "term": "Personal record (PR)",
-    "definition": "Rekor beban tertinggi pribadi untuk sebuah gerakan."
+    "definition": "Your best-ever weight for a movement."
   },
   {
-    "term": "Teknik",
-    "definition": "Cara melakukan gerakan dengan posisi dan jalur yang benar dan aman."
+    "term": "Technique",
+    "definition": "Doing a movement with the correct, safe position and path."
   },
   {
     "term": "Spotter",
-    "definition": "Orang yang berjaga di dekatmu untuk membantu kalau beban terlalu berat."
+    "definition": "Someone standing by to help if the weight gets too heavy."
   }
 ]

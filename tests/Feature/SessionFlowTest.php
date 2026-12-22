@@ -166,8 +166,8 @@ test('dua pengguna: sesi dan program tidak bercampur', function () {
 
 test('halaman sesi hanya untuk pemilik', function () {
     $snap = startApi($this);
-    $this->get('/sesi/'.$snap['session']['uuid'])->assertOk();
-    $this->actingAs(makeUser())->get('/sesi/'.$snap['session']['uuid'])->assertForbidden();
+    $this->get('/session/'.$snap['session']['uuid'])->assertOk();
+    $this->actingAs(makeUser())->get('/session/'.$snap['session']['uuid'])->assertForbidden();
 });
 
 test('batalkan sesi baru: sesi dihapus, urutan A/B tidak bergeser, bisa mulai lagi', function () {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="en" class="dark">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,12 +12,12 @@
     <body class="font-sans">
         <main class="flex min-h-[100dvh] flex-col items-center justify-center px-6 text-center">
             <a href="/"><x-brand /></a>
-            <p class="display num mt-10 text-8xl text-brand-300/80">@yield('code')</p>
+            <p class="display num mt-10 text-8xl text-brand-400">@yield('code')</p>
             <h1 class="display mt-2 text-4xl">@yield('title')</h1>
             <p class="mt-3 max-w-md leading-relaxed text-gray-400">@yield('message')</p>
             <div class="mt-8 flex flex-wrap justify-center gap-3">
                 @yield('actions')
-                <a href="{{ url('/beranda') }}" class="btn-primary">Ke Beranda</a>
+                <a href="{{ url('/home') }}" class="btn-primary">Go to Home</a>
             </div>
         </main>
     </body>

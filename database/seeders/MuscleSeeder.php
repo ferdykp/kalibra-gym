@@ -10,13 +10,13 @@ use Illuminate\Database\Seeder;
 final class MuscleSeeder extends Seeder
 {
     private const MUSCLES = [
-        'chest' => ['Dada', 'Dada'], 'shoulders' => ['Bahu', 'Bahu'],
-        'triceps' => ['Lengan belakang (trisep)', 'Lengan'], 'biceps' => ['Lengan depan (bisep)', 'Lengan'],
-        'forearms' => ['Lengan bawah', 'Lengan'], 'lats' => ['Punggung samping (lats)', 'Punggung'],
-        'middle back' => ['Punggung tengah', 'Punggung'], 'lower back' => ['Punggung bawah', 'Punggung'],
-        'traps' => ['Trapezius', 'Punggung'], 'neck' => ['Leher', 'Punggung'], 'abdominals' => ['Perut', 'Core'],
-        'quadriceps' => ['Paha depan', 'Kaki'], 'hamstrings' => ['Paha belakang', 'Kaki'], 'glutes' => ['Bokong', 'Kaki'],
-        'calves' => ['Betis', 'Kaki'], 'adductors' => ['Paha dalam', 'Kaki'], 'abductors' => ['Paha luar', 'Kaki'],
+        'chest' => ['Chest', 'Chest'], 'shoulders' => ['Shoulders', 'Shoulders'],
+        'triceps' => ['Triceps', 'Arms'], 'biceps' => ['Biceps', 'Arms'],
+        'forearms' => ['Forearms', 'Arms'], 'lats' => ['Lats', 'Back'],
+        'middle back' => ['Middle back', 'Back'], 'lower back' => ['Lower back', 'Back'],
+        'traps' => ['Traps', 'Back'], 'neck' => ['Neck', 'Back'], 'abdominals' => ['Abs', 'Core'],
+        'quadriceps' => ['Quads', 'Legs'], 'hamstrings' => ['Hamstrings', 'Legs'], 'glutes' => ['Glutes', 'Legs'],
+        'calves' => ['Calves', 'Legs'], 'adductors' => ['Inner thighs', 'Legs'], 'abductors' => ['Outer thighs', 'Legs'],
     ];
 
     public function run(): void

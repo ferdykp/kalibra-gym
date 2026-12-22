@@ -151,8 +151,8 @@ test('beranda menampilkan kartu penawaran dan menerima jawaban', function () {
     $this->program->update(['counted_sessions' => 6]);
     app(AdvancePhase::class)->handle($this->program);
     $offer = Offer::where('type', 'phase_upgrade')->first();
-    $this->actingAs($this->user)->get('/beranda')->assertOk()->assertSee('Kamu siap mencoba Goblet squat');
-    $this->post("/offers/{$offer->id}/respond", ['accept' => 1])->assertRedirect('/beranda');
+    $this->actingAs($this->user)->get('/home')->assertOk()->assertSee('You are ready to try Goblet squat');
+    $this->post("/offers/{$offer->id}/respond", ['accept' => 1])->assertRedirect('/home');
     expect($offer->fresh()->status)->toBe('accepted');
     $other = User::factory()->create();
     $other->profile()->create(['disclaimer_accepted_at' => now(), 'onboarded_at' => now()]);
@@ -163,5 +163,5 @@ test('riwayat penyesuaian muncul di halaman program', function () {
     $pe = $this->program->exercises()->whereHas('exercise', fn ($q) => $q->where('source_ref', 'Leg_Press'))->first();
     Adjustment::create(['user_id' => $this->user->id, 'program_id' => $this->program->id, 'program_exercise_id' => $pe->id, 'rule_id' => 'PRG-04', 'reason_code' => 'weight_up',
         'before' => ['weight' => 20, 'target_reps' => [12, 12]], 'after' => ['weight' => 30, 'target_reps' => [10, 10]], 'message_params' => ['exercise_id' => $pe->exercise_id, 'weight' => 30, 'rep_max' => 12], 'created_at' => now()]);
-    $this->actingAs($this->user)->get('/program')->assertOk()->assertSee('Leg press naik ke 30 kg', false);
+    $this->actingAs($this->user)->get('/program')->assertOk()->assertSee('Leg press goes up to 30 kg', false);
 });

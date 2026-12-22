@@ -1,5 +1,5 @@
 @extends('errors.layout')
 @section('code', '403')
-@section('title', 'Akses ditolak')
-@section('message', 'Halaman ini bukan milikmu atau kamu tidak punya izin untuk membukanya.')
+@section('title', 'Access denied')
+@section('message', 'This page is not yours, or you do not have permission to open it.')
 

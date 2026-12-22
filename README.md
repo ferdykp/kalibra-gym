@@ -45,12 +45,12 @@ Setelah selesai, jalankan semua test dan laporkan sesuai format di CLAUDE.md.
 | Email | Kondisi |
 | --- | --- |
 | `demo@kalibra.test` | 14 sesi dalam 5 minggu, fase 2, ada PR, riwayat penyesuaian, dan 2 penawaran upgrade |
-| `pemula@kalibra.test` | Onboarding selesai, belum pernah latihan |
+| `beginner@kalibra.test` | Onboarding selesai, belum pernah latihan |
 | `onboarding@kalibra.test` | Baru setuju disclaimer |
-| `baru@kalibra.test` | Baru mendaftar |
-| `kembali@kalibra.test` | Terakhir latihan 25 hari lalu (kebijakan jeda besar) |
-| `sibuk@kalibra.test` | 1 sesi per minggu, ada penawaran turun frekuensi |
-| `rumahan@kalibra.test` | Latihan di rumah (dumbbell + bangku), 2x/minggu |
+| `new@kalibra.test` | Baru mendaftar |
+| `returning@kalibra.test` | Terakhir latihan 25 hari lalu (kebijakan jeda besar) |
+| `busy@kalibra.test` | 1 sesi per minggu, ada penawaran turun frekuensi |
+| `home@kalibra.test` | Latihan di rumah (dumbbell + bangku), 2x/minggu |
 
 Seeder ini dilewati di `production` dan `testing`.
 

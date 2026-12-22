@@ -1,98 +1,98 @@
 [
   {
     "code": "leg_press_machine",
-    "name_id": "Mesin leg press",
+    "name_id": "Leg press machine",
     "group": "mesin",
     "load_type": "machine_stack",
     "default_common": true
   },
   {
     "code": "chest_press_machine",
-    "name_id": "Mesin chest press",
+    "name_id": "Chest press machine",
     "group": "mesin",
     "load_type": "machine_stack",
     "default_common": true
   },
   {
     "code": "shoulder_press_machine",
-    "name_id": "Mesin shoulder press",
+    "name_id": "Shoulder press machine",
     "group": "mesin",
     "load_type": "machine_stack",
     "default_common": true
   },
   {
     "code": "lat_pulldown",
-    "name_id": "Mesin lat pulldown",
+    "name_id": "Lat pulldown machine",
     "group": "mesin",
     "load_type": "machine_stack",
     "default_common": true
   },
   {
     "code": "seated_row",
-    "name_id": "Mesin seated cable row",
+    "name_id": "Seated cable row machine",
     "group": "mesin",
     "load_type": "machine_stack",
     "default_common": true
   },
   {
     "code": "row_machine",
-    "name_id": "Mesin row (dada bersandar)",
+    "name_id": "Chest-supported row machine",
     "group": "mesin",
     "load_type": "machine_stack",
     "default_common": false
   },
   {
     "code": "leg_curl_machine",
-    "name_id": "Mesin leg curl",
+    "name_id": "Leg curl machine",
     "group": "mesin",
     "load_type": "machine_stack",
     "default_common": true
   },
   {
     "code": "leg_extension_machine",
-    "name_id": "Mesin leg extension",
+    "name_id": "Leg extension machine",
     "group": "mesin",
     "load_type": "machine_stack",
     "default_common": true
   },
   {
     "code": "cable_station",
-    "name_id": "Stasiun kabel / cable crossover",
+    "name_id": "Cable station / crossover",
     "group": "kabel",
     "load_type": "cable",
     "default_common": true
   },
   {
     "code": "back_extension_bench",
-    "name_id": "Bangku back extension",
+    "name_id": "Back extension bench",
     "group": "lainnya",
     "load_type": null,
     "default_common": true
   },
   {
     "code": "dumbbells",
-    "name_id": "Dumbbell",
+    "name_id": "Dumbbells",
     "group": "beban_bebas",
     "load_type": "dumbbell",
     "default_common": true
   },
   {
     "code": "kettlebells",
-    "name_id": "Kettlebell",
+    "name_id": "Kettlebells",
     "group": "beban_bebas",
     "load_type": "dumbbell",
     "default_common": false
   },
   {
     "code": "adjustable_bench",
-    "name_id": "Bangku (bisa diatur)",
+    "name_id": "Adjustable bench",
     "group": "beban_bebas",
     "load_type": null,
     "default_common": true
   },
   {
     "code": "barbell",
-    "name_id": "Barbell dan piringan beban",
+    "name_id": "Barbell and plates",
     "group": "beban_bebas",
     "load_type": "barbell",
     "default_common": true
@@ -106,14 +106,14 @@
   },
   {
     "code": "bench_press_station",
-    "name_id": "Bangku bench press dengan rak",
+    "name_id": "Bench press station with rack",
     "group": "beban_bebas",
     "load_type": null,
     "default_common": true
   },
   {
     "code": "pullup_bar",
-    "name_id": "Palang pull-up",
+    "name_id": "Pull-up bar",
     "group": "lainnya",
     "load_type": null,
     "default_common": true
@@ -134,14 +134,14 @@
   },
   {
     "code": "stationary_bike",
-    "name_id": "Sepeda statis",
+    "name_id": "Stationary bike",
     "group": "cardio",
     "load_type": null,
     "default_common": true
   },
   {
     "code": "recumbent_bike",
-    "name_id": "Sepeda statis bersandar",
+    "name_id": "Recumbent bike",
     "group": "cardio",
     "load_type": null,
     "default_common": false

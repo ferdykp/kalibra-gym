@@ -1,9 +1,9 @@
 {
   "name": "Kalibra",
   "short_name": "Kalibra",
-  "description": "Pendamping 12 minggu pertama di gym untuk pemula.",
-  "lang": "id",
-  "start_url": "/beranda",
+  "description": "Your companion for your first 12 weeks in the gym.",
+  "lang": "en",
+  "start_url": "/home",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

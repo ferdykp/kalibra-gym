@@ -22,7 +22,7 @@ beforeEach(function () {
 
 test('library menampilkan 30 per halaman dengan panduan lebih dulu', function () {
     $r = $this->get('/library')->assertOk();
-    $r->assertSeeInOrder(['Panduan Pemula']);
+    $r->assertSeeInOrder(['Beginner guide']);
     expect($r->viewData('exercises')->count())->toBe(30)
         ->and($r->viewData('exercises')->first()->guide_exists)->toBeTruthy();
 });
@@ -30,19 +30,19 @@ test('library menampilkan 30 per halaman dengan panduan lebih dulu', function ()
 test('pencarian dan filter panduan saja', function () {
     $this->get('/library?q=leg+press')->assertOk()->assertSee('Leg press');
     expect($this->get('/library?guide=1')->viewData('exercises')->total())->toBe(43);
-    $this->get('/library?q=zzzzzz')->assertSee('Tidak ada yang cocok');
+    $this->get('/library?q=zzzzzz')->assertSee('Nothing matches');
 });
 
 test('detail berpanduan menandai istilah dan menampilkan atribusi', function () {
-    $this->get('/library/leg-press')->assertOk()->assertSee('Tujuan')->assertSee('class="term"', false)->assertSee('free-exercise-db');
+    $this->get('/library/leg-press')->assertOk()->assertSee('Purpose')->assertSee('class="term"', false)->assertSee('free-exercise-db');
 });
 
 test('detail tanpa panduan menampilkan instruksi Inggris dan catatan', function () {
-    $this->get('/library/34-sit-up')->assertOk()->assertSee('Panduan berbahasa Indonesia belum tersedia');
+    $this->get('/library/34-sit-up')->assertOk()->assertSee('No beginner guide for this one yet');
 });
 
 test('kamus menampilkan semua istilah', function () {
-    $this->get('/library/kamus')->assertOk()->assertSee('Repetisi (rep)');
+    $this->get('/library/glossary')->assertOk()->assertSee('Repetition (rep)');
 });
 
 test('library butuh login', function () {
@@ -50,10 +50,10 @@ test('library butuh login', function () {
     $this->get('/library')->assertRedirect('/login');
 });
 
-test('cari dengan nama otot berbahasa Indonesia', function () {
-    $dada = $this->get('/library?q=dada')->assertOk()->viewData('exercises');
+test('cari dengan nama otot sehari-hari', function () {
+    $dada = $this->get('/library?q=pecs')->assertOk()->viewData('exercises');
     expect($dada->total())->toBeGreaterThan(20)->and($dada->getCollection()->pluck('name_en')->implode(' '))->toMatch('/Press|Fly|Push/i');
-    expect($this->get('/library?q=pantat')->viewData('exercises')->total())->toBeGreaterThan(5);
+    expect($this->get('/library?q=butt')->viewData('exercises')->total())->toBeGreaterThan(5);
     $this->get('/library?q=leg+press')->assertSee('Leg press');
 });
 

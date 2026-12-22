@@ -46,8 +46,8 @@ function pgSession($test, string $startedAt, float $weight): string
 }
 
 test('halaman progres kosong sebelum ada sesi', function () {
-    $this->actingAs($this->user)->get('/progres')->assertOk();
-    $this->get('/progres/exercise/leg-press')->assertNotFound();
+    $this->actingAs($this->user)->get('/progress')->assertOk();
+    $this->get('/progress/exercise/leg-press')->assertNotFound();
 });
 
 test('progres: daftar, detail dengan grafik dan kalimat ringkas, riwayat', function () {
@@ -58,15 +58,15 @@ test('progres: daftar, detail dengan grafik dan kalimat ringkas, riwayat', funct
     $this->user->activeProgram->update(['next_sequence_no' => 3]); // kembali ke Sesi A
     $second = pgSession($this, now()->subDays(3)->toDateTimeString(), 30);
 
-    $this->get('/progres')->assertOk()->assertSee('Leg press')->assertSee('Rekor pribadi')->assertSee('Konsistensi');
-    $this->get('/progres/exercise/leg-press')->assertOk()->assertSee('Beban naik dari 20 kg ke 30 kg')->assertSee('Set terakhir');
-    $this->get('/progres/riwayat')->assertOk()->assertSee('Full Body 1');
-    $this->get("/progres/sesi/{$second}")->assertOk()->assertSee('Leg press');
+    $this->get('/progress')->assertOk()->assertSee('Leg press')->assertSee('Personal records')->assertSee('Consistency');
+    $this->get('/progress/exercise/leg-press')->assertOk()->assertSee('Weight went up from 20 kg to 30 kg')->assertSee('Last sets');
+    $this->get('/progress/history')->assertOk()->assertSee('Full Body 1');
+    $this->get("/progress/session/{$second}")->assertOk()->assertSee('Leg press');
 });
 
 test('riwayat sesi pengguna lain ditolak', function () {
     $uuid = pgSession($this, now()->toDateTimeString(), 20);
     $other = pgUser();
-    $this->actingAs($other)->get("/progres/sesi/{$uuid}")->assertForbidden();
-    $this->get('/progres/exercise/leg-press')->assertNotFound(); // data pengguna lain tidak bocor
+    $this->actingAs($other)->get("/progress/session/{$uuid}")->assertForbidden();
+    $this->get('/progress/exercise/leg-press')->assertNotFound(); // data pengguna lain tidak bocor
 });

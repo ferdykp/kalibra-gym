@@ -12,6 +12,8 @@ return [
     'calibrate_later' => 'Beban awal dicari di sesi pertama',
     'rest' => 'Istirahat :s dtk',
     'cardio_minutes' => ':n menit',
+    'phase_n' => 'Fase :n',
+    'offer_title' => 'Tawaran',
     'phase_map' => 'Peta fase',
     'plan' => [
         'next' => 'Latihan berikutnya',

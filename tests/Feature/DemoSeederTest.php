@@ -27,11 +27,11 @@ test('seeder demo membuat akun dan riwayat yang konsisten, idempoten', function 
         ->and(Offer::where('user_id', $demo->id)->where('type', 'phase_upgrade')->count())->toBe(2);
 
     // kondisi onboarding tiap akun
-    expect(User::where('email', 'baru@kalibra.test')->first()->profile)->toBeNull()
+    expect(User::where('email', 'new@kalibra.test')->first()->profile)->toBeNull()
         ->and(User::where('email', 'onboarding@kalibra.test')->first()->profile->onboarded_at)->toBeNull()
-        ->and(User::where('email', 'pemula@kalibra.test')->first()->workoutSessions()->count())->toBe(0);
+        ->and(User::where('email', 'beginner@kalibra.test')->first()->workoutSessions()->count())->toBe(0);
 
     // login demo bekerja dan halaman utama terbuka
-    $this->actingAs($demo)->get('/beranda')->assertOk()->assertSee('Kamu siap mencoba');
-    $this->get('/progres')->assertOk()->assertSee('Leg press');
+    $this->actingAs($demo)->get('/home')->assertOk()->assertSee('You are ready to try');
+    $this->get('/progress')->assertOk()->assertSee('Leg press');
 });

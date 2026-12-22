@@ -37,11 +37,11 @@ describe('akhiri dan batalkan sesi', () => {
         const sent = [];
         const api = { getSession: async () => snapshot(), sync: async (_u, ops) => { sent.push(...ops); return { results: ops.map((o) => ({ op_id: o.op_id, result: 'applied' })), session: { status: 'cancelled', evaluated: false }, summary: null }; } };
         let went = null;
-        const app = createSessionApp({ uuid: 'u1', homeUrl: '/beranda', t: { ...t, cancel_blocked: 'x', cancel_offline: 'x', cancel_failed: 'x' }, noTimers: true }, { api, store, now: () => 1_000_000, online: true, navigate: (u) => (went = u) });
+        const app = createSessionApp({ uuid: 'u1', homeUrl: '/home', t: { ...t, cancel_blocked: 'x', cancel_offline: 'x', cancel_failed: 'x' }, noTimers: true }, { api, store, now: () => 1_000_000, online: true, navigate: (u) => (went = u) });
         await app.init();
         await app.cancelSession();
         expect(sent.map((o) => o.type)).toEqual(['session_cancelled']);
-        expect(went).toBe('/beranda');
+        expect(went).toBe('/home');
         expect(await store.get('u1')).toBeNull();
     });
 
@@ -61,10 +61,10 @@ describe('akhiri dan batalkan sesi', () => {
         const store = memoryStore();
         const api = { getSession: async () => snapshot(), sync: async () => { const e = new Error('HTTP 404'); e.status = 404; throw e; } };
         let went = null;
-        const app = createSessionApp({ uuid: 'u1', homeUrl: '/beranda', t, noTimers: true }, { api, store, now: () => 1_000_000, online: true, navigate: (u) => (went = u) });
+        const app = createSessionApp({ uuid: 'u1', homeUrl: '/home', t, noTimers: true }, { api, store, now: () => 1_000_000, online: true, navigate: (u) => (went = u) });
         await app.init();
         await app.cancelSession();
-        expect(went).toBe('/beranda');
+        expect(went).toBe('/home');
     });
 
     it('akhiri dan simpan: menutup sheet lalu menyelesaikan sesi (konfirmasi bila ada set belum dicatat)', async () => {

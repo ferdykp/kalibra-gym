@@ -80,7 +80,7 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'id'),
+    'locale' => 'en', // aplikasi berbahasa Inggris (lang/en); lang/id disimpan untuk referensi
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 

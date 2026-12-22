@@ -36,7 +36,7 @@ registerRoute(
 // Response.error() untuk navigasi tampil sebagai "Cannot load" di Safari, jadi selalu beri halaman.
 setCatchHandler(async ({ request }) => {
     if (request.mode !== 'navigate') return Response.error();
-    return (await matchPrecache('/offline')) ?? new Response('<!doctype html><meta charset="utf-8"><title>Offline</title><p>Kamu sedang offline. Coba lagi saat tersambung.</p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    return (await matchPrecache('/offline')) ?? new Response('<!doctype html><meta charset="utf-8"><title>Offline</title><p>You are offline. Try again when you are connected.</p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 });
 
 self.addEventListener('message', (e) => e.data === 'SKIP_WAITING' && self.skipWaiting());

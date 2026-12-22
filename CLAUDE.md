@@ -45,7 +45,7 @@ tests/fixtures/                # test vector bersama PHP + JS
 5. **Jangan menambah fitur di luar PRD.** Cek daftar non-goals di `docs/03-prd.md` §2.
 6. **Semua data pengguna di-scope ke pengguna** lewat relasi dan Policy. Jangan pernah `Model::find($id)` untuk data milik pengguna tanpa cek kepemilikan.
 7. **Setiap perubahan target menulis baris `adjustments`** dengan `rule_id` dan `reason_code`.
-8. **Teks UI berbahasa Indonesia** dan disimpan di `lang/id/*.php`, bukan ditulis langsung di Blade/JS (kecuali label sangat pendek di komponen). Gunakan microcopy dari `docs/05-ux-flow.md` §5.
+8. **Teks UI berbahasa Inggris** (keputusan pemilik, 2026-12-22) dan disimpan di `lang/en/*.php`, bukan ditulis langsung di Blade/JS (kecuali label sangat pendek di komponen). `lang/id` disimpan sebagai referensi microcopy asli `docs/05-ux-flow.md` §5; konten seed (`database/seed-data/`) juga berbahasa Inggris, kolom `name_id` berisi nama tampilan.
 9. **Angka yang bisa disetel ada di `config/training.php`**, bukan konstanta di kode.
 10. **Jangan menulis ulang dokumen besar.** Kalau implementasi memaksa keputusan baru, tambahkan catatan singkat di dokumen terkait dan sebutkan di laporan.
 

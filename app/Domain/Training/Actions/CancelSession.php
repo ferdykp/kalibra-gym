@@ -21,12 +21,12 @@ final class CancelSession
         DB::transaction(function () use ($session) {
             $session = WorkoutSession::whereKey($session->id)->lockForUpdate()->firstOrFail();
             if ($session->status !== 'in_progress') {
-                throw ValidationException::withMessages(['session' => 'Sesi yang sudah selesai tidak bisa dibatalkan.']);
+                throw ValidationException::withMessages(['session' => 'A finished session cannot be cancelled.']);
             }
             $hasData = SetLog::whereIn('session_exercise_id', $session->exercises()->select('id'))->exists()
                 || $session->exercises()->where(fn ($q) => $q->where('status', '!=', 'pending')->orWhereNotNull('calibrated_weight_kg'))->exists();
             if ($hasData) {
-                throw ValidationException::withMessages(['session' => 'Sesi ini sudah punya data. Gunakan "Akhiri dan simpan".']);
+                throw ValidationException::withMessages(['session' => 'This session already has data. Use "End and save".']);
             }
             $session->delete(); // exercise, set, dan catatan op ikut terhapus (cascade)
         });

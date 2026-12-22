@@ -36,16 +36,16 @@ test('semua rute data pengguna menolak akses ke milik pengguna lain', function (
     $this->post("/program/exercises/{$pe->id}/swap", ['exercise_id' => 1])->assertForbidden();
     $this->post("/program/exercises/{$pe->id}/step", ['step_kg' => 5])->assertForbidden();
     $this->post("/offers/{$offer->id}/respond", ['accept' => 1])->assertForbidden();
-    $this->get("/sesi/{$uuid}")->assertForbidden();
+    $this->get("/session/{$uuid}")->assertForbidden();
     $this->getJson("/api/sessions/{$uuid}")->assertForbidden();
     $this->postJson("/api/sessions/{$uuid}/sync", ['ops' => [['op_id' => (string) Str::uuid(), 'type' => 'session_finished', 'at' => now()->toIso8601String()]]])->assertForbidden();
-    $this->get("/progres/sesi/{$uuid}")->assertForbidden();
+    $this->get("/progress/session/{$uuid}")->assertForbidden();
 
     expect($offer->fresh()->status)->toBe('open')->and(WorkoutSession::where('uuid', $uuid)->value('status'))->toBe('in_progress');
 });
 
 test('tamu diarahkan ke login (web) atau ditolak 401 (API)', function () {
-    $this->get('/beranda')->assertRedirect('/login');
+    $this->get('/home')->assertRedirect('/login');
     $this->get('/library')->assertRedirect('/login');
     $this->postJson('/api/sessions', ['client_uuid' => (string) Str::uuid()])->assertUnauthorized();
 });
@@ -112,5 +112,5 @@ test('profil: ubah jadwal, equipment, hindari, dan data diri', function () {
     $this->patch('/profile/equipment', ['equipment' => [Equipment::where('code', 'dumbbells')->value('id')]])->assertRedirect('/profile');
     expect($this->owner->equipment()->count())->toBe(1);
     $this->patch('/profile/avoid', ['avoid' => [1]])->assertRedirect('/profile');
-    $this->get('/profile')->assertOk()->assertSee('Jadwal');
+    $this->get('/profile')->assertOk()->assertSee('Schedule');
 });

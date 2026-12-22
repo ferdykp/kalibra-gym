@@ -50,7 +50,7 @@
                                     <p class="text-sm text-gray-400">
                                         <span class="num !font-normal">{{ __($e->measure_type === 'time' ? 'program.sets_time' : 'program.sets_range', ['sets' => $e->sets, 'min' => $e->rep_min, 'max' => $e->rep_max]) }}</span>
                                         @if ($e->measure_type === 'weight_reps')
-                                            · <span class="{{ $e->working_weight_kg !== null ? 'font-medium text-gray-100' : '' }}">{{ $e->working_weight_kg !== null ? rtrim(rtrim(number_format($e->working_weight_kg, 2, ',', ''), '0'), ',').($e->load_type === 'dumbbell' ? ' kg / tangan' : ' kg') : __('program.calibrate_later') }}</span>
+                                            · <span class="{{ $e->working_weight_kg !== null ? 'font-medium text-gray-100' : '' }}">{{ $e->working_weight_kg !== null ? rtrim(rtrim(number_format($e->working_weight_kg, 2, ',', ''), '0'), ',').($e->load_type === 'dumbbell' ? ' '.__('session.kg_per_hand') : ' kg') : __('program.calibrate_later') }}</span>
                                         @endif
                                     </p>
                                     <p class="text-xs text-gray-500">{{ __('program.rest', ['s' => $e->rest_seconds]) }}</p>

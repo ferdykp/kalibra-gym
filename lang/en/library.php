@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'title' => 'Library',
+    'search' => 'Search a name or muscle, e.g. chest…',
+    'mine' => 'Works with my equipment',
+    'animate' => 'Movement',
+    'guide_badge' => 'Beginner guide',
+    'guide_only' => 'Beginner guides only',
+    'muscle' => 'Muscle',
+    'equipment' => 'Equipment',
+    'level' => 'Level',
+    'levels' => [1 => 'Beginner', 2 => 'Intermediate', 3 => 'Advanced'],
+    'all' => 'All',
+    'reset' => 'Clear filters',
+    'empty' => 'Nothing matches. Try another word or clear the filters.',
+    'load_more' => 'Load more',
+    'glossary' => 'Glossary',
+    'glossary_intro' => 'What the words you hear at the gym actually mean.',
+    'primary' => 'Primary muscles',
+    'secondary' => 'Supporting muscles',
+    'start' => 'Start position',
+    'end' => 'End position',
+    'no_image' => 'Image not available yet',
+    'supervision' => 'Learn this movement for the first time with a coach or an experienced friend nearby.',
+    'no_guide' => 'No beginner guide for this one yet. Here are the original instructions.',
+    'guide' => [
+        'purpose' => 'Purpose',
+        'setup' => 'Setup',
+        'steps' => 'Steps',
+        'feel' => 'Where you should feel it',
+        'mistakes' => 'Common mistakes',
+        'stop' => 'Stop if…',
+        'breathing' => 'Breathing',
+    ],
+    'original_instructions' => 'Original instructions',
+    'attribution' => 'Exercise data and images: free-exercise-db (Unlicense / public domain).',
+    'term_tap' => 'Tap an underlined term to see what it means.',
+    'close' => 'Close',
+    'back' => 'Back',
+];

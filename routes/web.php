@@ -11,7 +11,7 @@ use App\Http\Controllers\Web\ProgressController;
 use App\Http\Controllers\Web\SessionController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/beranda');
+Route::redirect('/', '/home');
 Route::view('offline', 'offline')->name('offline');
 // Service worker dilayani dari root supaya scope-nya seluruh aplikasi.
 Route::get('sw.js', fn () => response()->file(public_path('build/sw.js'), [
@@ -19,22 +19,22 @@ Route::get('sw.js', fn () => response()->file(public_path('build/sw.js'), [
 ]))->name('sw');
 
 Route::middleware(['auth', 'onboarded'])->group(function () {
-    Route::get('beranda', HomeController::class)->name('dashboard');
+    Route::get('home', HomeController::class)->name('dashboard');
     Route::get('program', [ProgramController::class, 'index'])->name('program');
-    Route::get('program/ringkasan', [ProgramController::class, 'summary'])->name('program.summary');
-    Route::get('lulus', [ProgramController::class, 'graduate'])->name('program.graduate');
-    Route::post('lulus', [ProgramController::class, 'graduateSeen'])->name('program.graduate.seen');
-    Route::post('program/fase-dibaca', [ProgramController::class, 'phaseSeen'])->name('program.phase.seen');
+    Route::get('program/summary', [ProgramController::class, 'summary'])->name('program.summary');
+    Route::get('graduate', [ProgramController::class, 'graduate'])->name('program.graduate');
+    Route::post('graduate', [ProgramController::class, 'graduateSeen'])->name('program.graduate.seen');
+    Route::post('program/phase-seen', [ProgramController::class, 'phaseSeen'])->name('program.phase.seen');
     Route::post('program/exercises/{programExercise}/swap', [ProgramController::class, 'swap'])->name('program.swap');
     Route::post('program/exercises/{programExercise}/step', [ProgramController::class, 'step'])->name('program.step');
     Route::post('program/exercises/{programExercise}/note', [ProgramController::class, 'note'])->name('program.note');
     Route::post('offers/{offer}/respond', [OfferController::class, 'respond'])->name('offers.respond');
-    Route::post('sesi/mulai', [SessionController::class, 'start'])->middleware('throttle:session-start')->name('session.start');
-    Route::get('sesi/{session}', [SessionController::class, 'show'])->name('session.show');
-    Route::get('progres', [ProgressController::class, 'index'])->name('progress');
-    Route::get('progres/riwayat', [ProgressController::class, 'history'])->name('progress.history');
-    Route::get('progres/sesi/{session}', [ProgressController::class, 'session'])->name('progress.session');
-    Route::get('progres/exercise/{exercise}', [ProgressController::class, 'exercise'])->name('progress.exercise');
+    Route::post('session/start', [SessionController::class, 'start'])->middleware('throttle:session-start')->name('session.start');
+    Route::get('session/{session}', [SessionController::class, 'show'])->name('session.show');
+    Route::get('progress', [ProgressController::class, 'index'])->name('progress');
+    Route::get('progress/history', [ProgressController::class, 'history'])->name('progress.history');
+    Route::get('progress/session/{session}', [ProgressController::class, 'session'])->name('progress.session');
+    Route::get('progress/exercise/{exercise}', [ProgressController::class, 'exercise'])->name('progress.exercise');
 });
 
 Route::middleware('auth')->group(function () {
@@ -46,7 +46,7 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'onboarded'])->prefix('library')->name('library')->group(function () {
     Route::get('/', [LibraryController::class, 'index']);
-    Route::get('kamus', [LibraryController::class, 'glossary'])->name('.glossary');
+    Route::get('glossary', [LibraryController::class, 'glossary'])->name('.glossary');
     Route::get('{exercise}', [LibraryController::class, 'show'])->name('.show');
 });
 

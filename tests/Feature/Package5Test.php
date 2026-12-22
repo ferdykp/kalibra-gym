@@ -40,7 +40,7 @@ function p5Session($test): array
 }
 
 test('navigasi: 4 tab utama, Library lewat ikon cari', function () {
-    $html = $this->actingAs($this->user)->get('/beranda')->assertOk()->getContent();
+    $html = $this->actingAs($this->user)->get('/home')->assertOk()->getContent();
     expect($html)->toContain('grid-cols-4')->toContain('aria-label="Library"');
 });
 
@@ -48,7 +48,7 @@ test('pencapaian: sesi pertama diberikan saat evaluasi dan muncul di ringkasan; 
     $res = p5Session($this);
     expect(collect($res['summary']['achievements'])->pluck('code')->all())->toContain('first_session');
     expect(Achievement::where('user_id', $this->user->id)->where('code', 'first_session')->count())->toBe(1);
-    $this->get('/progres')->assertOk()->assertSee('Langkah pertama')->assertSee('Volume mingguan');
+    $this->get('/progress')->assertOk()->assertSee('First step')->assertSee('Weekly volume');
     expect(Achievement::where('user_id', $this->user->id)->where('code', 'first_session')->count())->toBe(1);
 });
 
@@ -56,8 +56,8 @@ test('volume mingguan dan rentang grafik exercise', function () {
     p5Session($this);
     $vol = app(ProgressQueries::class)->weeklyVolume($this->user);
     expect($vol)->toHaveCount(12)->and(end($vol)['volume'])->toBeGreaterThan(0);
-    $this->get('/progres/exercise/leg-press?range=4')->assertOk()->assertSee('4 minggu')->assertSee('sesi', false);
-    $this->get('/progres/exercise/leg-press')->assertSee(WorkoutSession::value('uuid')); // titik grafik bisa dibuka ke sesinya
+    $this->get('/progress/exercise/leg-press?range=4')->assertOk()->assertSee('4 weeks')->assertSee('session', false);
+    $this->get('/progress/exercise/leg-press')->assertSee(WorkoutSession::value('uuid')); // titik grafik bisa dibuka ke sesinya
 });
 
 test('unduh data saya: JSON berisi data pengguna sendiri tanpa password', function () {
@@ -74,7 +74,7 @@ test('ulang program: butuh password, program lama diarsipkan dengan riwayat, pro
     $this->actingAs($this->user)->post('/profile/restart', ['password' => 'salah'])->assertSessionHasErrors('password', null, 'restart');
     expect(Program::where('user_id', $this->user->id)->count())->toBe(1);
 
-    $this->post('/profile/restart', ['password' => 'password'])->assertRedirect('/program/ringkasan');
+    $this->post('/profile/restart', ['password' => 'password'])->assertRedirect('/program/summary');
     expect($old->fresh()->status)->toBe('archived')
         ->and($this->user->fresh()->activeProgram->id)->not->toBe($old->id)
         ->and($this->user->fresh()->activeProgram->counted_sessions)->toBe(0)
@@ -84,5 +84,5 @@ test('ulang program: butuh password, program lama diarsipkan dengan riwayat, pro
 test('tema: skrip tema dimuat sebelum halaman, pilihan tampilan ada di Profil', function () {
     $this->get('/login')->assertSee('<script src="/theme.js"></script>', false);
     expect(file_exists(public_path('theme.js')))->toBeTrue();
-    $this->actingAs($this->user)->get('/profile')->assertSee('Tampilan')->assertSee('Ikuti sistem');
+    $this->actingAs($this->user)->get('/profile')->assertSee('Appearance')->assertSee('System');
 });
