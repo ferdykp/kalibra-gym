@@ -26,12 +26,12 @@ final class SecurityHeaders
             // Alpine membutuhkan 'unsafe-eval'; style inline dipakai untuk lebar progress bar.
             $h->set('Content-Security-Policy', implode('; ', [
                 "default-src 'self'",
-                "script-src 'self' 'unsafe-eval'",
+                "script-src 'self' 'unsafe-eval' https://static.cloudflareinsights.com",
                 "style-src 'self' 'unsafe-inline' https://fonts.bunny.net",
                 "font-src 'self' https://fonts.bunny.net",
                 "img-src 'self' data:",
                 // service worker meng-cache CSS font lewat fetch(); tanpa ini fetch-nya diblok dan halaman dapat "error response"
-                "connect-src 'self' https://fonts.bunny.net",
+                "connect-src 'self' https://fonts.bunny.net https://cloudflareinsights.com",
                 "worker-src 'self'",
                 "manifest-src 'self'",
                 "frame-ancestors 'none'",
