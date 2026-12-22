@@ -32,9 +32,16 @@
         <form method="POST" action="{{ route('profile.schedule') }}" class="card card-pad space-y-3">
             @csrf @method('PATCH')
             <h2 class="eyebrow">{{ __('profile.schedule') }}</h2>
-            <label class="block text-sm text-gray-400">{{ __('profile.days') }}
-                <select name="days" class="field mt-1">@foreach ([2, 3] as $d)<option value="{{ $d }}" @selected(($program?->days_per_week ?? $profile?->days_per_week) == $d)>{{ __('onboarding.days_option', ['n' => $d]) }}</option>@endforeach</select>
-            </label>
+            @php $picked = array_map('intval', $profile?->training_days ?? \App\Domain\Program\Queries\WeekSchedule::defaultDays($program?->days_per_week ?? 3)); @endphp
+            <div x-data="{ days: @js($picked), toggle(d) { const i = this.days.indexOf(d); if (i !== -1) { if (this.days.length > 2) this.days.splice(i, 1) } else if (this.days.length < 3) { this.days.push(d); this.days.sort() } } }">
+                <p class="mb-1.5 text-sm text-gray-400">{{ __('profile.days') }}</p>
+                <div class="grid grid-cols-7 gap-1.5">
+                    @foreach (__('program.weekdays_short') as $iso => $short)
+                        <button type="button" @click="toggle({{ $iso }})" :aria-pressed="days.includes({{ $iso }})" class="chip !min-h-[44px] justify-center !px-0" :class="days.includes({{ $iso }}) && 'chip-active'">{{ $short }}</button>
+                    @endforeach
+                </div>
+                <template x-for="d in days" :key="d"><input type="hidden" name="training_days[]" :value="d"></template>
+            </div>
             <label class="block text-sm text-gray-400">{{ __('profile.minutes') }}
                 <select name="minutes" class="field mt-1">@foreach ([30, 45, 60, 75, 90] as $m)<option value="{{ $m }}" @selected(($program?->session_minutes ?? $profile?->session_minutes) == $m)>{{ __('profile.minutes_option', ['n' => $m]) }}</option>@endforeach</select>
             </label>

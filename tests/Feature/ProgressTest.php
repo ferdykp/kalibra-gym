@@ -60,7 +60,7 @@ test('progres: daftar, detail dengan grafik dan kalimat ringkas, riwayat', funct
 
     $this->get('/progres')->assertOk()->assertSee('Leg press')->assertSee('Rekor pribadi')->assertSee('Konsistensi');
     $this->get('/progres/exercise/leg-press')->assertOk()->assertSee('Beban naik dari 20 kg ke 30 kg')->assertSee('Set terakhir');
-    $this->get('/progres/riwayat')->assertOk()->assertSee('Sesi A');
+    $this->get('/progres/riwayat')->assertOk()->assertSee('Full Body 1');
     $this->get("/progres/sesi/{$second}")->assertOk()->assertSee('Leg press');
 });
 

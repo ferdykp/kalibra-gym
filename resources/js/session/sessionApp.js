@@ -26,6 +26,7 @@ export function createSessionApp(cfg, deps = {}) {
         idx: 0,
         warmupDone: false,
         draft: { set_no: 1, weight: null, reps: 0 },
+        tourStep: 0, // tur sesi pertama (0 = tidak tampil)
         editing: null, // uuid set yang sedang diedit
         pending: null, // set yang menunggu jawaban "masih bisa berapa lagi"
         sheet: null, // reserve | discomfort | safety | swap | guide | confirm_finish | menu
@@ -67,6 +68,7 @@ export function createSessionApp(cfg, deps = {}) {
                 }
                 if (!this.snap) throw new Error('offline');
                 this.pendingOps = this._queue.size;
+                if (this.snap.session.sequence_no === 1 && !this.exercises.some((e) => e.sets.length) && !this.flag('kalibra:tour')) this.tourStep = 1;
                 this.precacheImages();
                 this.prepareDraft();
                 if (!cfg.noTimers) this.startRuntime();
@@ -132,6 +134,7 @@ export function createSessionApp(cfg, deps = {}) {
         get screen() {
             if (this.loading) return 'loading';
             if (this.finished) return 'summary';
+            if (this.tourStep > 0) return 'tour';
             if (!this.warmupDone && !this.exercises.some((e) => e.sets.length)) return 'warmup';
             if (this.idx >= this.total) return 'review';
             if (isCardio(this.ex)) return 'cardio';
@@ -201,6 +204,11 @@ export function createSessionApp(cfg, deps = {}) {
                 await this.save();
             }
         },
+
+        // ---------- tur sesi pertama ----------
+        flag(key) { try { return globalThis.localStorage?.getItem(key) === '1'; } catch { return false; } },
+        nextTour() { if (this.tourStep >= (this.t.tour?.length ?? 3)) return this.endTour(); this.tourStep++; },
+        endTour() { this.tourStep = 0; try { globalThis.localStorage?.setItem('kalibra:tour', '1'); } catch { /* abaikan */ } },
 
         // ---------- pemanasan ----------
         finishWarmup() { this.warmupDone = true; this.save(); },

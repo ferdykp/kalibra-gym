@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Domain\Program\Actions\SwapExercise;
 use App\Domain\Program\Queries\ProgramOverview;
+use App\Domain\Program\Queries\WeekSchedule;
 use App\Http\Controllers\Controller;
 use App\Models\Adjustment;
 use App\Models\Exercise;
@@ -19,7 +20,7 @@ use Illuminate\View\View;
 
 final class ProgramController extends Controller
 {
-    public function summary(Request $request, ProgramOverview $overview): View|RedirectResponse
+    public function summary(Request $request, ProgramOverview $overview, WeekSchedule $schedule): View|RedirectResponse
     {
         $program = $request->user()->activeProgram;
         if ($program === null) {
@@ -30,6 +31,7 @@ final class ProgramController extends Controller
         return view('program.summary', [
             'program' => $program, 'a' => $overview->exercises($program, 'A'), 'b' => $overview->exercises($program, 'B'),
             'capped' => $profile->requested_days_per_week > $profile->days_per_week ? $profile->requested_days_per_week : null,
+            'firstDay' => $schedule->nextDay($request->user(), $program),
         ]);
     }
 

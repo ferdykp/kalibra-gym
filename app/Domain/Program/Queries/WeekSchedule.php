@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Program\Queries;
+
+use App\Models\Program;
+use App\Models\User;
+use App\Models\WorkoutSession;
+use Carbon\CarbonImmutable;
+
+/**
+ * Jadwal tampilan minggu ini dari hari latihan pilihan pengguna. Tidak mengubah logika:
+ * sesi berikutnya tetap ditentukan oleh urutan (STR-03), hari hanya membantu "kapan latihan".
+ */
+final class WeekSchedule
+{
+    /** @return list<int> hari ISO default bila pengguna belum memilih */
+    public static function defaultDays(int $perWeek): array
+    {
+        return $perWeek >= 3 ? [1, 3, 5] : [2, 5];
+    }
+
+    /**
+     * @return array{days: list<array{iso: int, label: string, date: string, today: bool, planned: bool, done: bool, partial: bool}>, today_planned: bool, today_done: bool, next_label: ?string}
+     */
+    public function build(User $user, Program $program, ?CarbonImmutable $now = null): array
+    {
+        $tz = $user->profile->timezone ?? 'Asia/Jakarta';
+        $now = ($now ?? CarbonImmutable::now())->setTimezone($tz);
+        $planned = $this->plannedDays($user, $program);
+        $monday = $now->startOfWeek();
+        $db = config('app.timezone');
+
+        $sessions = WorkoutSession::where('user_id', $user->id)->where('program_id', $program->id)->whereIn('status', ['finished', 'auto_finished'])
+            ->whereBetween('started_at', [$monday->setTimezone($db), $monday->addWeek()->setTimezone($db)])->get()
+            ->groupBy(fn (WorkoutSession $s) => CarbonImmutable::instance($s->started_at)->setTimezone($tz)->isoWeekday());
+
+        $labels = __('program.weekdays_short');
+        $days = [];
+        for ($i = 1; $i <= 7; $i++) {
+            $date = $monday->addDays($i - 1);
+            $onDay = $sessions[$i] ?? collect();
+            $days[] = [
+                'iso' => $i, 'label' => $labels[$i], 'date' => $date->format('j'), 'today' => $date->isSameDay($now),
+                'planned' => in_array($i, $planned, true), 'done' => $onDay->contains('counted', true), 'partial' => $onDay->isNotEmpty() && ! $onDay->contains('counted', true),
+            ];
+        }
+        $today = $days[$now->isoWeekday() - 1];
+
+        return [
+            'days' => $days,
+            'today_planned' => $today['planned'],
+            'today_done' => $today['done'] || $today['partial'],
+            'next_label' => $this->nextLabel($planned, $now, $today['planned'] && ! ($today['done'] || $today['partial'])),
+        ];
+    }
+
+    /** @return list<int> */
+    public function plannedDays(User $user, Program $program): array
+    {
+        $days = array_map('intval', (array) ($user->profile->training_days ?? []));
+
+        return $days !== [] ? $days : self::defaultDays($program->days_per_week);
+    }
+
+    /** Hari latihan terdekat mulai hari ini (atau besok bila hari ini sudah latihan). */
+    public function nextDay(User $user, Program $program, ?CarbonImmutable $from = null): CarbonImmutable
+    {
+        $tz = $user->profile->timezone ?? 'Asia/Jakarta';
+        $d = ($from ?? CarbonImmutable::now())->setTimezone($tz)->startOfDay();
+        $planned = $this->plannedDays($user, $program);
+        for ($i = 0; $i < 7; $i++) {
+            if (in_array($d->addDays($i)->isoWeekday(), $planned, true)) {
+                return $d->addDays($i);
+            }
+        }
+
+        return $d;
+    }
+
+    /** @param list<int> $planned */
+    private function nextLabel(array $planned, CarbonImmutable $now, bool $todayOpen): ?string
+    {
+        if ($todayOpen) {
+            return __('program.schedule.today');
+        }
+        for ($i = 1; $i <= 7; $i++) {
+            $d = $now->addDays($i);
+            if (in_array($d->isoWeekday(), $planned, true)) {
+                return $i === 1 ? __('program.schedule.tomorrow') : __('program.weekdays')[$d->isoWeekday()];
+            }
+        }
+
+        return null;
+    }
+}

@@ -13,6 +13,6 @@ class UserProfile extends Model
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['disclaimer_accepted_at' => 'datetime', 'onboarded_at' => 'datetime', 'weight_kg' => 'float'];
+        return ['disclaimer_accepted_at' => 'datetime', 'onboarded_at' => 'datetime', 'weight_kg' => 'float', 'training_days' => 'array'];
     }
 }

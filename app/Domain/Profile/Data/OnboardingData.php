@@ -9,6 +9,7 @@ final readonly class OnboardingData
     /**
      * @param  list<int>  $equipmentIds
      * @param  list<int>  $avoidExerciseIds
+     * @param  list<int>  $trainingDays  hari ISO 1..7 (hanya untuk tampilan jadwal)
      */
     public function __construct(
         public string $goal,
@@ -19,5 +20,6 @@ final readonly class OnboardingData
         public ?int $birthYear = null,
         public ?int $heightCm = null,
         public ?float $weightKg = null,
+        public array $trainingDays = [],
     ) {}
 }

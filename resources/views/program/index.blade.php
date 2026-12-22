@@ -7,14 +7,14 @@
         {{-- Tab hanya di layar kecil; di lg sesi A dan B berdampingan --}}
         <div class="grid grid-cols-2 gap-1 rounded-2xl border hairline bg-white/[.03] p-1 lg:hidden" role="tablist">
             @foreach (['A', 'B'] as $t)
-                <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="min-h-[44px] rounded-xl text-sm font-semibold transition" :class="tab === '{{ $t }}' ? 'bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950' : 'text-gray-300'">{{ __('program.session', ['type' => $t]) }}</button>
+                <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="min-h-[44px] rounded-xl text-sm font-semibold transition" :class="tab === '{{ $t }}' ? 'bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950' : 'text-gray-300'">{{ workout_name($t) }}</button>
             @endforeach
         </div>
 
         <div class="mt-5 grid gap-8 lg:mt-0 lg:grid-cols-2">
             @foreach (['A', 'B'] as $t)
                 <section :class="tab !== '{{ $t }}' && 'hidden lg:block'">
-                    <div class="mb-4 hidden items-center gap-3 lg:flex"><span class="display grid h-11 w-11 place-items-center rounded-full border border-brand-300/40 text-3xl text-brand-200">{{ $t }}</span><h2 class="text-xl font-semibold">{{ __('program.session', ['type' => $t]) }}</h2></div>
+                    <div class="mb-4 hidden items-center gap-3 lg:flex"><span class="display grid h-11 w-11 place-items-center rounded-full border border-brand-300/40 text-3xl text-brand-200">{{ workout_number($t) }}</span><div><h2 class="text-xl font-semibold">{{ workout_name($t) }}</h2><p class="text-sm text-gray-400">{{ workout_focus($t) }}</p></div></div>
                     <ul class="space-y-3">
                         @foreach ($sessions[$t] as $row)
                             @php $e = $row['model']; $img = $e->exercise->images->first()?->url(); @endphp

@@ -61,9 +61,16 @@ final class ProfileSettingsController extends Controller
 
     public function schedule(Request $request, UpdateSchedule $action): RedirectResponse
     {
-        $data = $request->validate(['days' => ['required', Rule::in([2, 3])], 'minutes' => ['required', Rule::in([30, 45, 60, 75, 90])]]);
-        $program = $request->user()->activeProgram;
-        $program ? $action->handle($program, (int) $data['days'], (int) $data['minutes']) : $request->user()->profile()->update(['days_per_week' => $data['days'], 'session_minutes' => $data['minutes']]);
+        $data = $request->validate([
+            'training_days' => ['required', 'array', 'min:2', 'max:3'], 'training_days.*' => ['integer', 'between:1,7', 'distinct'],
+            'minutes' => ['required', Rule::in([30, 45, 60, 75, 90])],
+        ]);
+        $days = array_values(array_map('intval', $data['training_days']));
+        sort($days);
+        $user = $request->user();
+        $program = $user->activeProgram;
+        $program ? $action->handle($program, count($days), (int) $data['minutes']) : $user->profile()->update(['days_per_week' => count($days), 'session_minutes' => $data['minutes']]);
+        $user->profile()->update(['training_days' => $days]);
 
         return $this->done();
     }

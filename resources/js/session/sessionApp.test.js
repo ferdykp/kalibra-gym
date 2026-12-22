@@ -197,3 +197,26 @@ describe('sessionApp', () => {
         expect(b.app.warmupDone).toBe(true);
     });
 });
+
+describe('tur sesi pertama', () => {
+    it('tampil di sesi pertama sebelum pemanasan dan bisa dilewati', async () => {
+        const store = memoryStore();
+        const snap = snapshot();
+        snap.session.sequence_no = 1;
+        const app = createSessionApp({ uuid: 'u1', t: { ...t, tour: [['a', 'b'], ['c', 'd'], ['e', 'f']] }, noTimers: true }, { api: { getSession: async () => snap, sync: async () => ({ results: [] }) }, store, now: () => 1, online: true });
+        await app.init();
+        expect(app.screen).toBe('tour');
+        app.nextTour();
+        app.nextTour();
+        app.nextTour(); // langkah terakhir → selesai
+        expect(app.screen).toBe('warmup');
+    });
+
+    it('tidak tampil di sesi berikutnya', async () => {
+        const snap = snapshot();
+        snap.session.sequence_no = 4;
+        const app = createSessionApp({ uuid: 'u1', t, noTimers: true }, { api: { getSession: async () => snap, sync: async () => ({ results: [] }) }, store: memoryStore(), now: () => 1, online: true });
+        await app.init();
+        expect(app.screen).toBe('warmup');
+    });
+});

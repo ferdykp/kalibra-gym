@@ -12,7 +12,7 @@ return [
     'saved' => 'Tersimpan.',
     'goal' => 'Tujuan',
     'schedule' => 'Jadwal',
-    'days' => 'Hari per minggu',
+    'days' => 'Hari latihan (2–3 hari)',
     'minutes' => 'Durasi per sesi',
     'minutes_option' => ':n menit',
     'equipment' => 'Equipment',
@@ -25,6 +25,6 @@ return [
     'account' => 'Akun',
     'save' => 'Simpan',
     'logout' => 'Keluar',
-    'days_hint' => 'Mengubah ke 2 sesi per minggu menghitung ulang batas fase.',
+    'days_hint' => 'Jumlah hari menentukan frekuensi. Mengubah ke 2 hari menghitung ulang batas fase.',
     'tz' => ['Asia/Jakarta' => 'WIB (Jakarta)', 'Asia/Makassar' => 'WITA (Makassar)', 'Asia/Jayapura' => 'WIT (Jayapura)'],
 ];

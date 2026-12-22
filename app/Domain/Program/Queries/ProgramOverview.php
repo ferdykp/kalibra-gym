@@ -50,7 +50,7 @@ final class ProgramOverview
     }
 
     /**
-     * @return array{phase: int, in_phase: int, phase_total: int, overall: int, overall_total: int}
+     * @return array{phase: int, in_phase: int, phase_total: int, overall: int, overall_total: int, week: int}
      */
     public function journey(Program $program): array
     {
@@ -67,6 +67,8 @@ final class ProgramOverview
             'phase_total' => $end - $start,
             'overall' => min($program->counted_sessions, $last),
             'overall_total' => $last,
+            // "Minggu ke-" dari sesi yang dihitung (bukan kalender), supaya sejalan dengan fase (STR-04)
+            'week' => min(12, intdiv($program->counted_sessions, max(1, $program->days_per_week)) + 1),
         ];
     }
 }

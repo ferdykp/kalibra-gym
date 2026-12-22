@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Domain\Profile\Actions\CompleteOnboarding;
 use App\Domain\Profile\Data\OnboardingData;
 use App\Domain\Program\Actions\SwapExercise;
+use App\Domain\Training\Actions\AdvancePhase;
 use App\Models\Equipment;
 use App\Models\ProgramExercise;
 use App\Models\User;
@@ -43,8 +44,8 @@ test('equipment kurang menampilkan pesan dan kembali', function () {
 });
 
 test('beranda dan program tampil', function () {
-    $this->actingAs($this->user)->get('/beranda')->assertOk()->assertSee('Sesi A')->assertSee('Mulai latihan');
-    $this->get('/program')->assertOk()->assertSee('Leg press')->assertSee('Dikalibrasi di sesi pertama')->assertSee('Peta fase');
+    $this->actingAs($this->user)->get('/beranda')->assertOk()->assertSee('Full Body 1')->assertSee('Mulai latihan');
+    $this->get('/program')->assertOk()->assertSee('Leg press')->assertSee('Beban awal dicari di sesi pertama')->assertSee('Peta fase');
 });
 
 test('tukar exercise: lama replaced, baru perlu kalibrasi', function () {
@@ -80,4 +81,35 @@ test('onboarding menampilkan data diri dulu, lalu tujuan, dan opsi "Tidak ada ya
     $this->actingAs($fresh->fresh())->get('/onboarding')->assertOk()
         ->assertSeeInOrder(['Data diri', 'Tujuan', 'Hari latihan', 'Durasi', 'Equipment', 'Gerakan dihindari'])
         ->assertSee('Tidak ada yang dihindari')->assertSee('BMI hanya perkiraan kasar');
+});
+
+test('onboarding menyimpan hari latihan dan Beranda menampilkan jadwal minggu ini', function () {
+    $fresh = User::factory()->create();
+    $this->actingAs($fresh)->post('/disclaimer');
+    $this->actingAs($fresh->fresh())->post('/onboarding', [
+        'goal' => 'muscle', 'days' => 3, 'training_days' => [1, 3, 5], 'minutes' => 60,
+        'equipment' => Equipment::where('default_common', true)->pluck('id')->all(),
+    ])->assertRedirect('/program/ringkasan');
+    expect($fresh->fresh()->profile->training_days)->toBe([1, 3, 5]);
+    $this->get('/program/ringkasan')->assertSee('Sesi pertamamu');
+    $this->actingAs($fresh->fresh())->get('/beranda')->assertOk()->assertSee('Full Body 1')->assertSee('Kaki · Dada · Punggung')->assertSee('Minggu 1')->assertSee('Sen')->assertSee('Jum');
+});
+
+test('pilih 4 hari dibatasi 3 (STR-01)', function () {
+    $fresh = User::factory()->create();
+    $this->actingAs($fresh)->post('/disclaimer');
+    $this->actingAs($fresh->fresh())->post('/onboarding', [
+        'goal' => 'muscle', 'days' => 4, 'training_days' => [1, 3, 5], 'minutes' => 60,
+        'equipment' => Equipment::where('default_common', true)->pluck('id')->all(),
+    ]);
+    $p = $fresh->fresh()->profile;
+    expect($p->days_per_week)->toBe(3)->and($p->requested_days_per_week)->toBe(4);
+    $this->actingAs($fresh)->post('/onboarding', ['goal' => 'muscle', 'days' => 3, 'training_days' => [1, 2, 3, 4], 'minutes' => 60, 'equipment' => [1]])->assertSessionHasErrors('training_days');
+});
+
+test('Beranda hanya menampilkan satu tawaran dengan penjelasan', function () {
+    $this->program->update(['counted_sessions' => 6]);
+    app(AdvancePhase::class)->handle($this->program->fresh());
+    $html = $this->actingAs($this->user->fresh())->get('/beranda')->assertOk()->assertSee('Kenapa?')->assertSee('+1 tawaran lain')->getContent();
+    expect(substr_count($html, 'name="accept" value="1"'))->toBe(1);
 });

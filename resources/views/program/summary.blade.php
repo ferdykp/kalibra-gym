@@ -9,18 +9,19 @@
             <h1 class="display mt-2 text-4xl leading-[1.02] sm:text-5xl lg:text-7xl [@media(max-height:760px)]:!text-4xl">{{ __('onboarding.summary_title') }}</h1>
             @if ($capped)<p class="card card-pad mt-3 max-w-2xl text-sm text-gray-300">{{ __('onboarding.frequency_capped', ['requested' => $capped]) }}</p>@endif
             <p class="mt-3 max-w-2xl leading-relaxed text-gray-300 lg:mt-5 lg:text-lg [@media(max-height:760px)]:hidden">{{ __('onboarding.summary_phase1') }}</p>
+            <p class="mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-brand-300/30 bg-brand-300/10 px-4 py-1.5 text-sm text-brand-100">{{ __('program.schedule.first_session', ['day' => __('program.weekdays')[$firstDay->isoWeekday()].', '.$firstDay->translatedFormat('j M')]) }}</p>
 
             {{-- Tab A/B di HP; berdampingan di layar lebar --}}
             <div class="mt-4 grid grid-cols-2 gap-1 rounded-2xl border hairline bg-white/[.03] p-1 md:hidden" role="tablist">
                 @foreach (['A', 'B'] as $t)
-                    <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="min-h-[40px] rounded-xl text-sm font-semibold uppercase tracking-wider transition" :class="tab === '{{ $t }}' ? 'bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950' : 'text-gray-300'">{{ __('onboarding.summary_session', ['type' => $t]) }}</button>
+                    <button type="button" role="tab" @click="tab = '{{ $t }}'" :aria-selected="tab === '{{ $t }}'" class="min-h-[40px] rounded-xl text-sm font-semibold uppercase tracking-wider transition" :class="tab === '{{ $t }}' ? 'bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950' : 'text-gray-300'">{{ workout_name($t) }}</button>
                 @endforeach
             </div>
 
             <div class="mt-3 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
                 @foreach (['A' => $a, 'B' => $b] as $type => $list)
                     <section class="card card-pad !py-3 md:!py-5" :class="tab !== '{{ $type }}' && 'hidden md:block'">
-                        <div class="hidden items-center gap-3 md:flex"><span class="display grid h-10 w-10 place-items-center rounded-full border border-brand-300/40 text-2xl text-brand-200">{{ $type }}</span><h2 class="text-lg font-semibold">{{ __('onboarding.summary_session', ['type' => $type]) }}</h2></div>
+                        <div class="hidden items-center gap-3 md:flex"><span class="display grid h-10 w-10 place-items-center rounded-full border border-brand-300/40 text-2xl text-brand-200">{{ workout_number($type) }}</span><h2 class="text-lg font-semibold">{{ workout_name($type) }}</h2></div>
                         <ol class="divide-y divide-white/[.06] md:mt-3">
                             @foreach ($list as $e)
                                 <li class="flex items-center justify-between gap-3 py-2 text-sm md:py-2.5"><span class="truncate">{{ $e->exercise->displayName() }}</span><span class="num shrink-0 text-gray-400">{{ $e->measure_type === 'time' ? $e->sets.' × '.$e->rep_min.'–'.$e->rep_max.' dtk' : $e->sets.' × '.$e->rep_min.'–'.$e->rep_max }}</span></li>

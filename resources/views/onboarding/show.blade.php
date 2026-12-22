@@ -14,7 +14,9 @@
               equipment: @js(array_map('intval', old('equipment', []))), avoid: @js(array_map('intval', old('avoid', []))),
               common: @js($commonIds),
               toggle(list, id) { const i = this[list].indexOf(id); i === -1 ? this[list].push(id) : this[list].splice(i, 1) },
-              can() { return [null, true, !!this.goal, this.days > 0, this.minutes > 0, this.equipment.length > 0, true][this.step] },
+              can() { return [null, true, !!this.goal, this.trainingDays.length >= 2, this.minutes > 0, this.equipment.length > 0, true][this.step] },
+              trainingDays: @js(array_map('intval', old('training_days', []))), requestedDays: @js((int) old('days', 0)), capped: false,
+              toggleDay(d) { const i = this.trainingDays.indexOf(d); if (i !== -1) { this.trainingDays.splice(i, 1); this.capped = false; return } if (this.trainingDays.length >= 3) { this.capped = true; this.requestedDays = Math.max(this.requestedDays, this.trainingDays.length + 1); return } this.trainingDays.push(d); this.trainingDays.sort() },
               height: @js(old('height_cm')), weight: @js(old('weight_kg')),
               adv: @js(__('onboarding.advice')),
               advice() { return this.$bmi(this.height, this.weight) },
@@ -101,13 +103,19 @@
                 {{-- 2. Hari per minggu --}}
                 <section x-show="step === 3" x-cloak class="space-y-4">
                     <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.days_title') }}</h1>
-                    <input type="hidden" name="days" :value="days">
-                    <div class="grid grid-cols-3 gap-3">
-                        @foreach ([2 => __('onboarding.days_option', ['n' => 2]), 3 => __('onboarding.days_option', ['n' => 3]), 4 => __('onboarding.days_more')] as $n => $label)
-                            <button type="button" @click="days = {{ $n }}" class="card card-hover min-h-[96px] px-2 text-center font-semibold" :class="days === {{ $n }} && '!border-brand-300/70 !from-brand-300/[.14] text-brand-100'"><span class="display block text-5xl">{{ $n === 4 ? '4+' : $n }}</span><span class="text-xs text-gray-400">{{ $n === 4 ? '' : 'kali / minggu' }}</span></button>
+                    <p class="text-sm text-gray-400 [@media(max-height:700px)]:hidden">{{ __('onboarding.days_pick_hint') }}</p>
+                    <input type="hidden" name="days" :value="Math.max(trainingDays.length, requestedDays)">
+                    <template x-for="d in trainingDays" :key="d"><input type="hidden" name="training_days[]" :value="d"></template>
+                    <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                        @foreach (__('program.weekdays_short') as $iso => $short)
+                            <button type="button" @click="toggleDay({{ $iso }})" :aria-pressed="trainingDays.includes({{ $iso }})" class="card card-hover flex min-h-[72px] flex-col items-center justify-center gap-1 !rounded-xl px-0 sm:min-h-[88px]" :class="trainingDays.includes({{ $iso }}) && '!border-brand-300/70 !from-brand-300/[.16] text-brand-100'">
+                                <span class="display text-xl sm:text-2xl">{{ $short }}</span>
+                                <span class="h-1.5 w-1.5 rounded-full" :class="trainingDays.includes({{ $iso }}) ? 'bg-brand-300' : 'bg-white/10'"></span>
+                            </button>
                         @endforeach
                     </div>
-                    <p x-show="days >= 4" x-cloak class="card card-pad text-sm leading-relaxed text-gray-300">{{ __('onboarding.days_capped') }}</p>
+                    <p class="num text-sm text-gray-300" x-show="trainingDays.length" x-text="@js(__('onboarding.days_count')).replace(':n', trainingDays.length)"></p>
+                    <p x-show="capped" x-cloak class="card card-pad text-sm leading-relaxed text-gray-300">{{ __('onboarding.days_capped') }}</p>
                 </section>
 
                 {{-- 3. Durasi --}}

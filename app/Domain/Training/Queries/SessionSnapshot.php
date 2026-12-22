@@ -25,7 +25,7 @@ final class SessionSnapshot
 
         return [
             'session' => [
-                'uuid' => $s->uuid, 'status' => $s->status, 'type' => $s->session_type, 'phase' => $s->phase,
+                'uuid' => $s->uuid, 'status' => $s->status, 'type' => $s->session_type, 'phase' => $s->phase, 'sequence_no' => $s->sequence_no,
                 'estimated_seconds' => $s->estimated_seconds, 'gap_policy' => $s->gap_policy, 'gap_days' => $s->gap_days,
                 'started_at' => $s->started_at->toIso8601String(), 'finished_at' => $s->finished_at?->toIso8601String(),
                 'counted' => $s->counted, 'evaluated' => $s->evaluated_at !== null,

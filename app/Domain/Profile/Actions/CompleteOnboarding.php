@@ -24,7 +24,7 @@ final class CompleteOnboarding
 
             $profile = $user->profile()->updateOrCreate([], [
                 'goal' => $d->goal, 'days_per_week' => $days, 'requested_days_per_week' => $d->requestedDays,
-                'session_minutes' => $d->sessionMinutes, 'birth_year' => $d->birthYear, 'height_cm' => $d->heightCm, 'weight_kg' => $d->weightKg,
+                'session_minutes' => $d->sessionMinutes, 'training_days' => $d->trainingDays !== [] ? array_slice($d->trainingDays, 0, $days) : null, 'birth_year' => $d->birthYear, 'height_cm' => $d->heightCm, 'weight_kg' => $d->weightKg,
             ]);
             $user->equipment()->sync($d->equipmentIds);
             $user->exercisePreferences()->where('status', 'avoid')->delete();

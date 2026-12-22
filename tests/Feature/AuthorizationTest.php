@@ -103,9 +103,10 @@ test('hapus akun menghapus semua data pengguna', function () {
 
 test('profil: ubah jadwal, equipment, hindari, dan data diri', function () {
     $this->actingAs($this->owner);
-    $this->patch('/profile/schedule', ['days' => 2, 'minutes' => 45])->assertRedirect('/profile');
+    $this->patch('/profile/schedule', ['training_days' => [2, 5], 'minutes' => 45])->assertRedirect('/profile');
     expect($this->owner->activeProgram->fresh()->days_per_week)->toBe(2)->and($this->owner->activeProgram->fresh()->session_minutes)->toBe(45);
-    $this->patch('/profile/schedule', ['days' => 5, 'minutes' => 45])->assertSessionHasErrors('days');
+    $this->patch('/profile/schedule', ['training_days' => [1, 2, 3, 4], 'minutes' => 45])->assertSessionHasErrors('training_days');
+    expect($this->owner->profile->fresh()->training_days)->toBe([2, 5]);
     $this->patch('/profile/body', ['timezone' => 'Asia/Makassar', 'height_cm' => 170, 'weight_kg' => 65.5])->assertRedirect('/profile');
     expect($this->owner->profile->fresh()->timezone)->toBe('Asia/Makassar');
     $this->patch('/profile/equipment', ['equipment' => [Equipment::where('code', 'dumbbells')->value('id')]])->assertRedirect('/profile');

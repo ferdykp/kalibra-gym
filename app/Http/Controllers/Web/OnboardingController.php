@@ -63,6 +63,7 @@ final class OnboardingController extends Controller
                 $v['goal'], (int) $v['days'], (int) $v['minutes'], array_map('intval', $v['equipment']), array_map('intval', $v['avoid'] ?? []),
                 isset($v['birth_year']) ? (int) $v['birth_year'] : null, isset($v['height_cm']) ? (int) $v['height_cm'] : null,
                 isset($v['weight_kg']) ? (float) $v['weight_kg'] : null,
+                array_map('intval', $v['training_days'] ?? []),
             ));
         } catch (InsufficientEquipment $e) {
             $slots = MovementSlot::whereIn('code', $e->emptySlots)->pluck('name_id')->unique()->implode(', ');

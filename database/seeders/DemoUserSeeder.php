@@ -101,7 +101,7 @@ final class DemoUserSeeder extends Seeder
             app(CompleteOnboarding::class)->handle($user, new OnboardingData($goal, $days, $minutes, Equipment::whereIn('code', $codes)->pluck('id')->all(), [], 1998, 172, 68.5));
             $program = $user->activeProgram;
             $program->update(['started_at' => now()->subDays($startedDaysAgo)]);
-            $user->profile->update(['onboarded_at' => now()->subDays($startedDaysAgo)]);
+            $user->profile->update(['onboarded_at' => now()->subDays($startedDaysAgo), 'training_days' => $days >= 3 ? [1, 3, 5] : [2, 5]]);
         }
 
         return $user->fresh();

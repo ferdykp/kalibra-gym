@@ -7,7 +7,7 @@
             <a :href="homeUrl" class="text-sm text-gray-400 transition hover:text-gray-100">← {{ __('session.pause') }}</a>
             <x-brand class="mt-6" />
             <div class="mt-10" x-show="snap">
-                <p class="eyebrow" x-text="'Sesi ' + (snap?.session.type || '')"></p>
+                <p class="eyebrow" x-text="t.names[snap?.session.type] || ''"></p>
                 <p class="display num mt-2 text-6xl" x-text="elapsed"></p>
             </div>
             <ol class="mt-8 flex-1 space-y-1 overflow-y-auto pr-1" x-show="snap">
@@ -51,6 +51,22 @@
             <main class="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-5 pt-4 lg:px-10 lg:pt-10" :class="(screen === 'exercise' && allSetsDone && !rest) ? 'pb-28' : 'pb-6 lg:pb-10'">
             <p x-show="loading" class="py-20 text-center text-gray-400" x-text="t.loading"></p>
             <p x-show="error" x-cloak class="card card-pad text-warn-200" x-text="error" role="alert"></p>
+
+            {{-- Tur sesi pertama --}}
+            <section x-show="screen === 'tour'" x-cloak class="space-y-6">
+                <template x-for="(slide, i) in t.tour" :key="i">
+                    <div x-show="tourStep === i + 1" class="space-y-4">
+                        <p class="eyebrow" x-text="(i + 1) + ' / ' + t.tour.length"></p>
+                        <h1 class="display text-5xl leading-[.95] lg:text-6xl [@media(max-height:700px)]:!text-4xl" x-text="slide[0]"></h1>
+                        <p class="text-lg leading-relaxed text-gray-300" x-text="slide[1]"></p>
+                    </div>
+                </template>
+                <div class="flex gap-2" aria-hidden="true"><template x-for="(s, i) in t.tour" :key="i"><span class="h-1.5 rounded-full transition-all" :class="tourStep === i + 1 ? 'w-8 bg-brand-300' : 'w-3 bg-white/15'"></span></template></div>
+                <div class="flex gap-3">
+                    <button class="btn-quiet" @click="endTour()" x-text="t.tour_skip"></button>
+                    <button class="btn-primary min-h-[52px] flex-1" @click="nextTour()" x-text="tourStep >= t.tour.length ? t.tour_start : t.tour_next"></button>
+                </div>
+            </section>
 
             {{-- a. Pemanasan --}}
             <section x-show="screen === 'warmup'" x-cloak class="space-y-5">
@@ -126,7 +142,9 @@
                         </div>
                         <template x-if="!calib">
                             <div class="space-y-5">
-                                <p class="card card-pad leading-relaxed text-gray-300" x-text="t.cal_intro"></p>
+                                <div class="card card-pad space-y-3"><p class="leading-relaxed text-gray-200" x-text="t.cal_intro"></p>
+                                    <ol class="space-y-2 text-sm text-gray-300 [@media(max-height:700px)]:hidden"><template x-for="(line, i) in t.cal_steps" :key="i"><li class="flex gap-3"><span class="display num w-4 text-brand-300" x-text="i + 1"></span><span x-text="line"></span></li></template></ol>
+                                    <p class="text-xs text-gray-500" x-text="t.cal_first_time"></p></div>
                                 <button class="btn-primary min-h-[56px] w-full" @click="startCalibration()" x-text="t.cal_start"></button>
                                 <button class="min-h-[48px] w-full text-sm text-gray-400" @click="calibManual()" x-text="t.cal_known"></button>
                             </div>
@@ -150,11 +168,11 @@
                                     <span class="text-sm text-gray-300" x-text="t.cal_reps_done"></span>
                                     <span class="flex items-center gap-3"><button class="btn-ghost h-11 w-11" @click="calib.reps = Math.max(0, calib.reps - 1)">−</button><b class="num text-2xl" x-text="calib.reps"></b><button class="btn-ghost h-11 w-11" @click="calib.reps++">+</button></span>
                                 </div>
-                                <p class="font-semibold" x-text="t.ask_title"></p>
-                                <button class="btn-ghost min-h-[56px] w-full [@media(max-height:700px)]:!min-h-[44px]" @click="calibAnswer('6_plus')" x-text="t.ask_6_plus"></button>
-                                <button class="btn-ghost min-h-[56px] w-full [@media(max-height:700px)]:!min-h-[44px]" @click="calibAnswer('4_plus')" x-text="t.ask_4_plus"></button>
-                                <button class="btn-ghost min-h-[56px] w-full [@media(max-height:700px)]:!min-h-[44px]" @click="calibAnswer('2_3')" x-text="t.ask_2_3"></button>
-                                <button class="btn-ghost min-h-[56px] w-full [@media(max-height:700px)]:!min-h-[44px]" @click="calibAnswer('0_1')" x-text="t.ask_0_1"></button>
+                                <div><p class="font-semibold" x-text="t.ask_title"></p><p class="text-xs text-gray-400" x-text="t.ask_sub"></p></div>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('6_plus')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_6_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_6_plus_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('4_plus')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('2_3')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
+                                <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal [@media(max-height:700px)]:!min-h-[46px]" @click="calibAnswer('0_1')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
                                 <div class="flex gap-4 pt-1 text-sm text-gray-400">
                                     <button @click="calibAnswer('uncomfortable')" x-text="t.uncomfortable"></button>
                                     <button @click="calibAnswer('pain')" x-text="t.pain"></button>
@@ -254,10 +272,10 @@
             <div class="card max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-b-none p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:rounded-2xl sm:pb-6" role="dialog" aria-modal="true">
 
                 <div x-show="sheet === 'reserve'" class="space-y-3">
-                    <p class="text-lg font-bold" x-text="t.ask_title"></p>
-                    <button class="btn-ghost min-h-[56px] w-full" @click="answerReserve('4_plus')" x-text="t.ask_4_plus"></button>
-                    <button class="btn-ghost min-h-[56px] w-full" @click="answerReserve('2_3')" x-text="t.ask_2_3"></button>
-                    <button class="btn-ghost min-h-[56px] w-full" @click="answerReserve('0_1')" x-text="t.ask_0_1"></button>
+                    <div><p class="display text-3xl" x-text="t.ask_title"></p><p class="mt-1 text-sm text-gray-400" x-text="t.ask_sub"></p></div>
+                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal" @click="answerReserve('4_plus')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_4_plus"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_4_plus_sub"></span></button>
+                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal" @click="answerReserve('2_3')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_2_3"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_2_3_sub"></span></button>
+                    <button class="btn-ghost min-h-[60px] w-full !justify-between !normal-case !tracking-normal" @click="answerReserve('0_1')"><span class="font-display text-lg font-bold uppercase tracking-wide" x-text="t.ask_0_1"></span><span class="text-xs font-normal text-gray-400" x-text="t.ask_0_1_sub"></span></button>
                     <div class="flex gap-5 pt-1 text-sm">
                         <button :class="pending?.technique_flag ? 'text-brand-300 font-semibold' : 'text-gray-400'" @click="toggleTechnique()" x-text="t.flag_technique"></button>
                         <button class="text-gray-400" @click="sheet = 'discomfort'" x-text="t.flag_discomfort"></button>
