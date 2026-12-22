@@ -216,3 +216,8 @@ Format: "Sebagai pemula, saya ingin … supaya …". Kriteria memakai Given/When
 | 2 | 3 jawaban RIR cukup dimengerti pemula | Ubah label setelah 2 minggu pemakaian |
 | 3 | Gambar free-exercise-db cukup jelas tanpa video | Tambah video/ilustrasi sendiri di V2 |
 | 4 | Pemakaian pribadi tidak butuh email terkirim sungguhan selain reset password | Konfigurasi mailer bisa `log` di awal |
+
+## Catatan implementasi (Desember 2026)
+
+- **Saran dari BMI di onboarding:** data diri (tinggi, berat, tahun lahir) kini langkah 1 (opsional, bisa dilewati). BMI dihitung di klien dari tinggi dan berat hanya untuk menampilkan kartu saran dan menyorot tujuan ("Disarankan") di layar Tujuan. BMI **tidak disimpan sebagai riwayat**, tidak ada saran nutrisi/kalori, dan **tidak mengubah program atau aturan latihan** (tetap sejalan dengan non-goals §2 dan ADJ-12). Ambang memakai kategori WHO Asia-Pasifik (<18,5; 18,5–22,9; ≥23; ≥35 menyarankan konsultasi dokter). Kode: `resources/js/bodyAdvice.js`.
+- Layar "Gerakan dihindari" punya opsi eksplisit "Tidak ada yang dihindari" (terpilih bila daftar kosong).

@@ -188,3 +188,4 @@ Tip DOMS tampil di ringkasan sesi 1 dan 2.
 - Tipografi: Barlow untuk UI dan teks, Barlow Condensed (kapital, miring untuk penekanan) untuk judul dan angka besar — nuansa atletik.
 - Responsif: ≥1024px sidebar kiri + konten lebar (Program A/B berdampingan, Library dengan filter samping, Sesi Aktif dengan daftar exercise di samping); di bawah itu navigasi bawah. Auth dan onboarding memakai layout dua kolom di layar lebar.
 - Token ada di `tailwind.config.js` (`gray`, `brand`, `warn`) dan komponen di `resources/css/app.css`.
+- Urutan onboarding saat ini: (1) data diri opsional, (2) tujuan dengan kartu saran BMI, (3) hari per minggu, (4) durasi, (5) equipment, (6) gerakan dihindari. Layar equipment dan gerakan dihindari memakai tab agar muat satu layar.

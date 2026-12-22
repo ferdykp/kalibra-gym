@@ -73,3 +73,11 @@ test('atur step', function () {
     $this->actingAs($this->user)->post("/program/exercises/{$pe->id}/step", ['step_kg' => 2.5])->assertRedirect('/program');
     expect($pe->fresh()->step_kg)->toBe(2.5);
 });
+
+test('onboarding menampilkan data diri dulu, lalu tujuan, dan opsi "Tidak ada yang dihindari"', function () {
+    $fresh = User::factory()->create();
+    $this->actingAs($fresh)->post('/disclaimer');
+    $this->actingAs($fresh->fresh())->get('/onboarding')->assertOk()
+        ->assertSeeInOrder(['Data diri', 'Tujuan', 'Hari latihan', 'Durasi', 'Equipment', 'Gerakan dihindari'])
+        ->assertSee('Tidak ada yang dihindari')->assertSee('BMI hanya perkiraan kasar');
+});
