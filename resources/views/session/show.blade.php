@@ -1,31 +1,59 @@
-<x-app-layout>
+<x-app-layout :title="__('session.title')">
     <x-slot name="hideNav">1</x-slot>
 
-    <div x-data="sessionApp({ uuid: @js($session->uuid), homeUrl: @js(route('dashboard')), t: @js(__('session')) })" x-init="init()" class="-mx-5 -my-6 flex min-h-screen flex-col">
-        {{-- Header tetap --}}
-        <header class="sticky top-0 z-30 flex items-center gap-3 border-b border-white/5 bg-gray-950/85 px-4 py-3 backdrop-blur-xl pt-[calc(0.75rem+env(safe-area-inset-top))]">
-            <a :href="homeUrl" class="chip">← {{ __('session.pause') }}</a>
-            <div class="min-w-0 flex-1 text-center">
-                <p class="truncate text-sm font-semibold" x-show="screen === 'exercise' || screen === 'calibration' || screen === 'cardio'" x-text="t.exercise_of.replace(':a', idx + 1).replace(':b', total)"></p>
-                <p class="num text-xs text-gray-400" x-show="snap" x-text="elapsed"></p>
+    <div x-data="sessionApp({ uuid: @js($session->uuid), homeUrl: @js(route('dashboard')), t: @js(__('session')) })" x-init="init()" class="min-h-screen lg:grid lg:grid-cols-[19rem_minmax(0,1fr)]">
+        {{-- Panel sesi (desktop): daftar exercise + status --}}
+        <aside class="relative hidden flex-col border-r hairline bg-gray-950/70 p-8 backdrop-blur-xl lg:sticky lg:top-0 lg:flex lg:h-screen">
+            <a :href="homeUrl" class="text-sm text-gray-400 transition hover:text-gray-100">← {{ __('session.pause') }}</a>
+            <x-brand class="mt-6" />
+            <div class="mt-10" x-show="snap">
+                <p class="eyebrow" x-text="'Sesi ' + (snap?.session.type || '')"></p>
+                <p class="display num mt-2 text-5xl" x-text="elapsed"></p>
             </div>
-            <div class="text-right text-[11px] leading-tight text-gray-400" aria-live="polite">
-                <p x-show="!online" class="font-semibold text-amber-300" x-text="t.offline"></p>
+            <ol class="mt-8 flex-1 space-y-1 overflow-y-auto pr-1" x-show="snap">
+                <template x-for="(e, i) in exercises" :key="e.id">
+                    <li class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition" :class="i === idx && screen !== 'summary' ? 'bg-white/[.07] text-gray-50' : 'text-gray-400'">
+                        <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[11px] font-semibold"
+                              :class="e.status === 'done' ? 'border-brand-300 bg-brand-300 text-gray-950' : (e.status === 'skipped' || e.status === 'swapped' ? 'border-white/10 text-gray-600' : (i === idx ? 'border-brand-300 text-brand-200' : 'border-white/15'))">
+                            <template x-if="e.status === 'done'"><svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg></template>
+                            <span x-show="e.status !== 'done'" x-text="i + 1"></span>
+                        </span>
+                        <span class="flex-1 truncate" :class="(e.status === 'skipped' || e.status === 'swapped') && 'line-through'" x-text="e.exercise.name"></span>
+                    </li>
+                </template>
+            </ol>
+            <div class="text-xs leading-relaxed text-gray-500" aria-live="polite">
+                <p x-show="!online" class="font-semibold text-warn-300" x-text="t.offline"></p>
                 <p x-show="pendingOps > 0" x-text="t.pending.replace(':n', pendingOps)"></p>
                 <p x-show="syncing" x-text="t.syncing"></p>
             </div>
-        </header>
+        </aside>
 
-        <p x-show="toast" x-cloak x-text="toast" class="card card-pad fixed inset-x-4 top-20 z-50 text-center text-sm" role="status"></p>
+        <div class="relative flex min-h-screen flex-col">
+            {{-- Header tetap (HP/tablet) --}}
+            <header class="glass sticky top-0 z-30 flex items-center gap-3 border-b px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] lg:hidden">
+                <a :href="homeUrl" class="chip">← {{ __('session.pause') }}</a>
+                <div class="min-w-0 flex-1 text-center">
+                    <p class="truncate text-sm font-semibold" x-show="screen === 'exercise' || screen === 'calibration' || screen === 'cardio'" x-text="t.exercise_of.replace(':a', idx + 1).replace(':b', total)"></p>
+                    <p class="num text-xs text-gray-400" x-show="snap" x-text="elapsed"></p>
+                </div>
+                <div class="text-right text-[11px] leading-tight text-gray-400" aria-live="polite">
+                    <p x-show="!online" class="font-semibold text-warn-300" x-text="t.offline"></p>
+                    <p x-show="pendingOps > 0" x-text="t.pending.replace(':n', pendingOps)"></p>
+                    <p x-show="syncing" x-text="t.syncing"></p>
+                </div>
+            </header>
 
-        <main class="flex-1 px-5 pb-32 pt-5">
+            <p x-show="toast" x-cloak x-text="toast" class="card card-pad fixed inset-x-4 top-20 z-50 mx-auto max-w-md text-center text-sm" role="status"></p>
+
+            <main class="mx-auto w-full max-w-2xl flex-1 px-5 pb-36 pt-6 lg:px-10 lg:pb-24 lg:pt-16">
             <p x-show="loading" class="py-20 text-center text-gray-400" x-text="t.loading"></p>
-            <p x-show="error" x-cloak class="card card-pad text-amber-200" x-text="error" role="alert"></p>
+            <p x-show="error" x-cloak class="card card-pad text-warn-200" x-text="error" role="alert"></p>
 
             {{-- a. Pemanasan --}}
             <section x-show="screen === 'warmup'" x-cloak class="space-y-5">
                 <p class="eyebrow">{{ __('session.warmup_title') }}</p>
-                <h1 class="text-3xl font-extrabold leading-tight" x-text="t.warmup_body"></h1>
+                <h1 class="display text-5xl leading-tight" x-text="t.warmup_body"></h1>
                 <template x-if="snap?.session.gap_policy === 'small'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_small.replace(':days', snap.session.gap_days)"></p></template>
                 <template x-if="snap?.session.gap_policy === 'large'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_large"></p></template>
                 <button class="btn-primary min-h-[56px] w-full" @click="finishWarmup()" x-text="t.warmup_next"></button>
@@ -41,11 +69,11 @@
                                 <img x-show="ex.exercise.images[0]" :src="ex.exercise.images[0]" alt="" class="h-full w-full object-cover">
                             </button>
                             <div class="min-w-0">
-                                <h1 class="text-2xl font-extrabold leading-tight" x-text="ex.exercise.name"></h1>
+                                <h1 class="display text-4xl leading-tight lg:text-5xl" x-text="ex.exercise.name"></h1>
                                 <p class="mt-1 text-sm text-gray-400 num" x-text="t.target.replace(':sets', ex.sets_planned).replace(':min', ex.rep_min).replace(':max', ex.rep_max).replace(':rest', ex.rest_seconds)"></p>
                             </div>
                         </div>
-                        <p x-show="ex.exercise.needs_supervision" class="card card-pad border-amber-400/30 text-sm text-amber-200" x-text="t.supervision"></p>
+                        <p x-show="ex.exercise.needs_supervision" class="card card-pad border-warn-400/40 text-sm text-warn-200" x-text="t.supervision"></p>
                         <p x-show="warmupHint" class="text-sm text-gray-400" x-text="t.warmup_hint.replace(':weight', fmt(warmupHint))"></p>
 
                         {{-- set selesai --}}
@@ -92,7 +120,7 @@
                     <div class="space-y-5">
                         <div>
                             <p class="eyebrow" x-text="t.cal_title"></p>
-                            <h1 class="mt-1 text-2xl font-extrabold" x-text="ex.exercise.name"></h1>
+                            <h1 class="display mt-1 text-4xl lg:text-5xl" x-text="ex.exercise.name"></h1>
                         </div>
                         <template x-if="!calib">
                             <div class="space-y-5">
@@ -144,7 +172,7 @@
                         </template>
                         <template x-if="calib && calib.phase === 'result'">
                             <div class="card card-pad space-y-5 border-brand-400/40 text-center">
-                                <p class="text-2xl font-extrabold" x-text="t.cal_result.replace(':weight', fmt(calib.result))"></p>
+                                <p class="display text-4xl" x-text="t.cal_result.replace(':weight', fmt(calib.result))"></p>
                                 <button class="btn-primary min-h-[56px] w-full" @click="calibContinue()" x-text="t.cal_go"></button>
                             </div>
                         </template>
@@ -157,7 +185,7 @@
                 <template x-if="ex">
                     <div class="space-y-5">
                         <p class="eyebrow" x-text="t.cardio_title"></p>
-                        <h1 class="text-2xl font-extrabold" x-text="ex.exercise.name"></h1>
+                        <h1 class="display text-4xl" x-text="ex.exercise.name"></h1>
                         <p class="text-gray-300" x-text="t.cardio_body"></p>
                         <div class="card card-pad flex items-center justify-between">
                             <button class="btn-ghost h-14 w-14 text-2xl" @click="minutes = Math.max(1, minutes - 1)">−</button>
@@ -172,7 +200,7 @@
 
             {{-- Review --}}
             <section x-show="screen === 'review'" x-cloak class="space-y-5 pt-10 text-center">
-                <h1 class="text-3xl font-extrabold" x-text="t.review_title"></h1>
+                <h1 class="display text-5xl" x-text="t.review_title"></h1>
                 <button class="btn-primary min-h-[56px] w-full" @click="requestFinish()" x-text="t.finish"></button>
             </section>
 
@@ -182,13 +210,13 @@
                     <div class="space-y-5">
                         <div class="relative overflow-hidden rounded-3xl border border-brand-400/20 bg-gradient-to-br from-gray-800 to-gray-950 p-6">
                             <div class="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-brand-400/20 blur-3xl"></div>
-                            <h1 class="text-2xl font-extrabold leading-snug" x-text="summary.title"></h1>
+                            <h1 class="display text-4xl leading-snug lg:text-5xl" x-text="summary.title"></h1>
                             <p class="mt-3 flex gap-5 text-gray-300 num">
                                 <span x-text="t.summary_sets.replace(':a', summary.completed_sets).replace(':b', summary.planned_sets)"></span>
                                 <span x-show="summary.duration_minutes != null" x-text="t.summary_minutes.replace(':n', summary.duration_minutes)"></span>
                             </p>
                         </div>
-                        <p x-show="summary.interim" class="card card-pad text-sm text-amber-200" x-text="t.summary_offline"></p>
+                        <p x-show="summary.interim" class="card card-pad text-sm text-warn-200" x-text="t.summary_offline"></p>
                         <p x-show="!summary.interim && summary.counted === false" class="card card-pad text-sm text-gray-300" x-text="t.summary_not_counted"></p>
                         <template x-if="(summary.prs || []).length">
                             <div class="card card-pad"><p class="eyebrow" x-text="t.summary_pr"></p>
@@ -209,7 +237,7 @@
         <div x-show="rest && screen !== 'summary'" x-cloak x-transition.opacity class="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-gray-950/95 px-8 text-center backdrop-blur-xl">
             <p class="eyebrow" x-text="restLeft === 0 ? t.rest_ready : t.rest_title"></p>
             <div class="relative grid h-64 w-64 place-items-center">
-                <svg class="absolute inset-0 -rotate-90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgb(255 255 255 / .08)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="#BDEA3A" stroke-width="5" stroke-linecap="round" stroke-dasharray="289" :stroke-dashoffset="289 * (1 - restProgress)" style="transition: stroke-dashoffset .25s linear"/></svg>
+                <svg class="absolute inset-0 -rotate-90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgb(255 255 255 / .08)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="#D2A95A" stroke-width="5" stroke-linecap="round" stroke-dasharray="289" :stroke-dashoffset="289 * (1 - restProgress)" style="transition: stroke-dashoffset .25s linear"/></svg>
                 <p class="num text-6xl" x-text="restLabel" aria-live="off"></p>
             </div>
             <p class="text-lg text-gray-300" x-text="rest?.label"></p>
@@ -220,8 +248,8 @@
         </div>
 
         {{-- Bottom sheets --}}
-        <div x-show="sheet" x-cloak x-transition.opacity class="fixed inset-0 z-50 flex items-end bg-black/60 backdrop-blur-sm" @click.self="sheet === 'guide' || sheet === 'swap' ? sheet = null : null">
-            <div class="card max-h-[85vh] w-full overflow-y-auto rounded-b-none p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]" role="dialog" aria-modal="true">
+        <div x-show="sheet" x-cloak x-transition.opacity class="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-sm sm:items-center" @click.self="sheet === 'guide' || sheet === 'swap' ? sheet = null : null">
+            <div class="card max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-b-none p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:rounded-2xl sm:pb-6" role="dialog" aria-modal="true">
 
                 <div x-show="sheet === 'reserve'" class="space-y-3">
                     <p class="text-lg font-bold" x-text="t.ask_title"></p>
@@ -242,7 +270,7 @@
                 </div>
 
                 <div x-show="sheet === 'safety'" x-cloak class="space-y-4">
-                    <p class="text-xl font-extrabold" x-text="t.pain_title"></p>
+                    <p class="display text-3xl" x-text="t.pain_title"></p>
                     <p class="leading-relaxed text-gray-300" x-text="t.pain_body"></p>
                     <p class="font-semibold" x-text="t.pain_avoid"></p>
                     <div class="grid grid-cols-2 gap-3">
@@ -287,8 +315,9 @@
         </div>
 
         {{-- Bar bawah: lanjut / selesai (dijangkau ibu jari) --}}
-        <div x-show="screen === 'exercise' && allSetsDone && !rest" x-cloak class="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-gray-950/90 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-xl">
-            <button class="btn-primary min-h-[56px] w-full" @click="nextExercise()" x-text="isLastExercise ? t.finish : t.next_exercise"></button>
+        <div x-show="screen === 'exercise' && allSetsDone && !rest" x-cloak class="glass fixed inset-x-0 bottom-0 z-30 border-t p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:left-[19rem] lg:px-10">
+            <button class="btn-primary mx-auto min-h-[56px] w-full max-w-2xl" @click="nextExercise()" x-text="isLastExercise ? t.finish : t.next_exercise"></button>
+        </div>
         </div>
     </div>
 </x-app-layout>

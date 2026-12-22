@@ -1,16 +1,11 @@
-<x-app-layout>
-    <x-slot name="header">
-        <div class="flex items-center gap-3">
-            <a href="{{ route('library') }}" class="chip" aria-label="{{ __('library.back') }}">←</a>
-            <h1 class="text-xl font-extrabold">{{ __('library.glossary') }}</h1>
-        </div>
-    </x-slot>
-    <p class="mb-4 text-gray-400">{{ __('library.glossary_intro') }}</p>
-    <dl class="space-y-3">
+<x-app-layout :title="__('library.glossary')">
+    <x-slot name="header"><x-page-header :title="__('library.glossary')" :back="route('library')" /></x-slot>
+    <p class="mb-8 max-w-2xl text-lg text-gray-400">{{ __('library.glossary_intro') }}</p>
+    <dl class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         @foreach ($terms as $t)
             <div id="{{ $t->slug }}" class="card card-pad">
-                <dt class="font-bold text-brand-300">{{ $t->term }}</dt>
-                <dd class="mt-1 text-gray-300">{{ $t->definition }}</dd>
+                <dt class="display text-2xl text-brand-200">{{ $t->term }}</dt>
+                <dd class="mt-2 leading-relaxed text-gray-300">{{ $t->definition }}</dd>
             </div>
         @endforeach
     </dl>

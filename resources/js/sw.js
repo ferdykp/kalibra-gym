@@ -3,7 +3,7 @@
 import { ExpirationPlugin } from 'workbox-expiration';
 import { cleanupOutdatedCaches, matchPrecache, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute, setCatchHandler } from 'workbox-routing';
-import { CacheFirst, NetworkFirst } from 'workbox-strategies';
+import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategies';
 
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
@@ -18,6 +18,12 @@ registerRoute(
 registerRoute(
     ({ url }) => url.pathname.startsWith('/storage/exercises/'),
     new CacheFirst({ cacheName: 'exercise-images', plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 60 * 24 * 3600 })] }),
+);
+
+// Font (bunny.net): tetap tampil premium saat offline.
+registerRoute(
+    ({ url }) => url.origin === 'https://fonts.bunny.net',
+    new StaleWhileRevalidate({ cacheName: 'fonts', plugins: [new ExpirationPlugin({ maxEntries: 30, maxAgeSeconds: 365 * 24 * 3600 })] }),
 );
 
 // Snapshot sesi (GET): jaringan dulu.

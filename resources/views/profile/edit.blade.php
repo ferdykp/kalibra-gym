@@ -1,11 +1,11 @@
-<x-app-layout>
-    <x-slot name="header"><h1 class="text-xl font-extrabold">{{ __('profile.title') }}</h1></x-slot>
+<x-app-layout :title="__('profile.title')">
+    <x-slot name="header"><x-page-header :eyebrow="$user->email" :title="__('profile.title')" /></x-slot>
 
     @if (session('status') && ! in_array(session('status'), ['profile-updated', 'password-updated']))
-        <p class="card card-pad mb-4 text-sm text-brand-200" role="status">{{ session('status') }}</p>
+        <p class="card card-pad mb-6 text-sm text-brand-100" role="status">{{ session('status') }}</p>
     @endif
 
-    <div class="space-y-4">
+    <div class="grid items-start gap-5 lg:grid-cols-2 [&>*]:min-w-0">
         {{-- Tujuan --}}
         <form method="POST" action="{{ route('profile.goal') }}" class="card card-pad space-y-3">
             @csrf @method('PATCH')
@@ -33,7 +33,7 @@
         </form>
 
         {{-- Equipment --}}
-        <form method="POST" action="{{ route('profile.equipment') }}" class="card card-pad space-y-4" x-data="{ sel: @js(array_map('intval', $ownedIds)), toggle(id) { const i = this.sel.indexOf(id); i < 0 ? this.sel.push(id) : this.sel.splice(i, 1) } }">
+        <form method="POST" action="{{ route('profile.equipment') }}" class="card card-pad space-y-4 lg:col-span-2" x-data="{ sel: @js(array_map('intval', $ownedIds)), toggle(id) { const i = this.sel.indexOf(id); i < 0 ? this.sel.push(id) : this.sel.splice(i, 1) } }">
             @csrf @method('PATCH')
             <h2 class="eyebrow">{{ __('profile.equipment') }}</h2>
             @foreach ($equipment as $group => $items)
@@ -45,7 +45,7 @@
         </form>
 
         {{-- Hindari --}}
-        <form method="POST" action="{{ route('profile.avoid') }}" class="card card-pad space-y-3" x-data="{ sel: @js(array_map('intval', $avoidIds)), toggle(id) { const i = this.sel.indexOf(id); i < 0 ? this.sel.push(id) : this.sel.splice(i, 1) } }">
+        <form method="POST" action="{{ route('profile.avoid') }}" class="card card-pad space-y-3 lg:col-span-2" x-data="{ sel: @js(array_map('intval', $avoidIds)), toggle(id) { const i = this.sel.indexOf(id); i < 0 ? this.sel.push(id) : this.sel.splice(i, 1) } }">
             @csrf @method('PATCH')
             <h2 class="eyebrow">{{ __('profile.avoid') }}</h2>
             <div class="flex flex-wrap gap-2">@foreach ($avoidOptions as $o)<button type="button" class="chip min-h-[44px]" :class="sel.includes({{ $o['id'] }}) && 'chip-active'" @click="toggle({{ $o['id'] }})">{{ $o['name'] }}</button>@endforeach</div>
@@ -69,7 +69,7 @@
         <div class="card card-pad">@include('profile.partials.update-profile-information-form')</div>
         <div class="card card-pad">@include('profile.partials.update-password-form')</div>
 
-        <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn-ghost w-full">{{ __('profile.logout') }}</button></form>
+        <form method="POST" action="{{ route('logout') }}" class="lg:col-span-2">@csrf<button class="btn-ghost w-full">{{ __('profile.logout') }}</button></form>
 
         <div class="card card-pad">@include('profile.partials.delete-user-form')</div>
     </div>

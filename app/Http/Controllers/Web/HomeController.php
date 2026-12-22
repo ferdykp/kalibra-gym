@@ -9,13 +9,26 @@ use App\Domain\Training\Rules\SessionSequencer;
 use App\Http\Controllers\Controller;
 use App\Models\Exercise;
 use App\Models\Offer;
+use App\Models\Program;
 use App\Models\User;
 use App\Models\WorkoutSession;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 final class HomeController extends Controller
 {
+    /** US-07: sesi yang dihitung minggu ini (Senin–Minggu, zona waktu pengguna). */
+    private function doneThisWeek(User $user, Program $program): int
+    {
+        $tz = $user->profile->timezone ?? 'Asia/Jakarta';
+        $start = CarbonImmutable::now($tz)->startOfWeek();
+        $db = config('app.timezone');
+
+        return WorkoutSession::where('user_id', $user->id)->where('program_id', $program->id)->where('counted', true)
+            ->whereBetween('started_at', [$start->setTimezone($db), $start->addWeek()->setTimezone($db)])->count();
+    }
+
     /** @return list<array<string, mixed>> */
     private function offers(User $user): array
     {
@@ -46,10 +59,11 @@ final class HomeController extends Controller
             $data['offers'] = $this->offers($request->user());
             $data += [
                 'type' => $type,
+                'preview' => $overview->exercises($program, $type),
                 'count' => $overview->exercises($program, $type)->count() + ($overview->cardio($program) ? 1 : 0),
                 'minutes' => (int) round($overview->estimateSeconds($program, $type) / 60),
                 'journey' => $overview->journey($program),
-                'week' => ['planned' => $program->days_per_week, 'done' => 0],
+                'week' => ['planned' => $program->days_per_week, 'done' => $this->doneThisWeek($request->user(), $program)],
             ];
         }
 

@@ -1,23 +1,25 @@
-<x-app-layout>
-    <x-slot name="header"><div class="flex items-center gap-3"><a href="{{ route('progress') }}" class="chip" aria-label="{{ __('progress.back') }}">←</a><h1 class="truncate text-lg font-extrabold">{{ $detail['name'] }}</h1></div></x-slot>
+<x-app-layout :title="$detail['name']">
+    <x-slot name="header"><x-page-header :title="$detail['name']" :back="route('progress')" /></x-slot>
 
     @php $fmt = fn ($n) => rtrim(rtrim(number_format((float) $n, 2, ',', ''), '0'), ','); @endphp
-    <p class="text-lg leading-relaxed">{{ __('progress.summary.'.$detail['summary_key'], array_map(fn ($v) => is_numeric($v) ? $fmt($v) : $v, $detail['summary'])) }}</p>
+    <p class="display max-w-3xl text-3xl leading-snug lg:text-4xl">{{ __('progress.summary.'.$detail['summary_key'], array_map(fn ($v) => is_numeric($v) ? $fmt($v) : $v, $detail['summary'])) }}</p>
 
-    <section class="card card-pad mt-5">
-        <div class="h-52" x-data="lineChart(@js($detail['labels']), @js($detail['values']), @js($detail['weighted'] ? __('progress.chart_weight') : __('progress.chart_reps')))"><canvas x-ref="canvas" role="img" aria-label="{{ $detail['weighted'] ? __('progress.chart_weight') : __('progress.chart_reps') }}"></canvas></div>
-    </section>
-
-    @if ($detail['pr'])
-        <div class="card card-pad mt-4 flex items-center justify-between"><span class="eyebrow">{{ __('progress.pr') }}</span><span class="num text-2xl text-brand-300">{{ $fmt($detail['pr']) }} kg</span></div>
-    @endif
-
-    <section class="card card-pad mt-4">
-        <p class="eyebrow">{{ __('progress.last_sets') }} <span class="ml-1 normal-case tracking-normal text-gray-500">{{ $detail['last_date'] }}</span></p>
-        <table class="mt-3 w-full text-sm"><tbody>
-            @foreach ($detail['last_sets'] as $s)
-                <tr class="border-t border-white/5"><td class="py-2 text-gray-400">{{ __('progress.set') }} {{ $s['set_no'] }}</td><td class="num py-2 text-right">{{ $s['weight'] !== null ? $fmt($s['weight']).' kg × ' : '' }}{{ $s['reps'] }}</td></tr>
-            @endforeach
-        </tbody></table>
-    </section>
+    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        <section class="card card-pad lg:col-span-2">
+            <div class="h-60 lg:h-80" x-data="lineChart(@js($detail['labels']), @js($detail['values']), @js($detail['weighted'] ? __('progress.chart_weight') : __('progress.chart_reps')))"><canvas x-ref="canvas" role="img" aria-label="{{ $detail['weighted'] ? __('progress.chart_weight') : __('progress.chart_reps') }}"></canvas></div>
+        </section>
+        <div class="space-y-6">
+            @if ($detail['pr'])
+                <div class="card card-pad"><span class="eyebrow">{{ __('progress.pr') }}</span><p class="num display mt-2 text-6xl text-brand-200">{{ $fmt($detail['pr']) }}<span class="ml-1 font-sans text-base text-gray-400">kg</span></p></div>
+            @endif
+            <section class="card card-pad">
+                <p class="eyebrow">{{ __('progress.last_sets') }} <span class="ml-1 normal-case tracking-normal text-gray-500">{{ $detail['last_date'] }}</span></p>
+                <table class="mt-3 w-full text-sm"><tbody>
+                    @foreach ($detail['last_sets'] as $s)
+                        <tr class="border-t hairline"><td class="py-2.5 text-gray-400">{{ __('progress.set') }} {{ $s['set_no'] }}</td><td class="num py-2.5 text-right">{{ $s['weight'] !== null ? $fmt($s['weight']).' kg × ' : '' }}{{ $s['reps'] }}</td></tr>
+                    @endforeach
+                </tbody></table>
+            </section>
+        </div>
+    </div>
 </x-app-layout>

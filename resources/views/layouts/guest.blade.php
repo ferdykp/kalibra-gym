@@ -1,32 +1,38 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-        <meta name="theme-color" content="#0A0D13">
-        <title>{{ config('app.name') }}</title>
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
-        <link rel="manifest" href="/manifest.webmanifest">
-        <link rel="icon" type="image/png" href="/icons/icon-192.png">
-        <link rel="apple-touch-icon" href="/icons/icon-192.png">
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <meta name="mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-        <meta name="apple-mobile-web-app-title" content="Kalibra">
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
+    <head>@include('layouts.partials.head', ['title' => $attributes->get('title')])</head>
     <body class="font-sans">
-        <div class="min-h-screen flex flex-col items-center justify-center px-5 py-10">
-            <a href="/" class="flex flex-col items-center gap-3">
-                <x-application-logo class="h-16 w-16 shadow-glow rounded-2xl" />
-                <span class="text-2xl font-extrabold tracking-tight">Kali<span class="text-brand-400">bra</span></span>
-            </a>
+        <div class="min-h-screen lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            {{-- Panel merek (desktop) --}}
+            <aside class="relative hidden overflow-hidden border-r hairline lg:flex lg:flex-col lg:justify-between lg:p-14 xl:p-20">
+                <div class="pointer-events-none absolute inset-0">
+                    <div class="absolute -left-32 top-1/4 h-[34rem] w-[34rem] rounded-full bg-brand-400/[.12] blur-[110px]"></div>
+                    <svg class="absolute -right-24 -top-24 h-[36rem] w-[36rem] text-brand-300/[.12]" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="180"/><path d="M200 20v360M20 200h360" stroke-dasharray="2 6"/></svg>
+                </div>
+                <a href="/" class="relative"><x-brand size="lg" /></a>
+                <div class="relative max-w-xl">
+                    <p class="eyebrow">{{ __('brand.eyebrow') }}</p>
+                    <h2 class="display mt-5 text-6xl leading-[1.02] xl:text-7xl">{{ __('brand.headline_1') }} <span class="italic text-brand-200">{{ __('brand.headline_2') }}</span></h2>
+                    <p class="mt-6 max-w-md text-lg leading-relaxed text-gray-300">{{ __('brand.sub') }}</p>
+                    <ul class="mt-10 space-y-5">
+                        @foreach (__('brand.points') as [$t, $d])
+                            <li class="flex gap-4">
+                                <span class="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-brand-300/40 text-brand-200"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg></span>
+                                <span><span class="block font-semibold">{{ $t }}</span><span class="text-sm text-gray-400">{{ $d }}</span></span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+                <p class="relative text-sm text-gray-500">{{ __('brand.footer') }}</p>
+            </aside>
 
-            <div class="card card-pad mt-8 w-full max-w-md">
-                {{ $slot }}
-            </div>
+            <main class="flex min-h-screen flex-col items-center justify-center px-5 py-10 sm:px-10">
+                <a href="/" class="mb-8 lg:hidden"><x-brand /></a>
+                <div class="w-full max-w-md">
+                    {{ $slot }}
+                </div>
+                <p class="mt-10 text-xs text-gray-600 lg:hidden">{{ __('brand.footer') }}</p>
+            </main>
         </div>
     </body>
 </html>

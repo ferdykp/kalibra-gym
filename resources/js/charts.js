@@ -1,11 +1,11 @@
 // Chart.js dimuat malas (hanya di halaman Progres) supaya bundle Sesi Aktif tetap kecil.
 
-const colors = { brand: '#BDEA3A', grid: 'rgba(255,255,255,.06)', text: '#8793A8', muted: 'rgba(255,255,255,.14)' };
+const colors = { brand: '#D2A95A', grid: 'rgba(255,255,255,.06)', text: '#8F897D', muted: 'rgba(255,255,255,.14)' };
 
 async function loadChart() {
     const { Chart } = await import('chart.js/auto');
     Chart.defaults.color = colors.text;
-    Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
     return Chart;
 }
 
@@ -37,7 +37,7 @@ export function registerCharts(Alpine) {
             const Chart = await loadChart();
             new Chart(this.$refs.canvas, {
                 type: 'line',
-                data: { labels, datasets: [{ label: title, data: values, borderColor: colors.brand, backgroundColor: 'rgba(189,234,58,.12)', fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: colors.brand }] },
+                data: { labels, datasets: [{ label: title, data: values, borderColor: colors.brand, backgroundColor: 'rgba(210,169,90,.14)', fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: colors.brand }] },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: scales({ beginAtZero: false }) },
             });
         },

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'title' => 'Sesi latihan',
     'pause' => 'Jeda',
     'exercise_of' => 'Exercise :a dari :b',
     'offline' => 'Offline — data tersimpan di HP',

@@ -181,3 +181,10 @@ Tip DOMS tampil di ringkasan sesi 1 dan 2.
 - Peta fase di Program bisa dipindah ke Beranda kalau Program terasa padat.
 - Detail exercise di Progres dan di Library bisa berbagi komponen.
 - Layar Ringkasan program setelah onboarding bisa digabung ke Beranda pertama.
+
+## Catatan identitas visual (Desember 2026)
+
+- Palet: "Obsidian" (netral hangat gelap) dengan satu aksen "Champagne" (emas lembut). Tidak ada merah untuk performa; peringatan/nyeri memakai terakota lembut.
+- Tipografi: Inter untuk UI dan angka (tabular), Instrument Serif untuk judul dan angka besar.
+- Responsif: ≥1024px sidebar kiri + konten lebar (Program A/B berdampingan, Library dengan filter samping, Sesi Aktif dengan daftar exercise di samping); di bawah itu navigasi bawah. Auth dan onboarding memakai layout dua kolom di layar lebar.
+- Token ada di `tailwind.config.js` (`gray`, `brand`, `warn`) dan komponen di `resources/css/app.css`.

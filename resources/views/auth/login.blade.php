@@ -1,47 +1,34 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<x-guest-layout :title="__('Log in')">
+    <h1 class="display text-4xl lg:text-5xl">{{ __('authui.login_title') }}</h1>
+    <p class="mt-3 text-gray-400">{{ __('authui.login_sub') }}</p>
 
-    <form method="POST" action="{{ route('login') }}">
+    <x-auth-session-status class="mt-6" :status="session('status')" />
+
+    <form method="POST" action="{{ route('login') }}" class="mt-8 space-y-5">
         @csrf
-
-        <!-- Email Address -->
         <div>
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <x-text-input id="email" class="block w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" inputmode="email" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
+        <div>
+            <div class="mb-1.5 flex items-center justify-between">
+                <label for="password" class="block text-sm font-medium text-gray-300">{{ __('Password') }}</label>
+                @if (Route::has('password.request'))
+                    <a class="text-sm text-brand-200 hover:text-brand-100" href="{{ route('password.request') }}">{{ __('Forgot your password?') }}</a>
+                @endif
+            </div>
+            <x-text-input id="password" class="block w-full" type="password" name="password" required autocomplete="current-password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-700 text-brand-600 shadow-sm focus:ring-brand-500" name="remember">
-                <span class="ms-2 text-sm text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-400 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
+        <label for="remember_me" class="flex min-h-[44px] cursor-pointer items-center gap-3">
+            <input id="remember_me" type="checkbox" name="remember" class="h-5 w-5 rounded-md border-white/20 bg-white/5 text-brand-400 focus:ring-brand-300">
+            <span class="text-sm text-gray-300">{{ __('Remember me') }}</span>
+        </label>
+        <x-primary-button class="w-full min-h-[52px] text-base">{{ __('Log in') }}</x-primary-button>
     </form>
+
+    @if (config('app.registration_open') && Route::has('register'))
+        <p class="mt-8 text-center text-sm text-gray-400">{{ __('authui.no_account') }} <a href="{{ route('register') }}" class="font-semibold text-brand-200 hover:text-brand-100">{{ __('Register') }}</a></p>
+    @endif
 </x-guest-layout>
