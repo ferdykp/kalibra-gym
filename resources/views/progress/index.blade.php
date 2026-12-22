@@ -17,7 +17,7 @@
                 @if (count($records))
                     <div class="grid grid-cols-2 gap-3 xl:grid-cols-1">
                         @foreach (array_slice($records, 0, 4) as $r)
-                            <div class="card p-4"><p class="num display text-4xl text-brand-200">{{ rtrim(rtrim(number_format($r['weight'], 2, ',', ''), '0'), ',') }}<span class="ml-1 font-sans text-sm text-gray-400">kg</span></p><p class="mt-1 text-sm">{{ $r['name'] }}</p><p class="text-xs text-gray-500">{{ $r['date'] }}</p></div>
+                            <div class="card p-4"><p class="num display text-5xl text-brand-200">{{ rtrim(rtrim(number_format($r['weight'], 2, ',', ''), '0'), ',') }}<span class="ml-1 font-sans text-sm text-gray-400">kg</span></p><p class="mt-1 text-sm">{{ $r['name'] }}</p><p class="text-xs text-gray-500">{{ $r['date'] }}</p></div>
                         @endforeach
                     </div>
                 @else

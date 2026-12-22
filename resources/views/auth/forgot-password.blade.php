@@ -1,5 +1,5 @@
 <x-guest-layout :title="__('authui.forgot_title')">
-    <h1 class="display text-4xl lg:text-5xl">{{ __('authui.forgot_title') }}</h1>
+    <h1 class="display text-5xl lg:text-6xl">{{ __('authui.forgot_title') }}</h1>
     <p class="mt-3 leading-relaxed text-gray-400">{{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}</p>
 
     <x-auth-session-status class="mt-6" :status="session('status')" />

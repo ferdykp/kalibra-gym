@@ -1,5 +1,5 @@
 <x-guest-layout :title="__('Log in')">
-    <h1 class="display text-4xl lg:text-5xl">{{ __('authui.login_title') }}</h1>
+    <h1 class="display text-5xl lg:text-6xl">{{ __('authui.login_title') }}</h1>
     <p class="mt-3 text-gray-400">{{ __('authui.login_sub') }}</p>
 
     <x-auth-session-status class="mt-6" :status="session('status')" />

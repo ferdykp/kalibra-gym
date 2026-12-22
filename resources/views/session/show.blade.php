@@ -8,7 +8,7 @@
             <x-brand class="mt-6" />
             <div class="mt-10" x-show="snap">
                 <p class="eyebrow" x-text="'Sesi ' + (snap?.session.type || '')"></p>
-                <p class="display num mt-2 text-5xl" x-text="elapsed"></p>
+                <p class="display num mt-2 text-6xl" x-text="elapsed"></p>
             </div>
             <ol class="mt-8 flex-1 space-y-1 overflow-y-auto pr-1" x-show="snap">
                 <template x-for="(e, i) in exercises" :key="e.id">
@@ -53,7 +53,7 @@
             {{-- a. Pemanasan --}}
             <section x-show="screen === 'warmup'" x-cloak class="space-y-5">
                 <p class="eyebrow">{{ __('session.warmup_title') }}</p>
-                <h1 class="display text-5xl leading-tight" x-text="t.warmup_body"></h1>
+                <h1 class="display text-6xl leading-tight" x-text="t.warmup_body"></h1>
                 <template x-if="snap?.session.gap_policy === 'small'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_small.replace(':days', snap.session.gap_days)"></p></template>
                 <template x-if="snap?.session.gap_policy === 'large'"><p class="card card-pad text-sm text-gray-300" x-text="t.gap_large"></p></template>
                 <button class="btn-primary min-h-[56px] w-full" @click="finishWarmup()" x-text="t.warmup_next"></button>
@@ -69,7 +69,7 @@
                                 <img x-show="ex.exercise.images[0]" :src="ex.exercise.images[0]" alt="" class="h-full w-full object-cover">
                             </button>
                             <div class="min-w-0">
-                                <h1 class="display text-4xl leading-tight lg:text-5xl" x-text="ex.exercise.name"></h1>
+                                <h1 class="display text-5xl leading-tight lg:text-6xl" x-text="ex.exercise.name"></h1>
                                 <p class="mt-1 text-sm text-gray-400 num" x-text="t.target.replace(':sets', ex.sets_planned).replace(':min', ex.rep_min).replace(':max', ex.rep_max).replace(':rest', ex.rest_seconds)"></p>
                             </div>
                         </div>
@@ -120,7 +120,7 @@
                     <div class="space-y-5">
                         <div>
                             <p class="eyebrow" x-text="t.cal_title"></p>
-                            <h1 class="display mt-1 text-4xl lg:text-5xl" x-text="ex.exercise.name"></h1>
+                            <h1 class="display mt-1 text-5xl lg:text-6xl" x-text="ex.exercise.name"></h1>
                         </div>
                         <template x-if="!calib">
                             <div class="space-y-5">
@@ -172,7 +172,7 @@
                         </template>
                         <template x-if="calib && calib.phase === 'result'">
                             <div class="card card-pad space-y-5 border-brand-400/40 text-center">
-                                <p class="display text-4xl" x-text="t.cal_result.replace(':weight', fmt(calib.result))"></p>
+                                <p class="display text-5xl" x-text="t.cal_result.replace(':weight', fmt(calib.result))"></p>
                                 <button class="btn-primary min-h-[56px] w-full" @click="calibContinue()" x-text="t.cal_go"></button>
                             </div>
                         </template>
@@ -185,7 +185,7 @@
                 <template x-if="ex">
                     <div class="space-y-5">
                         <p class="eyebrow" x-text="t.cardio_title"></p>
-                        <h1 class="display text-4xl" x-text="ex.exercise.name"></h1>
+                        <h1 class="display text-5xl" x-text="ex.exercise.name"></h1>
                         <p class="text-gray-300" x-text="t.cardio_body"></p>
                         <div class="card card-pad flex items-center justify-between">
                             <button class="btn-ghost h-14 w-14 text-2xl" @click="minutes = Math.max(1, minutes - 1)">−</button>
@@ -200,7 +200,7 @@
 
             {{-- Review --}}
             <section x-show="screen === 'review'" x-cloak class="space-y-5 pt-10 text-center">
-                <h1 class="display text-5xl" x-text="t.review_title"></h1>
+                <h1 class="display text-6xl" x-text="t.review_title"></h1>
                 <button class="btn-primary min-h-[56px] w-full" @click="requestFinish()" x-text="t.finish"></button>
             </section>
 
@@ -210,7 +210,7 @@
                     <div class="space-y-5">
                         <div class="relative overflow-hidden rounded-3xl border border-brand-400/20 bg-gradient-to-br from-gray-800 to-gray-950 p-6">
                             <div class="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-brand-400/20 blur-3xl"></div>
-                            <h1 class="display text-4xl leading-snug lg:text-5xl" x-text="summary.title"></h1>
+                            <h1 class="display-case text-4xl leading-snug lg:text-5xl" x-text="summary.title"></h1>
                             <p class="mt-3 flex gap-5 text-gray-300 num">
                                 <span x-text="t.summary_sets.replace(':a', summary.completed_sets).replace(':b', summary.planned_sets)"></span>
                                 <span x-show="summary.duration_minutes != null" x-text="t.summary_minutes.replace(':n', summary.duration_minutes)"></span>
@@ -270,7 +270,7 @@
                 </div>
 
                 <div x-show="sheet === 'safety'" x-cloak class="space-y-4">
-                    <p class="display text-3xl" x-text="t.pain_title"></p>
+                    <p class="display text-4xl" x-text="t.pain_title"></p>
                     <p class="leading-relaxed text-gray-300" x-text="t.pain_body"></p>
                     <p class="font-semibold" x-text="t.pain_avoid"></p>
                     <div class="grid grid-cols-2 gap-3">

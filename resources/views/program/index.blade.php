@@ -14,7 +14,7 @@
         <div class="mt-5 grid gap-8 lg:mt-0 lg:grid-cols-2">
             @foreach (['A', 'B'] as $t)
                 <section :class="tab !== '{{ $t }}' && 'hidden lg:block'">
-                    <div class="mb-4 hidden items-center gap-3 lg:flex"><span class="display grid h-11 w-11 place-items-center rounded-full border border-brand-300/40 text-2xl text-brand-200">{{ $t }}</span><h2 class="text-xl font-semibold">{{ __('program.session', ['type' => $t]) }}</h2></div>
+                    <div class="mb-4 hidden items-center gap-3 lg:flex"><span class="display grid h-11 w-11 place-items-center rounded-full border border-brand-300/40 text-3xl text-brand-200">{{ $t }}</span><h2 class="text-xl font-semibold">{{ __('program.session', ['type' => $t]) }}</h2></div>
                     <ul class="space-y-3">
                         @foreach ($sessions[$t] as $row)
                             @php $e = $row['model']; $img = $e->exercise->images->first()?->url(); @endphp
@@ -50,7 +50,7 @@
                 @foreach (__('program.phases') as $n => [$name, $goal])
                     @php $from = $n === 1 ? 1 : $b[$n - 2] + 1; $to = $b[$n - 1] ?? null; $current = $n === $program->current_phase; $past = $n < $program->current_phase; @endphp
                     <div class="card card-pad relative {{ $current ? '!border-brand-300/60 !from-brand-300/[.12] !to-brand-300/[.03]' : '' }} {{ $past ? 'opacity-70' : '' }}">
-                        <div class="flex items-center justify-between"><span class="display text-5xl leading-none text-brand-300/80">{{ $n }}</span>@if ($current)<span class="badge">{{ __('program.phase_current') }}</span>@endif</div>
+                        <div class="flex items-center justify-between"><span class="display text-6xl leading-none text-brand-300/80">{{ $n }}</span>@if ($current)<span class="badge">{{ __('program.phase_current') }}</span>@endif</div>
                         <p class="mt-4 font-semibold">{{ $name }}</p>
                         <p class="num text-xs text-gray-500">{{ $to ? __('program.phase_sessions', ['from' => $from, 'to' => $to]) : __('program.phase_sessions_open', ['from' => $from]) }}</p>
                         <p class="mt-2 text-sm leading-relaxed text-gray-400">{{ $goal }}</p>
@@ -62,7 +62,7 @@
         {{-- Sheet: bottom sheet di HP, dialog di tengah di layar lebar --}}
         <div x-show="sheet" x-cloak x-transition.opacity class="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-sm sm:items-center" @click.self="sheet = null">
             <div class="card w-full max-w-md rounded-b-none p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:rounded-2xl sm:pb-6" role="dialog" aria-modal="true">
-                <p class="display text-2xl" x-text="item?.name"></p>
+                <p class="display text-3xl" x-text="item?.name"></p>
 
                 <div x-show="sheet === 'menu'" class="mt-5 grid gap-2">
                     <button type="button" class="btn-ghost justify-start" @click="sheet = 'swap'">{{ __('program.swap') }}</button>

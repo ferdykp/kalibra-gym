@@ -185,6 +185,6 @@ Tip DOMS tampil di ringkasan sesi 1 dan 2.
 ## Catatan identitas visual (Desember 2026)
 
 - Palet: "Obsidian" (netral hangat gelap) dengan satu aksen "Champagne" (emas lembut). Tidak ada merah untuk performa; peringatan/nyeri memakai terakota lembut.
-- Tipografi: Inter untuk UI dan angka (tabular), Instrument Serif untuk judul dan angka besar.
+- Tipografi: Barlow untuk UI dan teks, Barlow Condensed (kapital, miring untuk penekanan) untuk judul dan angka besar — nuansa atletik.
 - Responsif: ≥1024px sidebar kiri + konten lebar (Program A/B berdampingan, Library dengan filter samping, Sesi Aktif dengan daftar exercise di samping); di bawah itu navigasi bawah. Auth dan onboarding memakai layout dua kolom di layar lebar.
 - Token ada di `tailwind.config.js` (`gray`, `brand`, `warn`) dan komponen di `resources/css/app.css`.

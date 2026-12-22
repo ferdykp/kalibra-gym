@@ -64,7 +64,7 @@
 
                 {{-- 1. Tujuan --}}
                 <section x-show="step === 1" class="mt-3 space-y-5">
-                    <h1 class="display text-4xl leading-tight lg:text-5xl">{{ __('onboarding.goal_title') }}</h1>
+                    <h1 class="display text-5xl leading-tight lg:text-6xl">{{ __('onboarding.goal_title') }}</h1>
                     <div class="grid gap-3 sm:grid-cols-2">
                         @foreach (__('onboarding.goals') as $key => [$title, $sub])
                             <label class="card card-hover relative flex min-h-[84px] cursor-pointer flex-col justify-center gap-1 p-5 has-[:checked]:border-brand-300/70 has-[:checked]:from-brand-300/[.14] has-[:checked]:to-brand-300/[.04]">
@@ -78,11 +78,11 @@
 
                 {{-- 2. Hari per minggu --}}
                 <section x-show="step === 2" x-cloak class="mt-3 space-y-5">
-                    <h1 class="display text-4xl leading-tight lg:text-5xl">{{ __('onboarding.days_title') }}</h1>
+                    <h1 class="display text-5xl leading-tight lg:text-6xl">{{ __('onboarding.days_title') }}</h1>
                     <input type="hidden" name="days" :value="days">
                     <div class="grid grid-cols-3 gap-3">
                         @foreach ([2 => __('onboarding.days_option', ['n' => 2]), 3 => __('onboarding.days_option', ['n' => 3]), 4 => __('onboarding.days_more')] as $n => $label)
-                            <button type="button" @click="days = {{ $n }}" class="card card-hover min-h-[96px] px-2 text-center font-semibold" :class="days === {{ $n }} && '!border-brand-300/70 !from-brand-300/[.14] text-brand-100'"><span class="display block text-4xl">{{ $n === 4 ? '4+' : $n }}</span><span class="text-xs text-gray-400">{{ $n === 4 ? '' : 'kali / minggu' }}</span></button>
+                            <button type="button" @click="days = {{ $n }}" class="card card-hover min-h-[96px] px-2 text-center font-semibold" :class="days === {{ $n }} && '!border-brand-300/70 !from-brand-300/[.14] text-brand-100'"><span class="display block text-5xl">{{ $n === 4 ? '4+' : $n }}</span><span class="text-xs text-gray-400">{{ $n === 4 ? '' : 'kali / minggu' }}</span></button>
                         @endforeach
                     </div>
                     <p x-show="days >= 4" x-cloak class="card card-pad text-sm leading-relaxed text-gray-300">{{ __('onboarding.days_capped') }}</p>
@@ -90,18 +90,18 @@
 
                 {{-- 3. Durasi --}}
                 <section x-show="step === 3" x-cloak class="mt-3 space-y-5">
-                    <h1 class="display text-4xl leading-tight lg:text-5xl">{{ __('onboarding.minutes_title') }}</h1>
+                    <h1 class="display text-5xl leading-tight lg:text-6xl">{{ __('onboarding.minutes_title') }}</h1>
                     <input type="hidden" name="minutes" :value="minutes">
                     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                         @foreach ([30, 45, 60, 75, 90] as $m)
-                            <button type="button" @click="minutes = {{ $m }}" class="card card-hover min-h-[88px] font-semibold" :class="minutes === {{ $m }} && '!border-brand-300/70 !from-brand-300/[.14] text-brand-100'"><span class="display text-4xl">{{ $m }}</span> <span class="block text-xs text-gray-400">menit</span></button>
+                            <button type="button" @click="minutes = {{ $m }}" class="card card-hover min-h-[88px] font-semibold" :class="minutes === {{ $m }} && '!border-brand-300/70 !from-brand-300/[.14] text-brand-100'"><span class="display text-5xl">{{ $m }}</span> <span class="block text-xs text-gray-400">menit</span></button>
                         @endforeach
                     </div>
                 </section>
 
                 {{-- 4. Equipment --}}
                 <section x-show="step === 4" x-cloak class="mt-3 space-y-6">
-                    <h1 class="display text-4xl leading-tight lg:text-5xl">{{ __('onboarding.equipment_title') }}</h1>
+                    <h1 class="display text-5xl leading-tight lg:text-6xl">{{ __('onboarding.equipment_title') }}</h1>
                     <button type="button" class="btn-ghost w-full sm:w-auto" @click="equipment = [...common]">{{ __('onboarding.equipment_common') }}</button>
                     @foreach ($equipment as $group => $items)
                         <div>
@@ -118,7 +118,7 @@
 
                 {{-- 5. Hindari --}}
                 <section x-show="step === 5" x-cloak class="mt-3 space-y-6">
-                    <div><h1 class="display text-4xl leading-tight lg:text-5xl">{{ __('onboarding.avoid_title') }}</h1><p class="mt-3 text-gray-400">{{ __('onboarding.avoid_hint') }}</p></div>
+                    <div><h1 class="display text-5xl leading-tight lg:text-6xl">{{ __('onboarding.avoid_title') }}</h1><p class="mt-3 text-gray-400">{{ __('onboarding.avoid_hint') }}</p></div>
                     @foreach ($avoidGroups as $slotName => $items)
                         <div>
                             <h2 class="eyebrow mb-3">{{ $slotName }}</h2>
@@ -134,7 +134,7 @@
 
                 {{-- 6. Data diri --}}
                 <section x-show="step === 6" x-cloak class="mt-3 space-y-5">
-                    <h1 class="display text-4xl leading-tight lg:text-5xl">{{ __('onboarding.body_title') }}</h1>
+                    <h1 class="display text-5xl leading-tight lg:text-6xl">{{ __('onboarding.body_title') }}</h1>
                     <div class="grid gap-4 sm:grid-cols-3">
                         <label class="block text-sm text-gray-400">{{ __('onboarding.birth_year') }}<input type="number" inputmode="numeric" name="birth_year" value="{{ old('birth_year') }}" class="field mt-1.5"></label>
                         <label class="block text-sm text-gray-400">{{ __('onboarding.height') }}<input type="number" inputmode="numeric" name="height_cm" value="{{ old('height_cm') }}" class="field mt-1.5"></label>

@@ -13,8 +13,8 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', ...defaultTheme.fontFamily.sans],
-                display: ['"Instrument Serif"', 'Georgia', 'serif'],
+                sans: ['Barlow', ...defaultTheme.fontFamily.sans],
+                display: ['"Barlow Condensed"', 'Barlow', 'Arial Narrow', 'sans-serif'],
             },
             colors: {
                 // "Obsidian": netral hangat, bukan biru-abu

@@ -4,7 +4,7 @@
     <body class="font-sans">
         <div class="min-h-screen lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             {{-- Panel merek (desktop) --}}
-            <aside class="relative hidden overflow-hidden border-r hairline lg:flex lg:flex-col lg:justify-between lg:p-14 xl:p-20">
+            <aside class="relative hidden overflow-hidden border-r hairline lg:flex lg:flex-col lg:justify-between lg:gap-12 lg:p-14 xl:p-20">
                 <div class="pointer-events-none absolute inset-0">
                     <div class="absolute -left-32 top-1/4 h-[34rem] w-[34rem] rounded-full bg-brand-400/[.12] blur-[110px]"></div>
                     <svg class="absolute -right-24 -top-24 h-[36rem] w-[36rem] text-brand-300/[.12]" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="180"/><path d="M200 20v360M20 200h360" stroke-dasharray="2 6"/></svg>
@@ -12,7 +12,7 @@
                 <a href="/" class="relative"><x-brand size="lg" /></a>
                 <div class="relative max-w-xl">
                     <p class="eyebrow">{{ __('brand.eyebrow') }}</p>
-                    <h2 class="display mt-5 text-6xl leading-[1.02] xl:text-7xl">{{ __('brand.headline_1') }} <span class="italic text-brand-200">{{ __('brand.headline_2') }}</span></h2>
+                    <h2 class="display mt-5 text-6xl leading-[.98] xl:text-7xl">{{ __('brand.headline_1') }} <span class="italic text-brand-200">{{ __('brand.headline_2') }}</span></h2>
                     <p class="mt-6 max-w-md text-lg leading-relaxed text-gray-300">{{ __('brand.sub') }}</p>
                     <ul class="mt-10 space-y-5">
                         @foreach (__('brand.points') as [$t, $d])

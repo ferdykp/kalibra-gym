@@ -20,7 +20,7 @@
                     <div class="relative lg:flex lg:items-end lg:justify-between lg:gap-10">
                         <div>
                             <p class="eyebrow">{{ __('program.home.next') }}</p>
-                            <h2 class="display mt-3 text-6xl leading-none lg:text-8xl">{{ __('program.session', ['type' => $type]) }}</h2>
+                            <h2 class="display mt-3 whitespace-nowrap text-7xl leading-none lg:text-8xl">{{ __('program.session', ['type' => $type]) }}</h2>
                             <p class="mt-4 flex gap-5 text-gray-300"><span class="num">{{ __('program.home.minutes', ['n' => $minutes]) }}</span><span>{{ __('program.home.exercises', ['n' => $count]) }}</span></p>
                         </div>
                         <div class="mt-7 lg:mt-0 lg:w-72 lg:shrink-0">
@@ -68,7 +68,7 @@
                 @php $phase = __('program.phases')[$journey['phase']]; $pct = $journey['phase_total'] ? round($journey['in_phase'] / $journey['phase_total'] * 100) : 100; @endphp
                 <section class="card card-pad">
                     <p class="eyebrow">{{ __('program.home.journey') }}</p>
-                    <h2 class="display mt-3 text-3xl leading-tight">{{ $phase[0] }}</h2>
+                    <h2 class="display mt-3 text-4xl leading-tight">{{ $phase[0] }}</h2>
                     <p class="num mt-1 text-xs uppercase tracking-widest text-gray-500">Fase {{ $journey['phase'] }} / 4</p>
                     <p class="mt-3 text-sm leading-relaxed text-gray-400">{{ $phase[1] }}</p>
                     <div class="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-gradient-to-r from-brand-200 to-brand-400" style="width: {{ $pct }}%"></div></div>

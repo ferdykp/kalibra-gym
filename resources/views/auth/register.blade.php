@@ -1,5 +1,5 @@
 <x-guest-layout :title="__('Register')">
-    <h1 class="display text-4xl lg:text-5xl">{{ __('authui.register_title') }}</h1>
+    <h1 class="display text-5xl lg:text-6xl">{{ __('authui.register_title') }}</h1>
     <p class="mt-3 text-gray-400">{{ __('authui.register_sub') }}</p>
 
     <form method="POST" action="{{ route('register') }}" class="mt-8 space-y-5">

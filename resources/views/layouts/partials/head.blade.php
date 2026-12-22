@@ -6,7 +6,7 @@
 <title>{{ isset($title) && $title ? $title.' · ' : '' }}{{ config('app.name') }}</title>
 
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-<link href="https://fonts.bunny.net/css?family=inter:400,500,600,700|instrument-serif:400,400i&display=swap" rel="stylesheet" />
+<link href="https://fonts.bunny.net/css?family=barlow:400,500,600,700|barlow-condensed:600,700,800,800i&display=swap" rel="stylesheet" />
 
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/icon-192.png">

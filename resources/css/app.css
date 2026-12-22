@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-    html { color-scheme: dark; -webkit-tap-highlight-color: transparent; font-feature-settings: 'cv11', 'ss01'; }
+    html { color-scheme: dark; -webkit-tap-highlight-color: transparent; font-size: 105%; }
     body {
         @apply bg-gray-950 text-gray-100 antialiased;
         background-image:
@@ -25,7 +25,7 @@
     .hairline { @apply border-white/[.07]; }
 
     /* Tombol */
-    .btn { @apply inline-flex min-h-[48px] select-none items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold tracking-wide transition duration-150 active:scale-[.985] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 disabled:cursor-not-allowed disabled:opacity-40; }
+    .btn { @apply inline-flex min-h-[48px] select-none items-center justify-center gap-2 rounded-xl px-5 text-[15px] font-semibold uppercase tracking-[.06em] transition duration-150 active:scale-[.985] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 disabled:cursor-not-allowed disabled:opacity-40; }
     .btn-primary { @apply btn bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950 shadow-glow hover:from-brand-100 hover:to-brand-300; }
     .btn-ghost { @apply btn border border-white/10 bg-white/[.04] text-gray-100 hover:bg-white/[.09]; }
     .btn-quiet { @apply btn min-h-[40px] px-3 text-gray-300 hover:bg-white/[.06] hover:text-gray-50; }
@@ -33,7 +33,7 @@
     /* Chip & badge */
     .chip { @apply inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/10 bg-white/[.04] px-4 text-sm text-gray-300 transition hover:bg-white/[.09] hover:text-gray-50; }
     .chip-active { @apply border-brand-300/50 bg-brand-300/15 text-brand-100; }
-    .badge { @apply inline-flex items-center rounded-full border border-brand-300/25 bg-brand-300/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-brand-200; }
+    .badge { @apply inline-flex items-center rounded-full border border-brand-300/25 bg-brand-300/10 px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-[.12em] text-brand-200; }
     .badge-muted { @apply inline-flex items-center rounded-full bg-white/[.06] px-2.5 py-0.5 text-[11px] font-medium text-gray-300; }
 
     /* Form */
@@ -41,9 +41,12 @@
     select.field { @apply bg-gray-900; }
 
     /* Tipografi */
-    .display { @apply font-display font-normal tracking-tight; }
-    .num { font-variant-numeric: tabular-nums; @apply font-semibold tracking-tight; }
-    .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.2em] text-brand-300; }
+    /* Judul atletis: condensed, kapital, miring untuk penekanan */
+    .display { @apply font-display font-bold uppercase leading-[.95] tracking-[.015em]; }
+    .display-case { @apply font-display font-semibold normal-case leading-tight tracking-[.005em]; }
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; @apply font-semibold; }
+    .display .italic, .display.italic { @apply font-extrabold; }
+    .eyebrow { @apply font-display text-[13px] font-semibold uppercase tracking-[.22em] text-brand-300; }
     .term { @apply cursor-pointer border-b border-dashed border-brand-300/70 text-inherit; }
     .prose-id li { @apply mb-2; }
 

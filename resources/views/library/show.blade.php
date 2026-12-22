@@ -75,7 +75,7 @@
         <div x-show="term" x-cloak x-transition.opacity class="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-sm sm:items-center" @click.self="term = null">
             <div class="card w-full max-w-md rounded-b-none p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:rounded-2xl sm:pb-6" role="dialog" aria-modal="true">
                 <p class="eyebrow" x-text="term?.term"></p>
-                <p class="display mt-3 text-2xl leading-snug" x-text="term?.definition"></p>
+                <p class="display-case mt-3 text-3xl leading-snug" x-text="term?.definition"></p>
                 <button type="button" class="btn-primary mt-6 w-full" @click="term = null">{{ __('library.close') }}</button>
             </div>
         </div>

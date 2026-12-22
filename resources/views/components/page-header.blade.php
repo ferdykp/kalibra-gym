@@ -8,7 +8,7 @@
         @endif
         <div class="min-w-0">
             @if ($eyebrow)<p class="eyebrow">{{ $eyebrow }}</p>@endif
-            <h1 class="display truncate text-3xl leading-tight lg:text-5xl">{{ $title }}</h1>
+            <h1 class="display truncate text-4xl leading-tight lg:text-6xl">{{ $title }}</h1>
         </div>
     </div>
     @isset($actions)<div class="flex shrink-0 items-center gap-2">{{ $actions }}</div>@endisset

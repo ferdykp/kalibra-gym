@@ -1,5 +1,5 @@
 <x-guest-layout :title="__('authui.verify_title')">
-    <h1 class="display text-4xl">{{ __('authui.verify_title') }}</h1>
+    <h1 class="display text-5xl">{{ __('authui.verify_title') }}</h1>
     <p class="mt-3 leading-relaxed text-gray-400">{{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}</p>
 
     @if (session('status') == 'verification-link-sent')

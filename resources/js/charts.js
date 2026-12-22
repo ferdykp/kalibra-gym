@@ -5,7 +5,7 @@ const colors = { brand: '#D2A95A', grid: 'rgba(255,255,255,.06)', text: '#8F897D
 async function loadChart() {
     const { Chart } = await import('chart.js/auto');
     Chart.defaults.color = colors.text;
-    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+    Chart.defaults.font.family = 'Barlow, system-ui, sans-serif';
     return Chart;
 }
 
