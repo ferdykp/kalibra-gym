@@ -32,13 +32,28 @@ export function registerCharts(Alpine) {
         },
     }));
 
-    Alpine.data('lineChart', (labels, values, title) => ({
+    Alpine.data('volumeChart', (weeks, label) => ({
+        async init() {
+            const Chart = await loadChart();
+            new Chart(this.$refs.canvas, {
+                type: 'bar',
+                data: { labels: weeks.map((w) => w.label), datasets: [{ label, data: weeks.map((w) => w.volume), backgroundColor: colors.brand, borderRadius: 6 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: scales() },
+            });
+        },
+    }));
+
+    Alpine.data('lineChart', (labels, values, title, links = []) => ({
         async init() {
             const Chart = await loadChart();
             new Chart(this.$refs.canvas, {
                 type: 'line',
                 data: { labels, datasets: [{ label: title, data: values, borderColor: colors.brand, backgroundColor: 'rgba(210,169,90,.14)', fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: colors.brand }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: scales({ beginAtZero: false }) },
+                options: {
+                    responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: scales({ beginAtZero: false }),
+                    onClick: (_e, els) => { const i = els[0]?.index; if (i !== undefined && links[i]) window.location.assign(links[i]); },
+                    onHover: (e, els) => { e.native.target.style.cursor = els.length && links.length ? 'pointer' : 'default'; },
+                },
             });
         },
     }));

@@ -6,7 +6,15 @@
 
     <div class="mt-8 grid gap-6 lg:grid-cols-3">
         <section class="card card-pad lg:col-span-2">
-            <div class="h-60 lg:h-80" x-data="lineChart(@js($detail['labels']), @js($detail['values']), @js($detail['weighted'] ? __('progress.chart_weight') : __('progress.chart_reps')))"><canvas x-ref="canvas" role="img" aria-label="{{ $detail['weighted'] ? __('progress.chart_weight') : __('progress.chart_reps') }}"></canvas></div>
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs text-gray-500">{{ __('progress.chart_tap') }}</p>
+                <div class="flex gap-1.5">
+                    @foreach (['4' => __('progress.range_4'), '12' => __('progress.range_12'), 'all' => __('progress.range_all')] as $key => $label)
+                        <a href="{{ request()->fullUrlWithQuery(['range' => $key === 'all' ? null : $key]) }}" class="chip !min-h-[32px] !px-3 text-xs {{ (string) ($range ?? 'all') === $key ? 'chip-active' : '' }}">{{ $label }}</a>
+                    @endforeach
+                </div>
+            </div>
+            <div class="h-60 lg:h-80" x-data="lineChart(@js($detail['labels']), @js($detail['values']), @js($detail['weighted'] ? __('progress.chart_weight') : __('progress.chart_reps')), @js(array_map(fn ($u) => route('progress.session', $u), $detail['uuids'])))"><canvas x-ref="canvas" role="img" aria-label="{{ $detail['weighted'] ? __('progress.chart_weight') : __('progress.chart_reps') }}"></canvas></div>
         </section>
         <div class="space-y-6">
             @if ($detail['pr'])

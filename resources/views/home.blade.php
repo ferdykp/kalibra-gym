@@ -98,6 +98,12 @@
 
             {{-- Kolom samping --}}
             <div class="space-y-6">
+                <section x-data="installHint" x-show="show" x-cloak class="card card-pad !border-brand-300/30">
+                    <div class="flex items-start justify-between gap-3"><p class="eyebrow">{{ __('program.install.title') }}</p><button type="button" class="text-gray-500 hover:text-gray-300" @click="dismiss()" aria-label="{{ __('program.close') }}">✕</button></div>
+                    <p class="mt-2 text-sm leading-relaxed text-gray-300">{{ __('program.install.body') }}</p>
+                    <button x-show="canPrompt" type="button" class="btn-primary mt-4 w-full" @click="install()">{{ __('program.install.cta') }}</button>
+                    <p x-show="!canPrompt && ios" class="mt-3 text-sm text-gray-400">{{ __('program.install.ios') }}</p>
+                </section>
                 @php $phase = __('program.phases')[$journey['phase']]; $pct = $journey['phase_total'] ? round($journey['in_phase'] / $journey['phase_total'] * 100) : 100; @endphp
                 <section class="card card-pad">
                     <p class="eyebrow">{{ __('program.home.journey') }}</p>

@@ -6,6 +6,7 @@ namespace App\Domain\Training\Queries;
 
 use App\Domain\Program\Actions\SwapExercise;
 use App\Domain\Program\Queries\WeekSchedule;
+use App\Models\Achievement;
 use App\Models\Adjustment;
 use App\Models\Exercise;
 use App\Models\Program;
@@ -104,6 +105,8 @@ final class SessionSnapshot
             'doms_tip' => $program->counted_sessions <= 2 ? __('reasons.doms_tip') : null,
             'phase_advanced' => $program->graduated_at === null ? null : ['graduated' => true],
             'next' => $this->next($program),
+            'achievements' => Achievement::where('workout_session_id', $s->id)->pluck('code')
+                ->map(fn (string $c) => ['code' => $c, 'title' => __("progress.achievements.{$c}.0"), 'desc' => __("progress.achievements.{$c}.1")])->values()->all(),
             'comparisons' => $this->comparisons($s, $names),
         ];
     }

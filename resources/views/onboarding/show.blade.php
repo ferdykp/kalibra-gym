@@ -2,8 +2,8 @@
     <x-slot name="hideNav">1</x-slot>
 
     @php
-        $steps = 6;
-        $startStep = session('equipment_error') ? 5 : 1;
+        $steps = 4;
+        $startStep = session('equipment_error') ? 4 : 1;
         $stepNames = __('onboarding.steps');
     @endphp
 
@@ -14,7 +14,8 @@
               equipment: @js(array_map('intval', old('equipment', []))), avoid: @js(array_map('intval', old('avoid', []))),
               common: @js($commonIds),
               toggle(list, id) { const i = this[list].indexOf(id); i === -1 ? this[list].push(id) : this[list].splice(i, 1) },
-              can() { return [null, true, !!this.goal, this.trainingDays.length >= 2, this.minutes > 0, this.equipment.length > 0, true][this.step] },
+              can() { return [null, true, !!this.goal, this.trainingDays.length >= 2 && this.minutes > 0, this.equipment.length > 0][this.step] },
+              place: @js(old('equipment') ? 'custom' : null),
               trainingDays: @js(array_map('intval', old('training_days', []))), requestedDays: @js((int) old('days', 0)), capped: false,
               toggleDay(d) { const i = this.trainingDays.indexOf(d); if (i !== -1) { this.trainingDays.splice(i, 1); this.capped = false; return } if (this.trainingDays.length >= 3) { this.capped = true; this.requestedDays = Math.max(this.requestedDays, this.trainingDays.length + 1); return } this.trainingDays.push(d); this.trainingDays.sort() },
               height: @js(old('height_cm')), weight: @js(old('weight_kg')),
@@ -100,9 +101,9 @@
                     </div>
                 </section>
 
-                {{-- 2. Hari per minggu --}}
-                <section x-show="step === 3" x-cloak class="space-y-4">
-                    <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.days_title') }}</h1>
+                {{-- 3. Jadwal: hari latihan + durasi dalam satu layar --}}
+                <section x-show="step === 3" x-cloak class="space-y-4 [@media(max-height:760px)]:space-y-3">
+                    <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.schedule_title') }}</h1>
                     <p class="text-sm text-gray-400 [@media(max-height:700px)]:hidden">{{ __('onboarding.days_pick_hint') }}</p>
                     <input type="hidden" name="days" :value="Math.max(trainingDays.length, requestedDays)">
                     <template x-for="d in trainingDays" :key="d"><input type="hidden" name="training_days[]" :value="d"></template>
@@ -116,24 +117,26 @@
                     </div>
                     <p class="num text-sm text-gray-300" x-show="trainingDays.length" x-text="@js(__('onboarding.days_count')).replace(':n', trainingDays.length)"></p>
                     <p x-show="capped" x-cloak class="card card-pad text-sm leading-relaxed text-gray-300">{{ __('onboarding.days_capped') }}</p>
-                </section>
-
-                {{-- 3. Durasi --}}
-                <section x-show="step === 4" x-cloak class="space-y-4">
-                    <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.minutes_title') }}</h1>
-                    <input type="hidden" name="minutes" :value="minutes">
-                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                        @foreach ([30, 45, 60, 75, 90] as $m)
-                            <button type="button" @click="minutes = {{ $m }}" class="card card-hover min-h-[88px] font-semibold" :class="minutes === {{ $m }} && '!border-brand-300/70 !from-brand-300/[.14] text-brand-100'"><span class="display text-5xl">{{ $m }}</span> <span class="block text-xs text-gray-400">menit</span></button>
-                        @endforeach
+                    <div>
+                        <p class="mb-2 text-sm text-gray-400">{{ __('onboarding.minutes_title') }}</p>
+                        <input type="hidden" name="minutes" :value="minutes">
+                        <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+                            @foreach ([30, 45, 60, 75, 90] as $m)
+                                <button type="button" @click="minutes = {{ $m }}" :aria-pressed="minutes === {{ $m }}" class="card card-hover flex min-h-[64px] flex-col items-center justify-center !rounded-xl px-0 [@media(max-height:700px)]:!min-h-[52px]" :class="minutes === {{ $m }} && '!border-brand-300/70 !from-brand-300/[.16] text-brand-100'"><span class="display num text-2xl">{{ $m }}</span><span class="text-[11px] text-gray-400">menit</span></button>
+                            @endforeach
+                        </div>
                     </div>
                 </section>
 
-                {{-- 4. Equipment: tab per kelompok supaya muat satu layar --}}
-                <section x-show="step === 5" x-cloak class="space-y-3 [@media(max-height:700px)]:space-y-2">
+                {{-- 4. Tempat latihan: preset "Gym biasa" atau pilih sendiri (tab per kelompok) --}}
+                <section x-show="step === 4" x-cloak class="space-y-3 [@media(max-height:700px)]:space-y-2">
                     <h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.equipment_title') }}</h1>
-                    <button type="button" class="btn-ghost !min-h-[40px] w-full sm:w-auto" @click="equipment = [...common]">{{ __('onboarding.equipment_common') }}</button>
-                    <div class="flex flex-wrap gap-1.5" role="tablist">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" @click="place = 'gym'; equipment = [...common]" :aria-pressed="place === 'gym'" class="card card-hover flex min-h-[72px] flex-col justify-center gap-0.5 p-4 text-left [@media(max-height:700px)]:!min-h-[56px] [@media(max-height:700px)]:!py-2" :class="place === 'gym' && '!border-brand-300/70 !from-brand-300/[.14]'"><span class="font-semibold">{{ __('onboarding.place_gym') }}</span><span class="text-xs text-gray-400">{{ __('onboarding.place_gym_hint') }}</span></button>
+                        <button type="button" @click="place = 'custom'" :aria-pressed="place === 'custom'" class="card card-hover flex min-h-[72px] flex-col justify-center gap-0.5 p-4 text-left [@media(max-height:700px)]:!min-h-[56px] [@media(max-height:700px)]:!py-2" :class="place === 'custom' && '!border-brand-300/70 !from-brand-300/[.14]'"><span class="font-semibold">{{ __('onboarding.place_custom') }}</span><span class="text-xs text-gray-400">{{ __('onboarding.place_custom_hint') }}</span></button>
+                    </div>
+                    <p x-show="place === 'gym'" x-cloak class="text-sm text-gray-400" x-text="@js(__('onboarding.place_gym_selected')).replace(':n', equipment.length)"></p>
+                    <div x-show="place === 'custom'" x-cloak class="flex flex-wrap gap-1.5" role="tablist">
                         @foreach ($equipment as $group => $items)
                             <button type="button" role="tab" @click="eqTab = '{{ $group }}'" :aria-selected="eqTab === '{{ $group }}'" class="chip !min-h-[38px] !px-3.5 text-[13px] sm:text-sm [@media(max-height:700px)]:!min-h-[32px] [@media(max-height:700px)]:!px-3" :class="eqTab === '{{ $group }}' && 'chip-active'">
                                 {{ __('onboarding.equipment_groups')[$group] ?? $group }}
@@ -142,38 +145,13 @@
                         @endforeach
                     </div>
                     @foreach ($equipment as $group => $items)
-                        <div x-show="eqTab === '{{ $group }}'" x-cloak class="flex flex-wrap gap-1.5 sm:gap-2">
+                        <div x-show="place === 'custom' && eqTab === '{{ $group }}'" x-cloak class="flex flex-wrap gap-1.5 sm:gap-2">
                             @foreach ($items as $item)
                                 <button type="button" @click="toggle('equipment', {{ $item->id }})" class="chip !min-h-[40px] !px-3.5 text-[13px] sm:text-sm [@media(max-height:700px)]:!min-h-[32px]" :class="equipment.includes({{ $item->id }}) && 'chip-active'" :aria-pressed="equipment.includes({{ $item->id }})">{{ $item->name_id }}</button>
                             @endforeach
                         </div>
                     @endforeach
                     <template x-for="id in equipment" :key="id"><input type="hidden" name="equipment[]" :value="id"></template>
-                </section>
-
-                {{-- 5. Hindari: tab per pola gerakan --}}
-                <section x-show="step === 6" x-cloak class="space-y-3 [@media(max-height:700px)]:space-y-2">
-                    <div><h1 class="display text-4xl leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:!text-3xl [@media(max-height:700px)]:!text-2xl">{{ __('onboarding.avoid_title') }}</h1><p class="mt-2 text-sm text-gray-400 [@media(max-height:760px)]:hidden">{{ __('onboarding.avoid_hint') }}</p></div>
-                    <div class="flex flex-wrap gap-1.5" role="tablist">
-                        <button type="button" @click="avoid = []" :aria-pressed="avoid.length === 0" class="chip !min-h-[38px] !px-3.5 text-[13px] sm:text-sm [@media(max-height:700px)]:!min-h-[32px] [@media(max-height:700px)]:!px-3" :class="avoid.length === 0 && 'chip-active'">
-                            <svg x-show="avoid.length === 0" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7.7 13.3 4.4 10l-1.1 1.1 4.4 4.4 9-9-1.1-1.1z"/></svg>
-                            {{ __('onboarding.avoid_none') }}
-                        </button>
-                        @foreach ($avoidGroups as $key => $items)
-                            <button type="button" role="tab" @click="avTab = '{{ $key }}'" :aria-selected="avTab === '{{ $key }}'" class="chip !min-h-[38px] !px-3.5 text-[13px] sm:text-sm [@media(max-height:700px)]:!min-h-[32px] [@media(max-height:700px)]:!px-3" :class="avTab === '{{ $key }}' && 'chip-active'">
-                                {{ __('onboarding.avoid_groups')[$key] }}
-                                <span class="num rounded-full bg-white/10 px-1.5 text-[11px]" x-show="count('avoid', @js(collect($items)->pluck('id')->all())) > 0" x-text="count('avoid', @js(collect($items)->pluck('id')->all()))"></span>
-                            </button>
-                        @endforeach
-                    </div>
-                    @foreach ($avoidGroups as $key => $items)
-                        <div x-show="avTab === '{{ $key }}'" x-cloak class="flex flex-wrap gap-1.5 sm:gap-2">
-                            @foreach ($items as $it)
-                                <button type="button" @click="toggle('avoid', {{ $it['id'] }})" class="chip !min-h-[40px] !px-3.5 text-[13px] sm:text-sm [@media(max-height:700px)]:!min-h-[32px]" :class="avoid.includes({{ $it['id'] }}) && 'chip-active'" :aria-pressed="avoid.includes({{ $it['id'] }})">{{ $it['name'] }}</button>
-                            @endforeach
-                        </div>
-                    @endforeach
-                    <template x-for="id in avoid" :key="id"><input type="hidden" name="avoid[]" :value="id"></template>
                 </section>
 
             </div>

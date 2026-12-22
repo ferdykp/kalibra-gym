@@ -26,6 +26,28 @@
             </section>
         </div>
 
+        <section class="card card-pad mt-6">
+            <p class="eyebrow">{{ __('progress.volume') }}</p>
+            <p class="mt-1 text-sm text-gray-400">{{ __('progress.volume_hint') }}</p>
+            <div class="relative mt-5 h-52" x-data="volumeChart(@js($volume), @js(__('progress.volume')))"><canvas x-ref="canvas" role="img" aria-label="{{ __('progress.volume') }}"></canvas></div>
+        </section>
+
+        <section class="mt-10">
+            <h2 class="eyebrow mb-3">{{ __('progress.achievements_title') }}</h2>
+            <ul class="grid grid-cols-3 gap-2.5 sm:grid-cols-5 xl:grid-cols-9">
+                @foreach (\App\Domain\Progress\Actions\AwardAchievements::CODES as $code)
+                    @php $got = isset($achievements[$code]); [$title, $desc] = __("progress.achievements.{$code}"); @endphp
+                    <li class="card flex flex-col items-center gap-2 p-3 text-center {{ $got ? '!border-brand-300/40' : 'opacity-45' }}" title="{{ $desc }}">
+                        <span class="grid h-11 w-11 place-items-center rounded-full {{ $got ? 'bg-gradient-to-b from-brand-200 to-brand-400 text-gray-950 shadow-glow' : 'border border-white/15 text-gray-500' }}">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+                        </span>
+                        <span class="text-xs font-semibold leading-tight">{{ $title }}</span>
+                        <span class="text-[10px] text-gray-500">{{ $got ? \Carbon\Carbon::parse($achievements[$code])->translatedFormat('j M') : __('progress.locked') }}</span>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+
         <div class="mt-10 grid gap-8 lg:grid-cols-2">
             <section>
                 <h2 class="eyebrow mb-3">{{ __('progress.exercises') }}</h2>

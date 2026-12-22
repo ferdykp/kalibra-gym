@@ -11,7 +11,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\OnboardingRequest;
 use App\Models\Equipment;
 use App\Models\MovementSlot;
-use App\Models\SlotCandidate;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -40,18 +39,9 @@ final class OnboardingController extends Controller
             return redirect()->route('dashboard');
         }
 
-        $groupOf = ['knee_dominant' => 'legs', 'hip_light' => 'legs', 'hinge' => 'legs', 'leg_secondary' => 'legs',
-            'horizontal_push' => 'push', 'vertical_push' => 'push', 'vertical_pull' => 'pull', 'horizontal_pull' => 'pull',
-            'core' => 'core', 'accessory' => 'core'];
-        $avoid = SlotCandidate::with(['exercise', 'slot'])->get()->filter(fn ($c) => isset($groupOf[$c->slot->pattern]))
-            ->groupBy(fn ($c) => $groupOf[$c->slot->pattern])
-            ->map(fn ($g) => $g->map(fn ($c) => ['id' => $c->exercise_id, 'name' => $c->exercise->displayName()])->unique('id')->sortBy('name')->values());
-        $avoid = collect(['legs', 'push', 'pull', 'core'])->mapWithKeys(fn ($k) => [$k => $avoid[$k] ?? collect()])->all();
-
         return view('onboarding.show', [
             'equipment' => Equipment::orderBy('sort')->get()->groupBy('group'),
             'commonIds' => Equipment::where('default_common', true)->pluck('id'),
-            'avoidGroups' => $avoid,
         ]);
     }
 

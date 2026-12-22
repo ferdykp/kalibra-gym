@@ -37,6 +37,12 @@ class User extends Authenticatable
         return $this->hasMany(UserExercisePreference::class);
     }
 
+    /** @return HasMany<Achievement, $this> */
+    public function achievements(): HasMany
+    {
+        return $this->hasMany(Achievement::class);
+    }
+
     /** @return HasMany<ExerciseNote, $this> */
     public function exerciseNotes(): HasMany
     {

@@ -139,7 +139,8 @@ describe('sessionApp', () => {
         app.calibManualSave();
         app.calibContinue();
         app.completeSet();
-        expect(app.sheet).toBe('reserve');
+        expect(app.sheet).toBeNull();
+        expect(app.pending).not.toBeNull(); // pertanyaan tampil di kartu set, bukan sheet
         app.answerReserve('2_3');
         expect(app.sets).toHaveLength(1);
         expect(app.rest.total).toBe(90);

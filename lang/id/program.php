@@ -121,4 +121,10 @@ return [
         'bodyweight_upgrade' => 'Kamu sudah mencapai batas atas repetisi di 2 sesi berturut-turut. Variasi yang lebih sulit menjaga latihan tetap efektif.',
         'frequency_down' => 'Dua minggu terakhir sesi yang selesai kurang dari 60% rencana. Jadwal yang lebih ringan lebih mudah dijaga daripada jadwal padat yang sering terlewat.',
     ],
+    'install' => [
+        'title' => 'Pasang Kalibra',
+        'body' => 'Buka langsung dari layar utama HP seperti aplikasi biasa, dan tetap bisa mencatat saat sinyal di gym hilang.',
+        'cta' => 'Pasang aplikasi',
+        'ios' => 'Di Safari: ketuk ikon Bagikan, lalu pilih "Tambahkan ke Layar Utama".',
+    ],
 ];

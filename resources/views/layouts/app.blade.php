@@ -3,10 +3,10 @@
     $items = [
         ['dashboard', 'nav.home', 'M3 11.5 12 4l9 7.5M5.5 10v9.5h4.5v-5h4v5h4.5V10'],
         ['program', 'nav.program', 'M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01'],
-        ['library', 'nav.library', 'M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13.5a2 2 0 0 0-2-2H4V5.5Zm16 0A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13.5a2 2 0 0 1 2-2h6V5.5Z'],
         ['progress', 'nav.progress', 'M4 19.5V5M4 19.5h16M8 15l3.5-4.5 3 2.5L19 7'],
         ['profile.edit', 'nav.profile', 'M12 12.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8a7.5 7.5 0 0 1 15 0'],
     ];
+    $library = ['library', 'nav.library', 'M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13.5a2 2 0 0 0-2-2H4V5.5Zm16 0A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13.5a2 2 0 0 1 2-2h6V5.5Z'];
     $isActive = fn ($route) => request()->routeIs($route === 'dashboard' ? 'dashboard' : explode('.', $route)[0].'*');
 @endphp
 <!DOCTYPE html>
@@ -26,6 +26,11 @@
                             {{ __($label) }}
                         </a>
                     @endforeach
+                    <p class="px-3.5 pb-1 pt-6 text-[11px] font-semibold uppercase tracking-[.2em] text-gray-500">{{ __('nav.learn') }}</p>
+                    <a href="{{ route('library') }}" class="nav-link {{ $isActive('library') ? 'nav-link-active' : '' }}">
+                        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $library[2] }}"/></svg>
+                        {{ __('nav.library') }}
+                    </a>
                 </nav>
                 <div class="mt-auto">
                     <div class="rule-gold mb-5"></div>
@@ -44,6 +49,9 @@
                         <div class="min-w-0 flex-1">
                             @isset($header){{ $header }}@endisset
                         </div>
+                        <a href="{{ route('library') }}" class="chip h-10 w-10 shrink-0 justify-center px-0 lg:hidden {{ $isActive('library') ? 'chip-active' : '' }}" aria-label="{{ __('nav.library') }}">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+                        </a>
                     </div>
                 </header>
 
@@ -54,7 +62,7 @@
 
             {{-- Navigasi bawah: HP dan tablet --}}
             <nav class="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Navigasi utama">
-                <ul class="mx-auto grid max-w-xl grid-cols-5">
+                <ul class="mx-auto grid max-w-xl grid-cols-4">
                     @foreach ($items as [$route, $label, $icon])
                         @php $active = $isActive($route); @endphp
                         <li>

@@ -58,6 +58,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/equipment/apply', [ProfileSettingsController::class, 'applyEquipment'])->name('profile.equipment.apply');
     Route::patch('/profile/avoid', [ProfileSettingsController::class, 'avoid'])->name('profile.avoid');
     Route::patch('/profile/body', [ProfileSettingsController::class, 'body'])->name('profile.body');
+    Route::get('/profile/export', [ProfileSettingsController::class, 'export'])->name('profile.export');
+    Route::post('/profile/restart', [ProfileSettingsController::class, 'restart'])->name('profile.restart');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });

@@ -1,6 +1,6 @@
 import { decide, roundDown } from './calibration.js';
 import { createApi } from './api.js';
-import { draftFor, exerciseFinished, firstOpenIndex, isCardio, isOpen, isWeighted, needsCalibration, nextSetNo, stepValue, unloggedSets, warmupWeight, workingSets } from './model.js';
+import { workingWeight, draftFor, exerciseFinished, firstOpenIndex, isCardio, isOpen, isWeighted, needsCalibration, nextSetNo, stepValue, unloggedSets, warmupWeight, workingSets } from './model.js';
 import { defaultStore } from './persist.js';
 import { platesPerSide } from './plates.js';
 import { OpQueue, uuid } from './queue.js';
@@ -314,7 +314,7 @@ export function createSessionApp(cfg, deps = {}) {
                 weight_kg: this.isWeighted ? this.draft.weight : null, reps: this.draft.reps,
                 reserve: existing?.reserve ?? null, technique_flag: false, discomfort: 'none',
             };
-            this.sheet = 'reserve';
+            this.sheet = null; // jawaban ditanyakan langsung di kartu set, bukan sheet yang menutupi layar
         },
 
         /** Edit set yang sudah dicatat: angka dimuat ke kartu set, lalu "Simpan perubahan" (jawaban lama dipertahankan). */
@@ -334,6 +334,15 @@ export function createSessionApp(cfg, deps = {}) {
         },
         cancelEdit() { this.editing = null; this.prepareDraft(); },
 
+        cancelPending() { this.pending = null; this.sheet = null; },
+        /** Set yang masih akan datang (setelah set aktif), untuk pil abu-abu ala daftar set. */
+        get upcoming() {
+            const ex = this.ex;
+            if (!ex || isCardio(ex)) return [];
+            const out = [];
+            for (let n = this.draft.set_no + 1; n <= ex.sets_planned; n++) out.push({ set_no: n, reps: ex.target_reps[n - 1] ?? ex.rep_min, weight: workingWeight(ex) });
+            return out;
+        },
         toggleTechnique() { this.pending.technique_flag = !this.pending.technique_flag; },
 
         answerReserve(reserve) {

@@ -354,3 +354,4 @@ Volume per pengguna kecil (< 50 sesi × < 30 set dalam 12 minggu), jadi tidak pe
 - `programs.phase_announced` (tinyint, default 1): fase terakhir yang sudah diumumkan ke pengguna (kartu "naik fase" di Beranda). `programs.graduation_seen_at` (timestamp null): layar kelulusan sudah dilihat (STR-07).
 - `user_profiles.training_days` (json null): hari latihan pilihan pengguna, ISO 1=Senin … 7=Minggu. Hanya untuk tampilan jadwal.
 - `exercise_notes` (Des 2026): `user_id` FK cascade, `exercise_id` FK cascade, `note` varchar(280), unique(`user_id`, `exercise_id`). Catatan pribadi per exercise, tetap ada walau program berganti.
+- `achievements` (Des 2026): `user_id` FK cascade, `code` varchar(40), `workout_session_id` FK null (nullOnDelete), `created_at`; unique(`user_id`, `code`). Kode: first_session, perfect_week, sessions_10, first_pr, phase_2, prs_5, sessions_25, phase_3, graduated.

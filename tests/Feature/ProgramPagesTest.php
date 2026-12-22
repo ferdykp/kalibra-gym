@@ -75,12 +75,13 @@ test('atur step', function () {
     expect($pe->fresh()->step_kg)->toBe(2.5);
 });
 
-test('onboarding menampilkan data diri dulu, lalu tujuan, dan opsi "Tidak ada yang dihindari"', function () {
+test('onboarding 4 layar: data diri, tujuan, jadwal, tempat latihan', function () {
     $fresh = User::factory()->create();
     $this->actingAs($fresh)->post('/disclaimer');
     $this->actingAs($fresh->fresh())->get('/onboarding')->assertOk()
-        ->assertSeeInOrder(['Data diri', 'Tujuan', 'Hari latihan', 'Durasi', 'Equipment', 'Gerakan dihindari'])
-        ->assertSee('Tidak ada yang dihindari')->assertSee('BMI hanya perkiraan kasar');
+        ->assertSeeInOrder(['Data diri', 'Tujuan', 'Jadwal', 'Tempat latihan'])
+        ->assertSee('Gym biasa')->assertSee('BMI hanya perkiraan kasar')->assertDontSee('Gerakan dihindari');
+    $this->get('/profile')->assertSee('Tidak ada yang dihindari');
 });
 
 test('onboarding menyimpan hari latihan dan Beranda menampilkan jadwal minggu ini', function () {

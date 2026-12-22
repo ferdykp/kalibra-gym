@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Training\Actions;
 
 use App\Domain\Program\Actions\SwapExercise;
+use App\Domain\Progress\Actions\AwardAchievements;
 use App\Domain\Training\Data\Decision;
 use App\Domain\Training\Data\LoggedSet;
 use App\Domain\Training\Data\ReasonCode;
@@ -28,6 +29,7 @@ final class EvaluateSession
         private AdjustmentEngine $adjustment,
         private SwapExercise $swap,
         private AdvancePhase $advance,
+        private AwardAchievements $achievements,
     ) {}
 
     public function handle(WorkoutSession $session): WorkoutSession
@@ -49,6 +51,7 @@ final class EvaluateSession
 
             $session->update(['evaluated_at' => now()]);
             $this->advance->handle($session->program()->firstOrFail());
+            $this->achievements->handle($session->user()->firstOrFail(), $session);
 
             return $session->refresh();
         });

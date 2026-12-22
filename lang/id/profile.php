@@ -25,6 +25,13 @@ return [
     'account' => 'Akun',
     'save' => 'Simpan',
     'logout' => 'Keluar',
+    'data' => 'Data & program',
+    'export' => 'Unduh data saya',
+    'export_hint' => 'Semua profil, program, sesi, set, dan catatanmu dalam satu berkas JSON.',
+    'restart' => 'Ulang program dari awal',
+    'restart_hint' => 'Program sekarang diarsipkan (riwayat tetap ada di Progres) dan program baru fase 1 dibuat dari profilmu. Beban akan dicari ulang.',
+    'restart_confirm' => 'Masukkan password untuk mengulang program.',
+    'restart_failed' => 'Program baru tidak bisa disusun dengan alat yang dipilih. Tambahkan alat dulu.',
     'days_hint' => 'Jumlah hari menentukan frekuensi. Mengubah ke 2 hari menghitung ulang batas fase.',
     'tz' => ['Asia/Jakarta' => 'WIB (Jakarta)', 'Asia/Makassar' => 'WITA (Makassar)', 'Asia/Jayapura' => 'WIT (Jayapura)'],
 ];

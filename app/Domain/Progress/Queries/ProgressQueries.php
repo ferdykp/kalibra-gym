@@ -6,6 +6,7 @@ namespace App\Domain\Progress\Queries;
 
 use App\Models\Program;
 use App\Models\SessionExercise;
+use App\Models\SetLog;
 use App\Models\User;
 use App\Models\WorkoutSession;
 use Carbon\CarbonImmutable;
@@ -52,11 +53,15 @@ final class ProgressQueries
     /**
      * Grafik beban (atau repetisi tertinggi) per sesi + set sesi terakhir + PR.
      *
-     * @return array{name: string, weighted: bool, labels: list<string>, values: list<float|int|null>, pr: ?float, last_sets: list<array{set_no: int, weight: ?float, reps: ?int, reserve: ?string}>, last_date: ?string, summary_key: string, summary: array<string, mixed>}|null
+     * @return array{name: string, weighted: bool, uuids: list<string>, labels: list<string>, values: list<float|int|null>, pr: ?float, last_sets: list<array{set_no: int, weight: ?float, reps: ?int, reserve: ?string}>, last_date: ?string, summary_key: string, summary: array<string, mixed>}|null
      */
-    public function exerciseDetail(User $user, int $exerciseId): ?array
+    public function exerciseDetail(User $user, int $exerciseId, ?int $weeks = null): ?array
     {
         $rows = $this->performed($user, $exerciseId);
+        if ($weeks !== null) {
+            $from = now()->subWeeks($weeks);
+            $rows = $rows->filter(fn (SessionExercise $r) => $r->session->started_at->gte($from))->values();
+        }
         if ($rows->isEmpty()) {
             return null;
         }
@@ -80,6 +85,7 @@ final class ProgressQueries
 
         return [
             'name' => $last->exercise->displayName(), 'weighted' => $weighted,
+            'uuids' => $rows->map(fn ($r) => $r->session->uuid)->all(),
             'labels' => $rows->map(fn ($r) => CarbonImmutable::instance($r->session->started_at)->setTimezone($tz)->format('d M'))->all(),
             'values' => $rows->map(fn ($r) => $weighted ? $r->performed_weight_kg : max($r->performed_reps ?? [0]))->all(),
             'pr' => $pr,
@@ -131,5 +137,27 @@ final class ProgressQueries
     public function history(User $user, int $limit = 50): Collection
     {
         return WorkoutSession::where('user_id', $user->id)->whereIn('status', ['finished', 'auto_finished'])->latest('started_at')->limit($limit)->get();
+    }
+
+    /**
+     * Volume mingguan (Σ beban × repetisi set kerja berbeban), 12 minggu terakhir, zona waktu pengguna.
+     *
+     * @return list<array{label: string, volume: int}>
+     */
+    public function weeklyVolume(User $user, int $weeks = 12): array
+    {
+        $tz = $user->profile->timezone ?? 'Asia/Jakarta';
+        $monday = CarbonImmutable::now($tz)->startOfWeek();
+        $start = $monday->subWeeks($weeks - 1);
+        $sets = SetLog::where('user_id', $user->id)->where('kind', 'working')->whereNotNull('weight_kg')->whereNotNull('reps')
+            ->whereHas('sessionExercise.session', fn ($q) => $q->whereIn('status', ['finished', 'auto_finished'])->where('started_at', '>=', $start->setTimezone(config('app.timezone'))))
+            ->with('sessionExercise.session:id,started_at')->get();
+        $by = $sets->groupBy(fn ($s) => CarbonImmutable::instance($s->sessionExercise->session->started_at)->setTimezone($tz)->startOfWeek()->format('Y-m-d'));
+        $out = [];
+        for ($w = $start; $w->lte($monday); $w = $w->addWeek()) {
+            $out[] = ['label' => $w->format('d M'), 'volume' => (int) round(($by[$w->format('Y-m-d')] ?? collect())->sum(fn ($s) => $s->weight_kg * $s->reps))];
+        }
+
+        return $out;
     }
 }

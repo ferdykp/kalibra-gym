@@ -70,6 +70,7 @@ return [
     'sound_on' => 'Bunyi aktif',
     'sound_off' => 'Bunyi mati',
     'summary_next' => 'Berikutnya',
+    'achievement_new' => 'Pencapaian baru',
     'summary_compare' => 'Dibanding sesi sebelumnya',
     'reps_more' => '+:n repetisi',
     'reps_less' => ':n repetisi',

@@ -65,7 +65,8 @@
         <form method="POST" action="{{ route('profile.avoid') }}" class="card card-pad space-y-3 lg:col-span-2" x-data="{ sel: @js(array_map('intval', $avoidIds)), toggle(id) { const i = this.sel.indexOf(id); i < 0 ? this.sel.push(id) : this.sel.splice(i, 1) } }">
             @csrf @method('PATCH')
             <h2 class="eyebrow">{{ __('profile.avoid') }}</h2>
-            <div class="flex flex-wrap gap-2">@foreach ($avoidOptions as $o)<button type="button" class="chip min-h-[44px]" :class="sel.includes({{ $o['id'] }}) && 'chip-active'" @click="toggle({{ $o['id'] }})">{{ $o['name'] }}</button>@endforeach</div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" class="chip min-h-[44px]" :class="sel.length === 0 && 'chip-active'" @click="sel = []">{{ __('onboarding.avoid_none') }}</button>@foreach ($avoidOptions as $o)<button type="button" class="chip min-h-[44px]" :class="sel.includes({{ $o['id'] }}) && 'chip-active'" @click="toggle({{ $o['id'] }})">{{ $o['name'] }}</button>@endforeach</div>
             <template x-for="id in sel" :key="id"><input type="hidden" name="avoid[]" :value="id"></template>
             <button class="btn-ghost w-full">{{ __('profile.save') }}</button>
         </form>
@@ -85,6 +86,25 @@
 
         <div class="card card-pad">@include('profile.partials.update-profile-information-form')</div>
         <div class="card card-pad">@include('profile.partials.update-password-form')</div>
+
+        <section class="card card-pad space-y-5 lg:col-span-2" x-data="{ restart: {{ $errors->restart->isNotEmpty() ? 'true' : 'false' }} }">
+            <h2 class="eyebrow">{{ __('profile.data') }}</h2>
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-sm text-gray-400">{{ __('profile.export_hint') }}</p>
+                <a href="{{ route('profile.export') }}" class="btn-ghost shrink-0">{{ __('profile.export') }}</a>
+            </div>
+            <div class="rule-gold"></div>
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-sm text-gray-400">{{ __('profile.restart_hint') }}</p>
+                <button type="button" class="btn-ghost shrink-0" @click="restart = !restart">{{ __('profile.restart') }}</button>
+            </div>
+            <form x-show="restart" x-cloak method="POST" action="{{ route('profile.restart') }}" class="space-y-3">
+                @csrf
+                <label class="block text-sm text-gray-400">{{ __('profile.restart_confirm') }}<input type="password" name="password" autocomplete="current-password" class="field mt-1.5"></label>
+                <x-input-error :messages="$errors->restart->get('password')" />
+                <button class="btn border border-warn-400/50 bg-warn-500/15 text-warn-200 hover:bg-warn-500/25">{{ __('profile.restart') }}</button>
+            </form>
+        </section>
 
         <form method="POST" action="{{ route('logout') }}" class="lg:col-span-2">@csrf<button class="btn-ghost w-full">{{ __('profile.logout') }}</button></form>
 

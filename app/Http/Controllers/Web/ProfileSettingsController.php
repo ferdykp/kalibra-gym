@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Web;
 
+use App\Domain\Profile\Actions\ExportUserData;
 use App\Domain\Program\Actions\ReconcileProgram;
+use App\Domain\Program\Actions\RestartProgram;
 use App\Domain\Program\Actions\SwapExercise;
 use App\Domain\Program\Actions\UpdateSchedule;
+use App\Domain\Program\InsufficientEquipment;
 use App\Domain\Program\Queries\CandidateCatalog;
 use App\Http\Controllers\Controller;
 use App\Models\Adjustment;
@@ -19,6 +22,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 /** US-13, US-30: pengaturan di Profil; perubahan berlaku mulai sesi berikutnya. */
 final class ProfileSettingsController extends Controller
@@ -147,5 +151,29 @@ final class ProfileSettingsController extends Controller
     private function done(): RedirectResponse
     {
         return redirect()->route('profile.edit')->with('status', __('profile.saved').' '.__('profile.applies_next'));
+    }
+
+    /** Unduh semua data saya (JSON). */
+    public function export(Request $request, ExportUserData $export): Response
+    {
+        $json = json_encode($export->handle($request->user()), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        return response((string) $json, 200, [
+            'Content-Type' => 'application/json; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="kalibra-data-'.now()->format('Y-m-d').'.json"',
+        ]);
+    }
+
+    /** Ulang program dari awal (konfirmasi password). */
+    public function restart(Request $request, RestartProgram $restart): RedirectResponse
+    {
+        $request->validateWithBag('restart', ['password' => ['required', 'current_password']]);
+        try {
+            $restart->handle($request->user());
+        } catch (InsufficientEquipment) {
+            return redirect()->route('profile.edit')->with('status', __('profile.restart_failed'));
+        }
+
+        return redirect()->route('program.summary');
     }
 }
