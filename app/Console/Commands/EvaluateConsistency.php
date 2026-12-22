@@ -17,7 +17,7 @@ final class EvaluateConsistency extends Command
 {
     protected $signature = 'gym:evaluate-consistency';
 
-    protected $description = 'Tawarkan turun frekuensi/durasi bila konsistensi rendah dua minggu berturut-turut';
+    protected $description = 'Offer lower frequency/duration after two weeks of low consistency';
 
     public function handle(ConsistencyPolicy $policy, TrainingConfig $config): int
     {

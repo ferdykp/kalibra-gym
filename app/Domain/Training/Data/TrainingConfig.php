@@ -30,7 +30,7 @@ final readonly class TrainingConfig
     {
         $v = $this->raw;
         foreach (explode('.', $path) as $key) {
-            $v = is_array($v) && array_key_exists($key, $v) ? $v[$key] : throw new \OutOfBoundsException("Config training.{$path} tidak ada");
+            $v = is_array($v) && array_key_exists($key, $v) ? $v[$key] : throw new \OutOfBoundsException("Config training.{$path} is missing");
         }
 
         return $v;

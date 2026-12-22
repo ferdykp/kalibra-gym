@@ -22,7 +22,7 @@ test('impor 5 exercise dan idempoten', function () {
     expect(Exercise::count())->toBe(5);
     $leg = Exercise::where('source_ref', 'Leg_Press')->first();
     expect($leg->slug)->toBe('leg-press')
-        ->and($leg->equipment_category)->toBe('Mesin')
+        ->and($leg->equipment_category)->toBe('Machine')
         ->and($leg->level)->toBe(1)
         ->and($leg->muscles()->wherePivot('role', 'primary')->count())->toBeGreaterThan(0)
         ->and($leg->images()->count())->toBe(2);

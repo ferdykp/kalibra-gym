@@ -37,7 +37,7 @@ final class SwapExercise
     public function handle(ProgramExercise $pe, int $newExerciseId): ProgramExercise
     {
         $candidate = $this->alternatives($pe)->firstWhere('exercise_id', $newExerciseId)
-            ?? throw new InvalidArgumentException('Exercise bukan alternatif yang diizinkan untuk slot ini');
+            ?? throw new InvalidArgumentException('Exercise is not an allowed alternative for this slot');
 
         return DB::transaction(function () use ($pe, $candidate) {
             $new = $pe->replicate()->fill([

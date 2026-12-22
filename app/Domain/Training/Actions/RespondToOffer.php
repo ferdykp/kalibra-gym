@@ -43,7 +43,7 @@ final class RespondToOffer
     {
         $options = $offer->payload['alternatives'] ?? [];
         $exerciseId ??= $options[0] ?? null;
-        in_array($exerciseId, $options, true) || throw new InvalidArgumentException('Pilihan tidak ada di penawaran');
+        in_array($exerciseId, $options, true) || throw new InvalidArgumentException('Choice is not part of this offer');
 
         return (int) $exerciseId;
     }

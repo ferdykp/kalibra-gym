@@ -26,7 +26,7 @@ final class ImportExercises extends Command
     private const LEVELS = ['beginner' => 1, 'intermediate' => 2, 'expert' => 3];
 
     private const EQUIPMENT_LABELS = [
-        'body only' => 'Tanpa alat', 'machine' => 'Mesin', 'cable' => 'Kabel', 'dumbbell' => 'Dumbbell',
+        'body only' => 'Bodyweight', 'machine' => 'Machine', 'cable' => 'Cable', 'dumbbell' => 'Dumbbell',
         'barbell' => 'Barbell', 'e-z curl bar' => 'Barbell', 'kettlebells' => 'Kettlebell', 'bands' => 'Band',
     ];
 
@@ -34,14 +34,14 @@ final class ImportExercises extends Command
     {
         $mode = (string) $this->option('images');
         if (! in_array($mode, ['active', 'all', 'none'], true)) {
-            $this->error('--images harus active, all, atau none');
+            $this->error('--images must be active, all or none');
 
             return self::FAILURE;
         }
         $path = (string) $this->option('path');
         $path = str_starts_with($path, '/') ? $path : base_path($path);
         if (! is_file($path)) {
-            $this->error("File tidak ditemukan: {$path}");
+            $this->error("File not found: {$path}");
 
             return self::FAILURE;
         }
@@ -64,7 +64,7 @@ final class ImportExercises extends Command
                     'level' => self::LEVELS[$item['level']] ?? 1,
                     'force' => $item['force'] ?? null,
                     'mechanic' => $item['mechanic'] ?? null,
-                    'equipment_category' => self::EQUIPMENT_LABELS[$item['equipment'] ?? ''] ?? 'Lainnya',
+                    'equipment_category' => self::EQUIPMENT_LABELS[$item['equipment'] ?? ''] ?? 'Other',
                     'instructions_en' => $item['instructions'] ?? [],
                     'is_active' => true,
                 ];

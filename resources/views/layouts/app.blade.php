@@ -30,7 +30,7 @@
             {{-- Sidebar: layar lebar --}}
             <aside style="view-transition-name: sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r hairline bg-gray-950 px-5 py-7 lg:flex">
                 <a href="{{ route('dashboard') }}" class="px-2"><x-brand /></a>
-                <nav class="mt-10 space-y-1.5" aria-label="Navigasi utama">
+                <nav class="mt-10 space-y-1.5" aria-label="{{ __('nav.main') }}">
                     @foreach ($items as [$route, $label, $icon])
                         <a href="{{ route($route) }}" class="nav-link {{ $isActive($route) ? 'nav-link-active' : '' }}" @if ($isActive($route)) aria-current="page" @endif>
                             <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg>
@@ -74,7 +74,7 @@
             </div>
 
             {{-- Navigasi bawah: HP dan tablet --}}
-            <nav style="view-transition-name: bottomnav" class="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Navigasi utama">
+            <nav style="view-transition-name: bottomnav" class="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="{{ __('nav.main') }}">
                 <ul class="mx-auto grid max-w-xl grid-cols-4">
                     @foreach ($items as [$route, $label, $icon])
                         @php $active = $isActive($route); @endphp

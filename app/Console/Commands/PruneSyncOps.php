@@ -11,7 +11,7 @@ final class PruneSyncOps extends Command
 {
     protected $signature = 'gym:prune-sync-ops {--days=30}';
 
-    protected $description = 'Hapus catatan op sinkron yang lebih tua dari N hari (06 §10)';
+    protected $description = 'Delete sync op records older than N days (06 §10)';
 
     public function handle(): int
     {

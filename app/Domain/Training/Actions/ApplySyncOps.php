@@ -59,7 +59,7 @@ final class ApplySyncOps
             'note_set' => $this->noteSet($session, $p),
             'session_finished' => $this->sessionFinished($session, $p, $at),
             'session_cancelled' => $this->sessionCancelled($session),
-            default => throw ValidationException::withMessages(['type' => "Tipe op tidak dikenal: {$op['type']}"]),
+            default => throw ValidationException::withMessages(['type' => "Unknown op type: {$op['type']}"]),
         };
         if ($op['type'] === 'session_cancelled') { // sesi sudah terhapus: tidak ada catatan op yang bisa disimpan
             return ['op_id' => $op['op_id'], 'result' => 'applied', 'cancelled' => true];
@@ -75,7 +75,7 @@ final class ApplySyncOps
     private function sessionExercise(WorkoutSession $session, array $p): SessionExercise
     {
         return $session->exercises()->whereKey($p['session_exercise_id'] ?? 0)->first()
-            ?? throw ValidationException::withMessages(['session_exercise_id' => 'Exercise tidak ada di sesi ini']);
+            ?? throw ValidationException::withMessages(['session_exercise_id' => 'Exercise is not part of this session']);
     }
 
     /** @param array<string, mixed> $p
@@ -94,7 +94,7 @@ final class ApplySyncOps
         $existing = SetLog::where('uuid', $p['set_uuid'])->first();
         if ($existing !== null) {
             if ($existing->user_id !== $session->user_id || $existing->session_exercise_id !== $se->id) {
-                throw ValidationException::withMessages(['set_uuid' => 'set_uuid sudah dipakai']);
+                throw ValidationException::withMessages(['set_uuid' => 'set_uuid is already in use']);
             }
             if ($existing->client_at->gt($at)) { // nilai dengan `at` terbaru menang
                 return ['skipped' => true];
@@ -199,7 +199,7 @@ final class ApplySyncOps
     private function cardioLogged(WorkoutSession $session, array $p): array
     {
         $se = $session->exercises()->where('exercise_id', $p['exercise_id'] ?? 0)->where('measure_type', 'cardio')->first()
-            ?? throw ValidationException::withMessages(['exercise_id' => 'Cardio tidak ada di sesi ini']);
+            ?? throw ValidationException::withMessages(['exercise_id' => 'Cardio is not part of this session']);
         $minutes = (int) Validator::make($p, ['minutes' => 'required|integer|between:0,300'])->validate()['minutes'];
         $se->update(['cardio_minutes' => $minutes, 'status' => 'done']);
 

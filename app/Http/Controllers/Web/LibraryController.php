@@ -77,14 +77,14 @@ final class LibraryController extends Controller
     private function myCategories(User $user): array
     {
         $owned = $user->equipment()->get(['code', 'group']);
-        $cats = ['Tanpa alat'];
-        $map = ['dumbbells' => 'Dumbbell', 'barbell' => 'Barbell', 'kettlebells' => 'Kettlebell', 'resistance_band' => 'Band', 'cable_station' => 'Kabel'];
+        $cats = ['Bodyweight'];
+        $map = ['dumbbells' => 'Dumbbell', 'barbell' => 'Barbell', 'kettlebells' => 'Kettlebell', 'resistance_band' => 'Band', 'cable_station' => 'Cable'];
         foreach ($owned as $e) {
             if (isset($map[$e->code])) {
                 $cats[] = $map[$e->code];
             }
             if ($e->group === 'mesin') {
-                $cats[] = 'Mesin';
+                $cats[] = 'Machine';
             }
         }
 

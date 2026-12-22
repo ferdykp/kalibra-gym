@@ -61,5 +61,5 @@ test('filter "Bisa dengan alatku" hanya menampilkan kategori yang dimiliki', fun
     $user = auth()->user();
     $user->equipment()->sync(Equipment::whereIn('code', ['dumbbells'])->pluck('id'));
     $cats = $this->get('/library?mine=1')->viewData('exercises')->getCollection()->pluck('equipment_category')->unique()->values()->all();
-    expect($cats)->each->toBeIn(['Tanpa alat', 'Dumbbell']);
+    expect($cats)->each->toBeIn(['Bodyweight', 'Dumbbell']);
 });

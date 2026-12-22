@@ -41,7 +41,7 @@ final class StartSession
     public function handle(User $user, string $clientUuid, ?CarbonImmutable $now = null): WorkoutSession
     {
         $now ??= CarbonImmutable::now();
-        $program = $user->activeProgram ?? throw new RuntimeException('Belum ada program aktif');
+        $program = $user->activeProgram ?? throw new RuntimeException('No active program');
 
         return DB::transaction(function () use ($user, $program, $clientUuid, $now) {
             $program = $program->newQuery()->lockForUpdate()->findOrFail($program->id);

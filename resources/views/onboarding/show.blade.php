@@ -140,7 +140,7 @@
                         <input type="hidden" name="minutes" :value="minutes">
                         <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
                             @foreach ([30, 45, 60, 75, 90] as $m)
-                                <button type="button" @click="minutes = {{ $m }}" :aria-pressed="minutes === {{ $m }}" class="card card-hover flex min-h-[64px] flex-col items-center justify-center !rounded-xl px-0 [@media(max-height:700px)]:!min-h-[52px]" :class="minutes === {{ $m }} && '!ring-2 !ring-brand-400 !bg-brand-400/[.08] text-brand-100'"><span class="display num text-2xl">{{ $m }}</span><span class="text-[11px] text-gray-400">menit</span></button>
+                                <button type="button" @click="minutes = {{ $m }}" :aria-pressed="minutes === {{ $m }}" class="card card-hover flex min-h-[64px] flex-col items-center justify-center !rounded-xl px-0 [@media(max-height:700px)]:!min-h-[52px]" :class="minutes === {{ $m }} && '!ring-2 !ring-brand-400 !bg-brand-400/[.08] text-brand-100'"><span class="display num text-2xl">{{ $m }}</span><span class="text-[11px] text-gray-400">{{ __('onboarding.minutes_unit') }}</span></button>
                             @endforeach
                         </div>
                     </div>

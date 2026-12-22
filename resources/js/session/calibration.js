@@ -31,6 +31,6 @@ export function decide(i, cfg = DEFAULTS) {
             if (attemptNo >= cfg.maxAttempts) return { done: true, nextWeight: null, workingWeight: weight, stopped: false, reason: 'max_attempts' };
             return { done: false, nextWeight: r2(weight + (answer === '6_plus' ? 2 : 1) * step), workingWeight: null, stopped: false, reason: 'increase' };
         default:
-            throw new Error('Jawaban kalibrasi tidak valid');
+            throw new Error('Invalid calibration answer');
     }
 }
